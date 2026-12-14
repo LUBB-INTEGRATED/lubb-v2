@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-lubb-charcoal: #101111;
+  --color-lubb-charcoal-deep: #0c0d0d;
+  --color-lubb-charcoal-step: #151716;
+  --color-lubb-charcoal-lift: #1a1c1b;
+  --color-lubb-emerald: #154230;
+  --color-lubb-emerald-mid: #265b43;
+  --color-lubb-emerald-light: #326044;
+  --color-lubb-burgundy: #5d1e21;
+  --color-lubb-gold: #a6824a;
+  --color-lubb-cream: #e6e2da;
+}
+
+@layer base {
+  html {
+    background-color: #101111;
+    color: #e6e2da;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #101111;
+    color: #e6e2da;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #154230;
+    color: #e6e2da;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #a6824a;
+    outline-offset: 4px;
+  }
+}
+
+/* Official LUBB Integrated Gradient System (Strictly 5 Brand Colors) */
+.lubb-gradient-signature {
+  background-image: linear-gradient(
+    120deg,
+    #154230 0%,
+    #326044 35%,
+    #a6824a 75%,
+    #e6e2da 100%
+  );
+}
+
+.lubb-gradient-signature-text {
+  background-image: linear-gradient(
+    120deg,
+    #326044 0%,
+    #a6824a 52%,
+    #e6e2da 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lubb-gradient-dark-emerald {
+  background-image: linear-gradient(
+    135deg,
+    #101111 0%,
+    #154230 55%,
+    #101111 100%
+  );
+}
+
+.lubb-gradient-burgundy-depth {
+  background-image: linear-gradient(
+    135deg,
+    #101111 0%,
+    #5d1e21 60%,
+    #101111 100%
+  );
+}
+
+.lubb-gradient-antique-gold {
+  background-image: linear-gradient(
+    120deg,
+    #a6824a 0%,
+    #e6e2da 45%,
+    #a6824a 100%
+  );
+}
+
+.lubb-gradient-antique-gold-text {
+  background-image: linear-gradient(
+    120deg,
+    #a6824a 0%,
+    #e6e2da 50%,
+    #a6824a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lubb-gradient-emerald-atmosphere {
+  background-image: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(21, 66, 48, 0.58) 0%,
+    rgba(16, 17, 17, 0.96) 72%
+  );
+}
+
+/* Architectural Dithered / Fine Film Grain Surface */
+.lubb-dither-overlay {
+  background-image: radial-gradient(rgba(230, 226, 218, 0.055) 0.75px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.lubb-dither-light {
+  background-image: radial-gradient(rgba(16, 17, 17, 0.07) 0.75px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Architectural Hairline Grid Rules */
+.lubb-hairline-top {
+  border-top: 1px solid rgba(166, 130, 74, 0.22);
+}
+
+.lubb-hairline-bottom {
+  border-bottom: 1px solid rgba(166, 130, 74, 0.22);
+}
+
+/* Dual-Layer Kinetic Vertical Link Roll */
+.lubb-roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.lubb-roll-link-primary,
+.lubb-roll-link-secondary {
+  display: inline-block;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lubb-roll-link-secondary {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #a6824a;
+}
+
+.lubb-roll-link:hover .lubb-roll-link-primary,
+.lubb-roll-link:focus-visible .lubb-roll-link-primary {
+  transform: translateY(-100%);
+}
+
+.lubb-roll-link:hover .lubb-roll-link-secondary,
+.lubb-roll-link:focus-visible .lubb-roll-link-secondary {
+  transform: translateY(-100%);
+}
+
+/* Darkroom Image Desaturation-to-Richness Hover Treatment */
+.lubb-darkroom-media {
+  filter: saturate(0.76) contrast(1.04);
+  transition: filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .lubb-darkroom-media,
+.lubb-darkroom-media:hover {
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Optical Dark Mode Compensation */
+.lubb-dark-copy {
+  letter-spacing: 0.012em;
+}
+
+/* Subtle Ambient Gradient Drift */
+@keyframes lubbGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.lubb-animate-gradient {
+  background-size: 200% 200%;
+  animation: lubbGradientShift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lubb-animate-gradient {
+    animation: none;
+  }
+
+  .lubb-roll-link-primary,
+  .lubb-roll-link-secondary {
+    transition: none;
+  }
+}

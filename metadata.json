@@ -1,0 +1,8 @@
+{
+  "name": "LUBB Integrated",
+  "description": "Independent international digital innovation agency uniting brand identity, custom web & software engineering, AI automation, and digital growth for Saudi Arabia, the Netherlands, and global enterprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
