@@ -17,34 +17,34 @@ const PRIMARY_LINKS = [
 const INDEX_ROUTES = [
   {
     number: '01',
-    label: 'Home',
+    label: 'Studio Overview',
     href: '/',
-    descriptor: 'The Architecture of Essence — studio overview',
-    previewImage: '/images/lubb_hero_sculpture_1797278127189.jpg',
+    descriptor: 'Strategy, design, engineering, and applied intelligence',
+    previewImage: '/images/hero_web_flagship_1797284592691.jpg',
     accent: 'emerald' as const,
   },
   {
     number: '02',
     label: 'Selected Work',
     href: '/work',
-    descriptor: 'Curated demonstration concepts across brand, software & AI',
-    previewImage: '/images/work_brand_system_1797278127275.jpg',
+    descriptor: 'Demonstration concepts across brand systems, web & AI',
+    previewImage: '/images/hero_brand_identity_1797284593673.jpg',
     accent: 'burgundy' as const,
   },
   {
     number: '03',
     label: 'Services & Capabilities',
     href: '/services',
-    descriptor: 'Seven integrated disciplines under one architectural roof',
-    previewImage: '/images/work_enterprise_platform_1797278129022.jpg',
+    descriptor: 'Seven integrated digital disciplines under one studio',
+    previewImage: '/images/hero_mobile_commerce_1797284595975.jpg',
     accent: 'emerald' as const,
   },
   {
     number: '04',
     label: 'AI & Automation',
     href: '/services/ai-and-automation',
-    descriptor: 'Custom AI agents, grounded support & workflow orchestration',
-    previewImage: '/images/work_ai_orchestration_1797278129967.jpg',
+    descriptor: 'Custom AI assistants, grounded retrieval & workflow orchestration',
+    previewImage: '/images/hero_ai_intelligence_1797284593869.jpg',
     accent: 'gold' as const,
   },
   {
@@ -52,7 +52,7 @@ const INDEX_ROUTES = [
     label: 'Our Process',
     href: '/process',
     descriptor: 'Six-stage delivery methodology from discovery to evolution',
-    previewImage: '/images/work_digital_flagship_1797278131808.jpg',
+    previewImage: '/images/work_enterprise_platform_1797278129022.jpg',
     accent: 'emerald' as const,
   },
   {
@@ -65,10 +65,10 @@ const INDEX_ROUTES = [
   },
   {
     number: '07',
-    label: 'Contact & Proposal',
+    label: 'Start a Project',
     href: '/contact',
-    descriptor: 'Start a project or request a tailored architectural quote',
-    previewImage: '/images/lubb_hero_sculpture_1797278127189.jpg',
+    descriptor: 'Schedule a discovery conversation or request a tailored quote',
+    previewImage: '/images/hero_web_flagship_1797284592691.jpg',
     accent: 'gold' as const,
   },
 ];
@@ -108,13 +108,12 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Zero backdrop-filter over active WebGL: crisp solid/rgba surface transition */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           menuOpen
             ? 'border-b border-[#A6824A]/18 bg-transparent'
             : scrolled
-              ? 'border-b border-[#A6824A]/18 bg-[#101111]/95'
+              ? 'border-b border-[#A6824A]/18 bg-[#101111]/92 backdrop-blur-md'
               : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -129,7 +128,7 @@ export default function Navigation() {
             LUBB
           </Link>
 
-          {/* Zone 2: Minimal Spaced Editorial Navigation */}
+          {/* Zone 2: Clean Spaced Editorial Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-10 md:flex"
@@ -154,7 +153,7 @@ export default function Navigation() {
             })}
           </nav>
 
-          {/* Zone 3: Unboxed Hairline Primary Action + Minimal Index Toggle */}
+          {/* Zone 3: Primary Action + Full-Viewport Studio Index */}
           <div className="flex items-center gap-7 shrink-0">
             <Link
               href="/contact"
@@ -266,10 +265,10 @@ export default function Navigation() {
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={activePreview.number}
-                          initial={{ opacity: 0, scale: 1.05 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                          initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
+                          animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
+                          exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+                          transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
                           className="relative h-full w-full"
                         >
                           <ResilientImage
@@ -284,11 +283,11 @@ export default function Navigation() {
                       </AnimatePresence>
                     </div>
 
-                    <div className="flex items-baseline justify-between border-t border-[#A6824A]/20 pt-4">
+                    <div className="flex items-baseline justify-between gap-4 border-t border-[#A6824A]/20 pt-4">
                       <p className="font-serif text-xl italic text-[#E6E2DA]">
                         {activePreview.descriptor}
                       </p>
-                      <span className="font-mono text-[11px] text-[#A6824A]">
+                      <span className="font-mono text-[11px] text-[#A6824A] whitespace-nowrap shrink-0 tabular-nums">
                         {activePreview.number} / 07
                       </span>
                     </div>
