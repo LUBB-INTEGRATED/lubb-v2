@@ -1,134 +1,126 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import HeroExhibitionStage, { EXHIBITION_PLATES } from './HeroExhibitionStage';
+import HeroCreativeTechComposition, {
+  HERO_DISCIPLINES,
+  type DisciplineKey,
+} from './HeroCreativeTechComposition';
 import MagneticButton from './MagneticButton';
 
 export default function HeroSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [focusedDiscipline, setFocusedDiscipline] = useState<DisciplineKey | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const activePlate = EXHIBITION_PLATES[activeIndex] ?? EXHIBITION_PLATES[0];
-
-  // Calm editorial auto-cadence; pauses immediately on pointer interaction or reduced motion
-  useEffect(() => {
-    if (prefersReducedMotion || isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % EXHIBITION_PLATES.length);
-    }, 6800);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isPaused]);
-
-  const isBurgundyMood = activePlate.accent === 'burgundy';
+  const isBrandFocused = focusedDiscipline === 'brand';
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#101111] pt-16 md:pt-20">
-      {/* Controlled Atmospheric Studio Lighting (Charcoal primary, Emerald atmosphere, restrained Burgundy for Brand System) */}
+    <section
+      aria-label="LUBB Integrated — Creative and Technology Studio"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#101111] pt-16 md:pt-20"
+    >
+      {/* Restrained Atmospheric Studio Depth (Charcoal primary, Emerald depth, selective Burgundy accent on Brand focus) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${
-          isBurgundyMood ? 'opacity-0' : 'opacity-100'
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+          isBrandFocused ? 'opacity-35' : 'opacity-100'
         }`}
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 68% 58% at 74% 48%, rgba(21, 66, 48, 0.44) 0%, rgba(16, 17, 17, 0.94) 68%, #101111 100%)',
+            'radial-gradient(ellipse 62% 56% at 74% 50%, rgba(21, 66, 48, 0.36) 0%, rgba(16, 17, 17, 0.94) 70%, #101111 100%)',
         }}
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${
-          isBurgundyMood ? 'opacity-100' : 'opacity-0'
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+          isBrandFocused ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 64% 54% at 72% 48%, rgba(93, 30, 33, 0.36) 0%, rgba(16, 17, 17, 0.95) 68%, #101111 100%)',
+            'radial-gradient(ellipse 52% 48% at 62% 38%, rgba(93, 30, 33, 0.28) 0%, rgba(16, 17, 17, 0.95) 68%, #101111 100%)',
         }}
       />
-      {/* Restrained Antique Gold Rim Glow */}
+      {/* Subtle Film Grain Surface */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 22% 16%, rgba(166, 130, 74, 0.08) 0%, transparent 45%)',
-        }}
-      />
-      {/* Architectural Fine Film Grain */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-dither-overlay opacity-75"
+        className="pointer-events-none absolute inset-0 lubb-dither-overlay opacity-70"
       />
 
-      {/* Main Content Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pb-8 pt-4 md:px-12 md:pb-10 md:pt-6">
-        {/* Top Architectural Meridian: Technical Label + Studio Footprint */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#A6824A]/22 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]">
+        {/* Top Architectural Metadata Line */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#A6824A]/22 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]"
+        >
           <p className="text-[#A6824A]">
             STRATEGY · DESIGN · DEVELOPMENT · INTELLIGENCE
           </p>
-          <p className="hidden text-[#E6E2DA]/48 md:block">
-            RIYADH · AMSTERDAM · INTERNATIONAL
+          <p className="hidden text-[#E6E2DA]/45 md:block">
+            CREATIVE × TECHNOLOGY · RIYADH · AMSTERDAM
           </p>
-        </div>
+        </motion.div>
 
-        {/* Upper Full-Width Asymmetric Headline Statement */}
-        <div className="mt-7 md:mt-9 lg:mt-11">
-          <h1 className="text-[clamp(2.25rem,5.75vw,5.65rem)] leading-[0.94] tracking-[-0.032em] text-[#E6E2DA]">
-            <span className="block overflow-hidden pb-1">
-              <motion.span
-                initial={prefersReducedMotion ? false : { y: '108%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
-                className="block font-display font-medium"
-              >
-                WE TURN IDEAS INTO
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-2 md:pl-[7%] lg:pl-[11%]">
-              <motion.span
-                initial={prefersReducedMotion ? false : { y: '108%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.94, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-baseline gap-x-3 md:gap-x-5"
-              >
-                <span className="font-display font-medium text-[#E6E2DA]">DIGITAL</span>
-                <span className="font-serif text-[1.12em] font-light italic tracking-[-0.015em] lubb-gradient-antique-gold-text lubb-animate-gradient">
-                  EXPERIENCES.
-                </span>
-              </motion.span>
-            </span>
-          </h1>
-        </div>
+        {/* Main Asymmetrical Hero Composition */}
+        <div className="my-auto grid grid-cols-1 gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)] lg:items-center lg:gap-10 lg:py-10 xl:gap-12">
+          {/* LEFT: Commanding Editorial Typography, Narrative & Actions */}
+          <div className="flex flex-col justify-center">
+            <h1 className="text-[clamp(2.2rem,3.45vw,3.65rem)] leading-[0.96] tracking-[-0.03em] text-[#E6E2DA]">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.86, ease: [0.16, 1, 0.3, 1] }}
+                  className="block font-display font-medium"
+                >
+                  WE TURN IDEAS INTO
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-2">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.92, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex flex-wrap items-baseline gap-x-2.5 sm:gap-x-3"
+                >
+                  <span className="font-display font-medium text-[#E6E2DA]">DIGITAL</span>
+                  <span className="font-serif text-[1.12em] font-light italic tracking-[-0.015em] lubb-gradient-antique-gold-text lubb-animate-gradient">
+                    EXPERIENCES.
+                  </span>
+                </motion.span>
+              </span>
+            </h1>
 
-        {/* Lower Asymmetric Multi-Plane Exhibition Composition (Not a conventional 50/50 split) */}
-        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10">
-          {/* Left Editorial Narrative, Actions & Interactive Discipline Directory (4 cols) */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="order-2 flex flex-col justify-between lg:order-1 lg:col-span-4 lg:pb-1"
-          >
-            <p className="lubb-dark-copy max-w-md text-[15px] leading-[1.7] text-[#E6E2DA]/80 md:text-base">
-              From distinctive brands and powerful websites to intelligent AI solutions and
-              business automation, we create the digital experiences that move businesses
-              forward.
-            </p>
+            {/* Supporting Copy */}
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="lubb-dark-copy mt-7 max-w-md text-[15px] leading-[1.72] text-[#E6E2DA]/80 md:text-base"
+            >
+              From distinctive brands and powerful digital experiences to intelligent software
+              and AI-powered solutions, we bring creativity and technology together to move
+              businesses forward.
+            </motion.p>
 
-            {/* Primary & Secondary Action Pair */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
+            >
               <MagneticButton>
                 <Link
                   href="/contact"
-                  className="group relative inline-flex min-h-[44px] items-center gap-2.5 overflow-hidden border border-[#A6824A]/75 bg-[#154230] px-7 py-3.5 text-xs font-medium tracking-[0.14em] text-[#E6E2DA] transition-colors duration-200 hover:border-[#A6824A] hover:bg-[#1c563f] whitespace-nowrap"
+                  className="group inline-flex min-h-[46px] items-center gap-2.5 border border-[#A6824A]/75 bg-[#154230] px-7 py-3.5 text-xs font-medium tracking-[0.14em] text-[#E6E2DA] transition-colors duration-200 hover:border-[#A6824A] hover:bg-[#1c563f] whitespace-nowrap"
                 >
-                  <span className="relative z-10">START A PROJECT</span>
+                  <span>START A PROJECT</span>
                   <ArrowUpRight
-                    className="relative z-10 h-4 w-4 text-[#A6824A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="h-4 w-4 text-[#A6824A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
@@ -136,7 +128,7 @@ export default function HeroSection() {
 
               <Link
                 href="/work"
-                className="group inline-flex min-h-[44px] items-center gap-2 border-b border-[#E6E2DA]/35 py-2 text-xs font-medium tracking-[0.14em] text-[#E6E2DA]/88 transition-colors duration-200 hover:border-[#A6824A] hover:text-[#A6824A] whitespace-nowrap"
+                className="group inline-flex min-h-[46px] items-center gap-2 border-b border-[#E6E2DA]/35 py-2 text-xs font-medium tracking-[0.14em] text-[#E6E2DA]/88 transition-colors duration-200 hover:border-[#A6824A] hover:text-[#A6824A] whitespace-nowrap"
               >
                 <span>EXPLORE OUR WORK</span>
                 <ArrowUpRight
@@ -144,101 +136,67 @@ export default function HeroSection() {
                   aria-hidden="true"
                 />
               </Link>
-            </div>
+            </motion.div>
 
-            {/* Interactive Exhibition Discipline Selector (Unboxed Architectural Index) */}
-            <div
-              role="tablist"
-              aria-label="Digital Experience Exhibition Disciplines"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              className="mt-9 border-t border-[#A6824A]/20 pt-2"
+            {/* Desktop Interactive Discipline Legend (highlights corresponding plane on hover/focus) */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-11 hidden border-t border-[#A6824A]/18 pt-4 lg:block"
             >
-              {EXHIBITION_PLATES.map((plate, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={plate.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActiveIndex(idx);
-                      setIsPaused(true);
-                    }}
-                    onMouseEnter={() => {
-                      setActiveIndex(idx);
-                      setIsPaused(true);
-                    }}
-                    className="group relative flex min-h-[44px] w-full items-baseline justify-between gap-4 border-b border-[#A6824A]/14 py-2.5 text-left transition-colors"
-                  >
-                    <div className="flex items-baseline gap-4 min-w-0">
-                      <span
-                        className={`font-mono text-[11px] tabular-nums transition-colors ${
-                          isActive
-                            ? 'text-[#A6824A]'
-                            : 'text-[#E6E2DA]/40 group-hover:text-[#A6824A]/75'
-                        }`}
-                      >
-                        {plate.index}
-                      </span>
-                      <span
-                        className={`truncate transition-all duration-300 ${
-                          isActive
-                            ? 'font-serif text-lg italic text-[#E6E2DA] translate-x-1'
-                            : 'text-sm font-medium text-[#E6E2DA]/62 group-hover:text-[#E6E2DA]'
-                        }`}
-                      >
-                        {plate.discipline}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`font-mono text-[10px] tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 ${
-                        isActive ? 'text-[#A6824A]' : 'text-[#E6E2DA]/35'
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#E6E2DA]/42">
+                FOUR CONNECTED DISCIPLINES · HOVER TO INSPECT
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
+                {HERO_DISCIPLINES.map((item) => {
+                  const active = focusedDiscipline === item.key;
+                  return (
+                    <Link
+                      key={item.key}
+                      href={item.href}
+                      onMouseEnter={() => setFocusedDiscipline(item.key)}
+                      onMouseLeave={() => setFocusedDiscipline(null)}
+                      onFocus={() => setFocusedDiscipline(item.key)}
+                      onBlur={() => setFocusedDiscipline(null)}
+                      className={`group flex items-baseline gap-2.5 py-0.5 text-xs transition-colors ${
+                        active ? 'text-[#E6E2DA]' : 'text-[#E6E2DA]/60 hover:text-[#E6E2DA]'
                       }`}
                     >
-                      {plate.shortLabel.toUpperCase()}
-                    </span>
+                      <span
+                        className={`font-mono text-[10px] tabular-nums transition-colors ${
+                          active ? 'text-[#A6824A]' : 'text-[#A6824A]/65'
+                        }`}
+                      >
+                        {item.index}
+                      </span>
+                      <span
+                        className={`transition-all duration-200 ${
+                          active ? 'font-serif text-sm italic text-[#E6E2DA]' : ''
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
 
-                    {/* Active Hairline Indicator */}
-                    {isActive && (
-                      <motion.span
-                        layoutId="hero-exhibition-indicator"
-                        aria-hidden="true"
-                        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-x-0 -bottom-px h-px bg-[#A6824A]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Right Multi-Plane Visual Exhibition Canvas (8 cols) */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.92, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 lg:order-2 lg:col-span-8"
-          >
-            <HeroExhibitionStage
-              activeIndex={activeIndex}
-              onSelect={(idx) => {
-                setActiveIndex(idx);
-                setIsPaused(true);
-              }}
-              onInteractStart={() => setIsPaused(true)}
-              onInteractEnd={() => setIsPaused(false)}
+          {/* RIGHT: Cohesive Multi-Discipline Layered Visual Composition */}
+          <div className="min-w-0">
+            <HeroCreativeTechComposition
+              focusedDiscipline={focusedDiscipline}
+              onFocusDiscipline={setFocusedDiscipline}
             />
-          </motion.div>
+          </div>
         </div>
 
-        {/* Quiet Bottom Perimeter Rail */}
-        <div className="mt-8 flex items-center justify-between border-t border-[#A6824A]/18 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]">
-          <span className="text-[#E6E2DA]/45">
-            EXHIBITION · DEMONSTRATION CONCEPTS
+        {/* Quiet Bottom Scroll Meridian */}
+        <div className="flex items-center justify-between border-t border-[#A6824A]/18 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]">
+          <span className="text-[#E6E2DA]/42">
+            STUDIO SHOWCASE · DEMONSTRATION CONCEPTS
           </span>
           <a
             href="#editorial-manifesto"
