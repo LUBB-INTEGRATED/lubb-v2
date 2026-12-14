@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import MagneticButton from './MagneticButton';
 import ResilientImage from './ResilientImage';
 
 const PRIMARY_LINKS = [
@@ -66,9 +65,9 @@ const INDEX_ROUTES = [
   },
   {
     number: '07',
-    label: 'Insights & Contact',
+    label: 'Contact & Proposal',
     href: '/contact',
-    descriptor: 'Start a project or request a tailored architectural proposal',
+    descriptor: 'Start a project or request a tailored architectural quote',
     previewImage: '/images/lubb_hero_sculpture_1797278127189.jpg',
     accent: 'gold' as const,
   },
@@ -83,7 +82,7 @@ export default function Navigation() {
   const menuOpen = openForPath === pathname;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -109,27 +108,28 @@ export default function Navigation() {
 
   return (
     <>
+      {/* Zero backdrop-filter over active WebGL: crisp solid/rgba surface transition */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           menuOpen
-            ? 'border-b border-[#A6824A]/20 bg-transparent'
+            ? 'border-b border-[#A6824A]/18 bg-transparent'
             : scrolled
-              ? 'border-b border-[#A6824A]/18 bg-[#101111]/86 backdrop-blur-md'
+              ? 'border-b border-[#A6824A]/18 bg-[#101111]/95'
               : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 md:h-20 md:px-12">
-          {/* Zone 1: Architectural Brand Wordmark */}
+          {/* Zone 1: Sculptural Brand Wordmark */}
           <Link
             href="/"
             onClick={() => setOpenForPath(null)}
-            className="font-display text-xl font-semibold tracking-[0.28em] text-[#E6E2DA] transition-colors hover:text-[#A6824A] whitespace-nowrap shrink-0 md:text-2xl"
+            className="font-display text-lg font-semibold tracking-[0.34em] text-[#E6E2DA] transition-colors hover:text-[#A6824A] whitespace-nowrap shrink-0 md:text-xl"
             aria-label="LUBB Integrated Home"
           >
             LUBB
           </Link>
 
-          {/* Zone 2: Minimal Kinetic Rolling Nav Links */}
+          {/* Zone 2: Minimal Spaced Editorial Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-10 md:flex"
@@ -141,8 +141,8 @@ export default function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`lubb-roll-link text-sm font-medium tracking-wide whitespace-nowrap shrink-0 ${
-                    active ? 'text-[#A6824A]' : 'text-[#E6E2DA]/80'
+                  className={`lubb-roll-link text-[13px] font-medium tracking-[0.06em] whitespace-nowrap shrink-0 ${
+                    active ? 'text-[#A6824A]' : 'text-[#E6E2DA]/76'
                   }`}
                 >
                   <span className="lubb-roll-link-primary">{item.label}</span>
@@ -154,17 +154,18 @@ export default function Navigation() {
             })}
           </nav>
 
-          {/* Zone 3: Single Primary Action + Index Drawer Trigger */}
-          <div className="flex items-center gap-4 shrink-0">
-            <MagneticButton className="hidden md:inline-block">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-[#A6824A]/50 bg-[#154230]/90 px-5 py-2.5 text-xs font-medium tracking-[0.12em] text-[#E6E2DA] transition-colors duration-200 hover:border-[#A6824A] hover:bg-[#154230] whitespace-nowrap shrink-0"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#A6824A]" aria-hidden="true" />
-              </Link>
-            </MagneticButton>
+          {/* Zone 3: Unboxed Hairline Primary Action + Minimal Index Toggle */}
+          <div className="flex items-center gap-7 shrink-0">
+            <Link
+              href="/contact"
+              className="group hidden items-center gap-1.5 border-b border-[#A6824A]/65 pb-1 text-[13px] font-medium tracking-[0.06em] text-[#E6E2DA] transition-colors hover:border-[#A6824A] hover:text-[#A6824A] whitespace-nowrap shrink-0 md:inline-flex"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-[#A6824A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
 
             <button
               type="button"
@@ -172,15 +173,15 @@ export default function Navigation() {
               aria-expanded={menuOpen}
               aria-controls="lubb-index-curtain"
               aria-label={menuOpen ? 'Close navigation index' : 'Open navigation index'}
-              className="inline-flex h-11 items-center gap-2.5 border border-[#A6824A]/30 bg-[#101111]/75 px-3.5 text-[#E6E2DA] transition-colors hover:border-[#A6824A] hover:text-[#A6824A] whitespace-nowrap shrink-0"
+              className="inline-flex h-11 items-center gap-2 text-[#E6E2DA]/85 transition-colors hover:text-[#A6824A] whitespace-nowrap shrink-0"
             >
-              <span className="hidden font-mono text-[11px] tracking-[0.18em] sm:inline">
+              <span className="font-mono text-[11px] tracking-[0.2em]">
                 {menuOpen ? 'CLOSE' : 'INDEX'}
               </span>
               {menuOpen ? (
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-4 w-4 text-[#A6824A]" aria-hidden="true" />
               ) : (
-                <Menu className="h-4 w-4" aria-hidden="true" />
+                <Menu className="h-4 w-4 text-[#A6824A]" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -192,15 +193,15 @@ export default function Navigation() {
         {menuOpen && (
           <motion.div
             id="lubb-index-curtain"
-            initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-            exit={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-[#0e100f] text-[#E6E2DA]"
+            initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+            transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-[#0d0f0e] text-[#E6E2DA]"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 lubb-gradient-emerald-atmosphere opacity-55"
+              className="pointer-events-none absolute inset-0 lubb-gradient-emerald-atmosphere opacity-50"
             />
             <div
               aria-hidden="true"
@@ -217,10 +218,10 @@ export default function Navigation() {
                   {INDEX_ROUTES.map((route, idx) => (
                     <motion.div
                       key={route.href}
-                      initial={{ opacity: 0, y: 18 }}
+                      initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        delay: 0.08 + idx * 0.04,
+                        delay: 0.06 + idx * 0.04,
                         duration: 0.45,
                         ease: [0.16, 1, 0.3, 1],
                       }}
@@ -250,17 +251,25 @@ export default function Navigation() {
                   ))}
                 </nav>
 
-                {/* Right Dynamic Visual Preview Stage (Desktop) */}
+                {/* Right Editorial Visual Stage (Desktop) */}
                 <div className="hidden lg:col-span-5 lg:block">
-                  <div className="space-y-6">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#A6824A]/30 bg-[#101111]">
+                  <div className="space-y-5">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#101111]">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-3 top-3 z-20 h-3 w-3 border-l border-t border-[#A6824A]/70"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-3 right-3 z-20 h-3 w-3 border-b border-r border-[#A6824A]/70"
+                      />
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={activePreview.number}
                           initial={{ opacity: 0, scale: 1.05 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
                           className="relative h-full w-full"
                         >
                           <ResilientImage
@@ -270,7 +279,7 @@ export default function Navigation() {
                             fallbackTitle={activePreview.label}
                             fallbackAccent={activePreview.accent}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#101111]/75 via-transparent to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#101111]/72 via-transparent to-transparent" />
                         </motion.div>
                       </AnimatePresence>
                     </div>
