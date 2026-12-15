@@ -8,68 +8,40 @@ export default function FinalCTASection() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden border-b border-[#A6824A]/25 lubb-gradient-dark-emerald py-28 md:py-40"
+      className="relative overflow-hidden border-y border-[#303533] bg-[#17191A] py-24 text-[#F2F0E9] md:py-32"
     >
-      {/* Signature LUBB Gradient Precision Hairline */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] lubb-gradient-signature"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-gradient-emerald-atmosphere opacity-78"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-dither-overlay opacity-70"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.22em] text-[#A6824A]">
-              10 / COMMISSION A PARTNERSHIP
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
+              Start a Partnership
             </p>
-
             <h2
               id="final-cta-heading"
-              className="mt-5 text-[clamp(2.85rem,6.8vw,6.4rem)] leading-[0.96] tracking-[-0.03em] text-[#E6E2DA]"
+              className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.6rem)] font-medium leading-[1.01] tracking-[-0.03em] text-[#F2F0E9]"
             >
-              <span className="block font-display font-medium">
-                Have Something Great
-              </span>
-              <span className="block font-serif font-light italic lubb-gradient-antique-gold-text">
-                in Mind?
-              </span>
+              Ready to build something built to last?
             </h2>
           </div>
 
-          <div className="space-y-7 lg:col-span-4 lg:pb-2">
-            <p className="text-lg leading-relaxed text-[#E6E2DA]/84">
-              Let’s turn your next big idea into something real.
+          <div className="space-y-6 lg:col-span-4 lg:pb-1">
+            <p className="text-base leading-relaxed text-[#A3A5A0]">
+              Connect strategy, creative, technology, and growth with a single accountable team.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4">
               <MagneticButton>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2.5 border border-[#A6824A] bg-[#154230] px-8 py-4 text-xs font-medium tracking-[0.14em] text-[#E6E2DA] transition-colors hover:bg-[#1e5a42] whitespace-nowrap"
-                >
-                  <span>LET’S TALK</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#A6824A]" aria-hidden="true" />
+                <Link href="/contact" className="group lubb-btn-primary">
+                  <span>Start a Project</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               </MagneticButton>
 
-              <Link
-                href="/services"
-                className="lubb-roll-link py-2 text-sm font-medium text-[#E6E2DA]/88 whitespace-nowrap"
-              >
-                <span className="lubb-roll-link-primary">
-                  Explore Our Services
-                </span>
-                <span aria-hidden="true" className="lubb-roll-link-secondary">
-                  Explore Our Services
-                </span>
+              <Link href="/services" className="lubb-btn-secondary">
+                <span>Capabilities</span>
               </Link>
             </div>
           </div>

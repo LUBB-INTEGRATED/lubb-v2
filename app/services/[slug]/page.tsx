@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = SERVICES.find((item) => item.slug === slug);
-  if (!service) return { title: 'Service Not Found' };
+  if (!service) return { title: 'Capability Not Found' };
 
   return {
     title: service.seoTitle,
@@ -40,10 +40,6 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
-  const heroGradient =
-    service.theme === 'burgundy'
-      ? 'lubb-gradient-burgundy-depth'
-      : 'lubb-gradient-dark-emerald';
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -65,27 +61,25 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      <section
-        className={`relative overflow-hidden border-b border-[#A6824A]/20 pb-20 pt-32 md:pb-28 md:pt-40 ${heroGradient}`}
-      >
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12">
+      <section className="relative overflow-hidden border-b border-[#303533] bg-[#101112] pb-20 pt-32 text-[#F2F0E9] md:pb-28 md:pt-40">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Services', href: '/services' },
+              { label: 'Capabilities', href: '/services' },
               { label: service.title },
             ]}
           />
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="text-xs font-medium tracking-[0.2em] text-[#A6824A] tabular-nums">
-                Service {service.number} · Integrated Practice
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A] tabular-nums">
+                Capability {service.number}
               </p>
-              <h1 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,4.8rem)] font-medium leading-[1.04] text-[#E6E2DA]">
+              <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.4rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]">
                 {service.title}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#E6E2DA]/84">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#A3A5A0]">
                 {service.tagline}
               </p>
             </div>
@@ -93,39 +87,45 @@ export default async function ServiceDetailPage({
             <div className="flex lg:col-span-4 lg:justify-end">
               <Link
                 href={`/contact?service=${encodeURIComponent(service.title)}`}
-                className="inline-flex items-center gap-2.5 border border-[#A6824A] bg-[#154230] px-7 py-4 text-sm font-medium text-[#E6E2DA] transition-colors hover:bg-[#1e5a42] whitespace-nowrap"
+                className="group lubb-btn-primary"
               >
                 <span>Start a {service.shortTitle} Project</span>
-                <ArrowUpRight className="h-4 w-4 text-[#A6824A]" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Editorial Overview & Capabilities */}
-      <section className="border-b border-[#A6824A]/15 bg-[#101111] py-20 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+      {/* Editorial Overview & Neutral Dark Cards */}
+      <section className="border-b border-[#303533] bg-[#17191A] py-20 text-[#F2F0E9] md:py-28">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-medium tracking-[0.18em] text-[#A6824A]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1FB29A]">
                 Approach
               </p>
-              <p className="mt-5 font-serif text-2xl leading-relaxed text-[#E6E2DA] md:text-3xl">
+              <p className="mt-5 font-display text-xl leading-relaxed text-[#F2F0E9] md:text-2xl">
                 {service.editorialDetail}
               </p>
 
-              <div className="mt-10 border-t border-[#A6824A]/20 pt-8">
-                <p className="text-xs font-medium tracking-[0.18em] text-[#A6824A]">
-                  What This Delivers
+              <div className="mt-10 border-t border-[#303533] pt-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A3A5A0]">
+                  Expected Outcomes
                 </p>
-                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#E6E2DA]/78">
-                  {service.outcomes.map((outcome) => (
+                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#A3A5A0]">
+                  {service.outcomes.map((outcome, idx) => (
                     <li
                       key={outcome}
-                      className="border-b border-[#A6824A]/12 pb-3"
+                      className="flex gap-3 border-b border-[#303533] pb-3"
                     >
-                      {outcome}
+                      <span className="font-mono text-[11px] tabular-nums text-[#1FB29A]">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-[#F2F0E9]/90">{outcome}</span>
                     </li>
                   ))}
                 </ul>
@@ -134,22 +134,22 @@ export default async function ServiceDetailPage({
 
             <div className="space-y-12 lg:col-span-7">
               <div>
-                <h2 className="font-serif text-3xl font-medium text-[#E6E2DA]">
+                <h2 className="font-display text-2xl font-medium text-[#F2F0E9]">
                   Core Focus Areas
                 </h2>
-                <div className="mt-6 grid gap-6 md:grid-cols-3">
+                <div className="mt-6 grid gap-5 md:grid-cols-3">
                   {service.featuredCapabilities.map((cap, idx) => (
                     <div
                       key={cap.title}
-                      className="border border-[#A6824A]/20 bg-[#141615] p-6"
+                      className="rounded-2xl border border-[#303533] bg-[#1D2020] p-6"
                     >
-                      <span className="text-xs tabular-nums text-[#A6824A]">
+                      <span className="font-mono text-xs tabular-nums text-[#1FB29A]">
                         0{idx + 1}
                       </span>
-                      <h3 className="mt-3 font-serif text-xl font-medium text-[#E6E2DA]">
+                      <h3 className="mt-3 font-display text-lg font-medium text-[#F2F0E9]">
                         {cap.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#E6E2DA]/72">
+                      <p className="mt-3 text-sm leading-relaxed text-[#A3A5A0]">
                         {cap.description}
                       </p>
                     </div>
@@ -157,15 +157,15 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
 
-              <div className="border-t border-[#A6824A]/20 pt-10">
-                <h2 className="font-serif text-3xl font-medium text-[#E6E2DA]">
-                  Complete Service Scope
+              <div className="border-t border-[#303533] pt-10">
+                <h2 className="font-display text-2xl font-medium text-[#F2F0E9]">
+                  Service Scope
                 </h2>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {service.deliverables.map((item) => (
                     <li
                       key={item}
-                      className="border border-[#A6824A]/18 bg-[#141615] px-5 py-4 text-sm text-[#E6E2DA]/88"
+                      className="rounded-xl border border-[#303533] bg-[#1D2020] px-4 py-3.5 text-sm text-[#F2F0E9]/90"
                     >
                       {item}
                     </li>
@@ -178,9 +178,9 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Related Disciplines */}
-      <section className="border-b border-[#A6824A]/15 bg-[#121413] py-20">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#A6824A]">
+      <section className="border-b border-[#303533] bg-[#101112] py-20 text-[#F2F0E9]">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1FB29A]">
             Complementary Capabilities
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -188,19 +188,19 @@ export default async function ServiceDetailPage({
               <Link
                 key={rel.slug}
                 href={`/services/${rel.slug}`}
-                className="group flex flex-col justify-between border border-[#A6824A]/20 bg-[#101111] p-7 transition-colors hover:border-[#A6824A]/60"
+                className="group flex flex-col justify-between rounded-2xl border border-[#303533] bg-[#1D2020] p-6 transition-colors hover:border-[#1FB29A]/50"
               >
                 <div>
-                  <span className="text-xs tabular-nums text-[#A6824A]">
+                  <span className="font-mono text-xs tabular-nums text-[#1FB29A]">
                     {rel.number}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl font-medium text-[#E6E2DA] group-hover:text-[#A6824A]">
+                  <h3 className="mt-3 font-display text-xl font-medium text-[#F2F0E9] transition-colors group-hover:text-[#1FB29A]">
                     {rel.title}
                   </h3>
-                  <p className="mt-3 text-sm text-[#E6E2DA]/70">{rel.summary}</p>
+                  <p className="mt-3 text-sm text-[#A3A5A0]">{rel.summary}</p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#A6824A]">
-                  <span>Explore capability</span>
+                <span className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#1FB29A]">
+                  <span>Explore Capability</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </Link>

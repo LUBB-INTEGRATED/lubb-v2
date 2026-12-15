@@ -9,11 +9,11 @@ import { SITE_CONFIG } from '@/lib/site-data';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'LUBB Integrated – International Digital Innovation Agency',
-    template: '%s | LUBB Integrated',
+    default: 'LUBB — Integrated Business, Creative & Technology Partner',
+    template: '%s | LUBB',
   },
   description:
-    'Independent digital innovation agency uniting brand identity, custom web & software engineering, AI automation, and technical SEO for Saudi Arabia, the Netherlands, and global brands.',
+    'LUBB connects Strategy, Creative, Technology, and Growth to help ambitious businesses build meaningful digital experiences, implement modern software and AI, and scale sustainably.',
   alternates: {
     canonical: '/',
     languages: {
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'LUBB Integrated',
-    title: 'LUBB Integrated – International Digital Innovation Agency',
+    siteName: 'LUBB',
+    title: 'LUBB — Integrated Business, Creative & Technology Partner',
     description:
-      'We bring creativity, technology, and intelligence together to help businesses build stronger digital experiences, operate smarter, and grow faster.',
+      'Strategy, Creative, Technology, and Growth united inside one international digital partner.',
     url: SITE_CONFIG.url,
     images: [
       {
-        url: '/images/lubb_hero_sculpture_1797278127189.jpg',
+        url: '/images/work_enterprise_platform_1797278129022.jpg',
         width: 1408,
         height: 768,
-        alt: 'LUBB Integrated — Independent Digital Innovation Agency',
+        alt: 'LUBB — Integrated Business, Creative & Technology Partner',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LUBB Integrated – International Digital Innovation Agency',
+    title: 'LUBB — Integrated Business, Creative & Technology Partner',
     description:
-      'Creative thinking. Intelligent technology. Brand identity, custom software, AI automation, and digital growth across Saudi Arabia, the Netherlands, and international markets.',
-    images: ['/images/lubb_hero_sculpture_1797278127189.jpg'],
+      'Strategy, Creative, Technology, and Growth united inside one international studio.',
+    images: ['/images/work_enterprise_platform_1797278129022.jpg'],
   },
   robots: {
     index: true,
@@ -61,25 +61,17 @@ export default function RootLayout({
     '@type': 'ProfessionalService',
     name: SITE_CONFIG.brandName,
     url: SITE_CONFIG.url,
-    description: SITE_CONFIG.supportingStatement,
-    slogan: SITE_CONFIG.coreStatement,
+    description:
+      'Integrated business, creative, and technology partner connecting Strategy, Creative, Technology, and Growth.',
     areaServed: ['Saudi Arabia', 'Netherlands', 'International'],
-    serviceType: [
-      'Design & Branding',
-      'Website Design & Development',
-      'Custom Software & Web Applications',
-      'AI & Automation',
-      'Digital Marketing & SEO',
-      'Creative & Content',
-      'Digital Infrastructure',
-    ],
+    serviceType: ['Strategy', 'Creative', 'Technology', 'Growth'],
   };
 
   return (
-    <html lang="en" className="bg-[#101111]">
+    <html lang="en" className="bg-[#101112]">
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#101111] font-sans text-[#E6E2DA] antialiased"
+        className="min-h-screen bg-[#101112] font-sans text-[#F2F0E9] antialiased"
       >
         <script
           type="application/ld+json"
@@ -89,7 +81,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[#A6824A] focus:bg-[#101111] focus:px-4 focus:py-2 focus:text-sm focus:text-[#E6E2DA]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1FB29A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#101112]"
         >
           Skip to main content
         </a>

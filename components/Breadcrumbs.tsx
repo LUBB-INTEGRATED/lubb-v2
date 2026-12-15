@@ -6,7 +6,12 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export default function Breadcrumbs({
+  items,
+}: {
+  items: BreadcrumbItem[];
+  surface?: 'cream' | 'dark';
+}) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -26,7 +31,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       />
       <nav
         aria-label="Breadcrumb"
-        className="mb-8 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#E6E2DA]/58"
+        className="mb-8 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A3A5A0]"
       >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -35,20 +40,17 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-[#A6824A]"
+                  className="transition-colors hover:text-[#1FB29A]"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span
-                  aria-current={isLast ? 'page' : undefined}
-                  className="text-[#A6824A]"
-                >
+                <span aria-current={isLast ? 'page' : undefined} className="text-[#1FB29A]">
                   {item.label}
                 </span>
               )}
               {!isLast && (
-                <span aria-hidden="true" className="text-[#E6E2DA]/30">
+                <span aria-hidden="true" className="text-[#303533]">
                   /
                 </span>
               )}

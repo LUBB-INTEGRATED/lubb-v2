@@ -18,38 +18,32 @@ export default async function ContactPage({
   const { service } = await searchParams;
 
   return (
-    <section className="relative overflow-hidden bg-[#101111] pb-24 pt-32 md:pb-32 md:pt-40">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-gradient-emerald-atmosphere opacity-45"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12">
+    <section className="relative overflow-hidden border-b border-[#303533] bg-[#101112] pb-24 pt-32 text-[#F2F0E9] md:pb-32 md:pt-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12">
           {/* Left Advisory Details */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.2em] text-[#A6824A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
               Start a Project
             </p>
-            <h1 className="mt-4 font-serif text-[clamp(2.6rem,5vw,4.4rem)] font-medium leading-[1.05] text-[#E6E2DA]">
-              Let’s Build What’s{' '}
-              <span className="italic font-normal text-[#A6824A]">Next Together.</span>
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]">
+              Let’s build what comes next together.
             </h1>
-            <p className="lubb-dark-copy mt-6 text-base leading-relaxed text-[#E6E2DA]/76">
-              Share your goals, timeline, and required disciplines. Our leadership team will review your brief and follow up with clear next steps for a discovery consultation.
+            <p className="mt-5 text-base leading-relaxed text-[#A3A5A0]">
+              Share your goals, timeline, and required capabilities. Our leadership team will review your brief and follow up with clear next steps.
             </p>
 
-            <div className="mt-10 divide-y divide-[#A6824A]/20 border-y border-[#A6824A]/20">
+            <div className="mt-10 divide-y divide-[#303533] border-y border-[#303533]">
               <div className="py-5">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#A6824A]">
-                  Direct Email (Configurable)
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1FB29A]">
+                  Direct Desk
                 </p>
-                <p className="mt-2 font-serif text-2xl text-[#E6E2DA]">
+                <p className="mt-2 font-display text-xl text-[#F2F0E9]">
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="transition-colors hover:text-[#A6824A]"
+                    className="transition-colors hover:text-[#1FB29A]"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -57,10 +51,10 @@ export default async function ContactPage({
               </div>
 
               <div className="py-5">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#A6824A]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1FB29A]">
                   Regional Desks
                 </p>
-                <ul className="mt-3 space-y-2 text-sm text-[#E6E2DA]/78">
+                <ul className="mt-3 space-y-2 text-sm text-[#A3A5A0]">
                   <li>Saudi Arabia · Riyadh ({SITE_CONFIG.contact.phoneRiyadh})</li>
                   <li>Netherlands · Amsterdam ({SITE_CONFIG.contact.phoneAmsterdam})</li>
                   <li>International · Cross-Border Advisory &amp; Delivery</li>

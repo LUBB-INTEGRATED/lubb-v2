@@ -1,162 +1,519 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import LubbEcosystemIllustration from './LubbEcosystemIllustration';
-import MagneticButton from './MagneticButton';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import ResilientImage from './ResilientImage';
+import { LUBB_EASE } from '@/lib/motion';
+
+const PILLARS = [
+  {
+    id: 'strategy',
+    num: '01',
+    label: 'Strategy',
+    headline: 'Market clarity & product roadmap',
+    caption: 'Positioning, transformation architecture, and measurable milestones.',
+    href: '/services',
+  },
+  {
+    id: 'creative',
+    num: '02',
+    label: 'Creative',
+    headline: 'Distinctive brand & digital experience',
+    caption: 'Identity systems, art direction, and conversion-focused UI/UX.',
+    href: '/services/design-and-branding',
+  },
+  {
+    id: 'technology',
+    num: '03',
+    label: 'Technology',
+    headline: 'Custom software & applied AI',
+    caption: 'Web platforms, mobile products, API ecosystems, and intelligent automation.',
+    href: '/services/custom-software-and-web-applications',
+  },
+  {
+    id: 'growth',
+    num: '04',
+    label: 'Growth',
+    headline: 'Sustained demand & analytics',
+    caption: 'Technical SEO, performance campaigns, conversion optimization, and attribution.',
+    href: '/services/digital-marketing-and-seo',
+  },
+] as const;
+
+type PillarId = (typeof PILLARS)[number]['id'];
+
+function HeroFocalVisual({
+  activeId,
+  onSelect,
+  onPauseChange,
+}: {
+  activeId: PillarId;
+  onSelect: (id: PillarId) => void;
+  onPauseChange: (paused: boolean) => void;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const activePillar = PILLARS.find((p) => p.id === activeId) ?? PILLARS[0];
+
+  return (
+    <div
+      onMouseEnter={() => onPauseChange(true)}
+      onMouseLeave={() => onPauseChange(false)}
+      className="overflow-hidden rounded-2xl border border-[#303533] bg-[#1D2020]"
+    >
+      {/* Interactive Pillar Switcher */}
+      <div
+        role="tablist"
+        aria-label="Preview LUBB integrated capabilities"
+        className="grid grid-cols-4 border-b border-[#303533] bg-[#17191A]"
+      >
+        {PILLARS.map((pillar) => {
+          const isActive = pillar.id === activeId;
+          return (
+            <button
+              key={pillar.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => onSelect(pillar.id)}
+              className={`relative flex min-h-[48px] items-center justify-center gap-1.5 px-2 py-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                isActive
+                  ? 'text-[#F2F0E9]'
+                  : 'text-[#A3A5A0] hover:text-[#F2F0E9]'
+              }`}
+            >
+              <span className="hidden font-mono text-[10px] tabular-nums text-[#1FB29A] sm:inline">
+                {pillar.num}
+              </span>
+              <span>{pillar.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="hero-pillar-indicator"
+                  transition={{ duration: 0.3, ease: LUBB_EASE }}
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#1FB29A]"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Unified Visual Viewport */}
+      <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#101112] p-5 sm:p-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 lubb-grid-subtle opacity-60"
+        />
+
+        <AnimatePresence mode="wait">
+          {activeId === 'strategy' && (
+            <motion.div
+              key="hero-strategy"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.36, ease: LUBB_EASE }}
+              className="relative z-10 flex h-full flex-col justify-between"
+            >
+              <div className="flex items-center justify-between border-b border-[#303533] pb-3">
+                <span className="text-xs font-medium text-[#F2F0E9]">
+                  Transformation Architecture
+                </span>
+                <span className="font-mono text-[11px] tabular-nums text-[#1FB29A]">
+                  Q1 — Q4 Roadmap
+                </span>
+              </div>
+
+              {/* Connected Strategic Phase Diagram */}
+              <div className="my-auto grid grid-cols-3 gap-3 py-4">
+                {[
+                  { phase: '01', name: 'Discovery & Audit', progress: 100 },
+                  { phase: '02', name: 'Product Strategy', progress: 78 },
+                  { phase: '03', name: 'Market Rollout', progress: 44 },
+                ].map((stage, idx) => (
+                  <motion.div
+                    key={stage.phase}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.08, duration: 0.4, ease: LUBB_EASE }}
+                    className="rounded-xl border border-[#303533] bg-[#1D2020] p-3.5"
+                  >
+                    <span className="font-mono text-[10px] tabular-nums text-[#A3A5A0]">
+                      Phase {stage.phase}
+                    </span>
+                    <p className="mt-1.5 text-xs font-semibold text-[#F2F0E9]">
+                      {stage.name}
+                    </p>
+                    <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#252928]">
+                      <motion.div
+                        initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                        animate={{ scaleX: stage.progress / 100 }}
+                        transition={{ delay: 0.15 + idx * 0.1, duration: 0.6, ease: LUBB_EASE }}
+                        style={{ transformOrigin: 'left' }}
+                        className={`h-full w-full ${
+                          idx === 0 ? 'bg-[#1FB29A]' : 'bg-[#F2F0E9]/65'
+                        }`}
+                      />
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Bottom Strategic Alignment Strip */}
+              <div className="grid grid-cols-3 gap-3 border-t border-[#303533] pt-3.5">
+                <div>
+                  <span className="block text-[11px] text-[#A3A5A0]">Scope</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#F2F0E9]">
+                    Brand + Platform
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-[#A3A5A0]">Markets</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#F2F0E9]">
+                    KSA · NL · Global
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="block text-[11px] text-[#A3A5A0]">Alignment</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#1FB29A]">
+                    Unified Model
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {activeId === 'creative' && (
+            <motion.div
+              key="hero-creative"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.36, ease: LUBB_EASE }}
+              className="relative z-10 grid h-full grid-cols-12 gap-3"
+            >
+              {/* Brand Photography Showcase */}
+              <div className="relative col-span-7 overflow-hidden rounded-xl border border-[#303533] bg-[#1D2020]">
+                <ResilientImage
+                  src="/images/hero_flagship_lifestyle_1797326212059.jpg"
+                  alt="Editorial brand direction and flagship digital experience composition"
+                  priority
+                  sizes="(max-width: 1024px) 60vw, 30vw"
+                  fallbackTitle="Brand & Digital"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101112]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                  <span className="text-xs font-medium text-[#F2F0E9]">
+                    Flagship Experience
+                  </span>
+                  <span className="font-mono text-[10px] text-[#1FB29A]">
+                    UI / Art Direction
+                  </span>
+                </div>
+              </div>
+
+              {/* Typography & Swatch Spec Column */}
+              <div className="col-span-5 flex flex-col justify-between gap-3">
+                <div className="flex-1 rounded-xl border border-[#303533] bg-[#1D2020] p-3.5">
+                  <span className="font-mono text-[10px] text-[#A3A5A0]">
+                    Type System
+                  </span>
+                  <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F2F0E9]">
+                    Aa
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#A3A5A0]">
+                    Display · UI · Tabular
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#303533] bg-[#1D2020] p-3.5">
+                  <span className="font-mono text-[10px] text-[#A3A5A0]">
+                    Identity Palette
+                  </span>
+                  <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+                    <span className="h-5 rounded bg-[#101112] ring-1 ring-[#303533]" />
+                    <span className="h-5 rounded bg-[#252928]" />
+                    <span className="h-5 rounded bg-[#F2F0E9]" />
+                    <span className="h-5 rounded bg-[#1FB29A]" />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {activeId === 'technology' && (
+            <motion.div
+              key="hero-technology"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.36, ease: LUBB_EASE }}
+              className="relative z-10 flex h-full flex-col justify-between gap-3"
+            >
+              <div className="flex items-center justify-between rounded-xl border border-[#303533] bg-[#1D2020] px-4 py-2.5">
+                <span className="font-mono text-[11px] text-[#F2F0E9]">
+                  Product Workspace &amp; AI Core
+                </span>
+                <span className="font-mono text-[10px] text-[#1FB29A]">
+                  API Synced
+                </span>
+              </div>
+
+              <div className="grid flex-1 grid-cols-12 gap-3">
+                <div className="col-span-7 flex flex-col justify-between rounded-xl border border-[#303533] bg-[#1D2020] p-4">
+                  <div>
+                    <span className="font-mono text-[10px] text-[#A3A5A0]">
+                      Application Modules
+                    </span>
+                    <div className="mt-3 space-y-2">
+                      {[
+                        { label: 'Next.js Web Platform', state: 'Deployed' },
+                        { label: 'Client Portal & Auth', state: 'Active' },
+                        { label: 'AI Intake Agent', state: 'Routing' },
+                      ].map((row) => (
+                        <div
+                          key={row.label}
+                          className="flex items-center justify-between rounded-lg bg-[#252928] px-3 py-2 text-xs"
+                        >
+                          <span className="text-[#F2F0E9]">{row.label}</span>
+                          <span className="font-mono text-[10px] text-[#1FB29A]">
+                            {row.state}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-span-5 flex flex-col justify-between rounded-xl border border-[#303533] bg-[#1D2020] p-4">
+                  <span className="font-mono text-[10px] text-[#A3A5A0]">
+                    Mobile Companion
+                  </span>
+                  <div className="my-2 space-y-2 rounded-lg border border-[#303533] bg-[#101112] p-2.5">
+                    <div className="h-2 w-12 rounded bg-[#1FB29A]/80" />
+                    <div className="h-1.5 w-full rounded bg-[#252928]" />
+                    <div className="h-1.5 w-4/5 rounded bg-[#252928]" />
+                  </div>
+                  <span className="font-mono text-[10px] text-[#A3A5A0]">
+                    iOS · Android · Web
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {activeId === 'growth' && (
+            <motion.div
+              key="hero-growth"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.36, ease: LUBB_EASE }}
+              className="relative z-10 flex h-full flex-col justify-between"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="block text-xs font-medium text-[#F2F0E9]">
+                    Qualified Demand Trajectory
+                  </span>
+                  <span className="block text-[11px] text-[#A3A5A0]">
+                    Organic SEO · Paid Acquisition · Automation
+                  </span>
+                </div>
+                <span className="font-mono text-xs font-medium tabular-nums text-[#1FB29A]">
+                  +38% Conversion Rate
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 420 130"
+                className="my-2 h-[120px] w-full overflow-visible"
+                role="img"
+                aria-label="Illustrative conversion and organic growth trajectory"
+              >
+                {[30, 70, 110].map((y) => (
+                  <line
+                    key={y}
+                    x1="0"
+                    y1={y}
+                    x2="420"
+                    y2={y}
+                    stroke="#303533"
+                    strokeWidth="1"
+                  />
+                ))}
+                <motion.path
+                  d="M 0 108 C 70 102, 110 82, 175 74 C 245 66, 290 42, 345 28 C 375 21, 398 18, 420 12"
+                  fill="none"
+                  stroke="#1FB29A"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  initial={prefersReducedMotion ? false : { pathLength: 0.15 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.85, ease: LUBB_EASE }}
+                />
+                {[
+                  { x: 175, y: 74 },
+                  { x: 345, y: 28 },
+                  { x: 420, y: 12 },
+                ].map((pt, i) => (
+                  <circle
+                    key={i}
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="4"
+                    fill="#101112"
+                    stroke="#1FB29A"
+                    strokeWidth="2"
+                  />
+                ))}
+              </svg>
+
+              <div className="grid grid-cols-3 gap-3 border-t border-[#303533] pt-3">
+                {[
+                  { k: 'Technical SEO', v: 'Indexed EN / AR' },
+                  { k: 'Pipeline Routing', v: 'Automated' },
+                  { k: 'Attribution', v: 'Full Funnel' },
+                ].map((m) => (
+                  <div key={m.k}>
+                    <span className="block text-[10px] text-[#A3A5A0]">{m.k}</span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-[#F2F0E9]">
+                      {m.v}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Quiet Context Bar */}
+      <div className="flex items-center justify-between gap-4 border-t border-[#303533] bg-[#17191A] px-5 py-3.5">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-[#F2F0E9]">
+            {activePillar.headline}
+          </p>
+          <p className="truncate text-xs text-[#A3A5A0]">{activePillar.caption}</p>
+        </div>
+        <Link
+          href={activePillar.href}
+          className="inline-flex items-center gap-1 text-xs font-medium text-[#1FB29A] transition-colors hover:text-[#25C7AC] whitespace-nowrap shrink-0"
+        >
+          <span>Explore</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [activePillarIndex, setActivePillarIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion || paused) return;
+    const timer = window.setInterval(() => {
+      setActivePillarIndex((prev) => (prev + 1) % PILLARS.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, paused]);
+
+  const activeId = PILLARS[activePillarIndex]?.id ?? 'strategy';
 
   return (
     <section
-      aria-label="LUBB Integrated — The LUBB Business Ecosystem"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#101111] pt-16 md:pt-20"
+      aria-label="LUBB Integrated — Business, Creative and Technology Partner"
+      className="relative flex min-h-[calc(100svh-1px)] flex-col justify-center bg-[#101112] pb-16 pt-28 text-[#F2F0E9] md:pb-24 md:pt-36"
     >
-      {/* Restrained Charcoal & Deep Emerald Ecosystem Atmosphere */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 62% 58% at 72% 52%, rgba(21, 66, 48, 0.34) 0%, rgba(16, 17, 17, 0.95) 68%, #101111 100%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-dither-overlay opacity-70"
-      />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pb-8 pt-4 md:px-12 md:pb-10 md:pt-6">
-        {/* Top Perimeter Metadata Meridian */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#A6824A]/22 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]"
-        >
-          <p className="text-[#A6824A]">
-            STRATEGY · CREATIVE · TECHNOLOGY · GROWTH
-          </p>
-          <p className="hidden text-[#E6E2DA]/45 md:block">
-            THE LUBB BUSINESS ECOSYSTEM
-          </p>
-        </motion.div>
-
-        {/* Editorial Asymmetrical Desktop Layout */}
-        <div className="my-auto grid grid-cols-1 gap-10 py-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.22fr)] lg:items-center lg:gap-10 lg:py-8 xl:gap-12">
-          {/* LEFT SIDE: Eyebrow, Monumental Headline, Supporting Copy, CTAs */}
-          <div className="flex flex-col justify-center">
-            {/* Small Eyebrow */}
+      <div className="mx-auto w-full max-w-[1360px] px-6 md:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* LEFT: Minimalist Confident Copy */}
+          <div className="lg:col-span-6">
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              className="font-mono text-[11px] leading-relaxed tracking-[0.16em] text-[#A6824A]"
+              transition={{ duration: 0.55, ease: LUBB_EASE }}
+              className="text-sm font-medium text-[#1FB29A]"
             >
-              THE CORE OF YOUR BUSINESS. THE POTENTIAL OF WHAT’S NEXT.
+              Strategy · Creative · Technology · Growth
             </motion.p>
 
-            {/* Main Headline (Strongest Textual Element) */}
-            <h1 className="mt-5 text-[clamp(2.35rem,3.85vw,4.15rem)] leading-[0.95] tracking-[-0.032em] text-[#E6E2DA]">
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.86, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="block font-display font-medium"
-                >
-                  YOUR BUSINESS.
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-2">
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.92, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-wrap items-baseline gap-x-2.5 sm:gap-x-3"
-                >
-                  <span className="font-display font-medium text-[#E6E2DA]">BUILT TO</span>
-                  <span className="font-serif text-[1.12em] font-light italic tracking-[-0.015em] lubb-gradient-antique-gold-text lubb-animate-gradient">
-                    MOVE FORWARD.
-                  </span>
-                </motion.span>
-              </span>
-            </h1>
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.06, ease: LUBB_EASE }}
+              className="mt-5 font-display text-[clamp(2.55rem,4.7vw,4.45rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]"
+            >
+              We build the systems that move ambitious businesses forward.
+            </motion.h1>
 
-            {/* Supporting Copy */}
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.78, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="lubb-dark-copy mt-7 max-w-md text-[15px] leading-[1.72] text-[#E6E2DA]/82 md:text-base"
+              transition={{ duration: 0.65, delay: 0.14, ease: LUBB_EASE }}
+              className="lubb-copy mt-6 max-w-[48ch] text-base leading-[1.7] text-[#A3A5A0] md:text-lg"
             >
-              We bring strategy, creativity and technology together to help you build your
-              business, connect what matters and create lasting growth.
+              LUBB is an integrated business, creative, and technology partner connecting strategy, design, custom engineering, and growth inside one studio.
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.78, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4"
+              transition={{ duration: 0.65, delay: 0.22, ease: LUBB_EASE }}
+              className="mt-9 flex flex-wrap items-center gap-4"
             >
-              <MagneticButton>
-                <Link
-                  href="/contact"
-                  className="group inline-flex min-h-[46px] items-center gap-2.5 border border-[#A6824A]/75 bg-[#154230] px-7 py-3.5 text-xs font-medium tracking-[0.14em] text-[#E6E2DA] transition-colors duration-200 hover:border-[#A6824A] hover:bg-[#1c563f] whitespace-nowrap"
-                >
-                  <span>LET’S BUILD TOGETHER</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#A6824A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </MagneticButton>
-
-              <Link
-                href="/services"
-                className="group inline-flex min-h-[46px] items-center gap-2 border-b border-[#E6E2DA]/35 py-2 text-xs font-medium tracking-[0.14em] text-[#E6E2DA]/88 transition-colors duration-200 hover:border-[#A6824A] hover:text-[#A6824A] whitespace-nowrap"
-              >
-                <span>EXPLORE WHAT WE DO</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 text-[#A6824A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+              <Link href="/contact" className="lubb-btn-primary">
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+
+              <a href="#capabilities" className="lubb-btn-secondary">
+                <span>Explore Capabilities</span>
+              </a>
             </motion.div>
 
-            {/* Quiet Philosophy Footnote (Desktop Editorial Poise) */}
-            <motion.p
+            {/* Quiet Regional Anchor */}
+            <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-10 hidden border-t border-[#A6824A]/18 pt-4 font-serif text-sm italic text-[#E6E2DA]/55 lg:block"
+              transition={{ duration: 0.7, delay: 0.32, ease: LUBB_EASE }}
+              className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#303533] pt-5 text-xs text-[#A3A5A0]"
             >
-              Lubb (لُبّ) — the core. Different capabilities connected around one clearer path forward.
-            </motion.p>
+              <span>Saudi Arabia</span>
+              <span aria-hidden="true" className="text-[#303533]">
+                ·
+              </span>
+              <span>Netherlands</span>
+              <span aria-hidden="true" className="text-[#303533]">
+                ·
+              </span>
+              <span>International Partnerships</span>
+            </motion.div>
           </div>
 
-          {/* RIGHT SIDE: The Animated LUBB Business Ecosystem Illustration */}
-          <div className="min-w-0">
-            <LubbEcosystemIllustration />
-          </div>
-        </div>
-
-        {/* Bottom Architectural Scroll Meridian */}
-        <div className="flex items-center justify-between border-t border-[#A6824A]/18 pt-4 font-mono text-[10px] tracking-[0.18em] sm:text-[11px]">
-          <span className="text-[#E6E2DA]/45">
-            RIYADH · AMSTERDAM · INTERNATIONAL
-          </span>
-          <a
-            href="#editorial-manifesto"
-            className="inline-flex items-center gap-2 text-[#E6E2DA]/68 transition-colors hover:text-[#A6824A] whitespace-nowrap"
+          {/* RIGHT: Single Dominant Interactive Capability Stage */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.18, ease: LUBB_EASE }}
+            className="min-w-0 lg:col-span-6"
           >
-            <span>SCROLL</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#A6824A]" aria-hidden="true" />
-          </a>
+            <HeroFocalVisual
+              activeId={activeId}
+              onSelect={(id) => {
+                const idx = PILLARS.findIndex((p) => p.id === id);
+                if (idx >= 0) {
+                  setActivePillarIndex(idx);
+                  setPaused(true);
+                }
+              }}
+              onPauseChange={setPaused}
+            />
+          </motion.div>
         </div>
       </div>
     </section>

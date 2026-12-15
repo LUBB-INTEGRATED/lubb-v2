@@ -3,30 +3,27 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[75vh] items-center justify-center bg-[#101111] px-6 py-32">
-      <div className="max-w-xl border border-[#A6824A]/30 bg-[#141615] p-10 text-center md:p-14">
-        <p className="text-xs font-medium tracking-[0.2em] text-[#A6824A] tabular-nums">
+    <section className="flex min-h-[75vh] items-center justify-center border-b border-[#303533] bg-[#101112] px-6 py-32 text-[#F2F0E9]">
+      <div className="max-w-xl rounded-2xl border border-[#303533] bg-[#1D2020] p-9 text-center md:p-12">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A] tabular-nums">
           404 · Page Not Found
         </p>
-        <h1 className="mt-4 font-serif text-4xl font-medium text-[#E6E2DA] md:text-5xl">
-          This Page Has Moved or Does Not Exist.
+        <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#F2F0E9] md:text-4xl">
+          This page has moved or does not exist.
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#E6E2DA]/72">
-          Return to the LUBB Integrated homepage or explore our seven digital capabilities.
+        <p className="mt-4 text-sm leading-relaxed text-[#A3A5A0]">
+          Return to the LUBB homepage or explore our capabilities and selected work.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 border border-[#A6824A] bg-[#154230] px-6 py-3 text-sm font-medium text-[#E6E2DA] transition-colors hover:bg-[#1e5a42]"
-          >
+          <Link href="/" className="group lubb-btn-primary">
             <span>Return Home</span>
-            <ArrowUpRight className="h-4 w-4 text-[#A6824A]" aria-hidden="true" />
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
-          <Link
-            href="/contact"
-            className="border border-[#E6E2DA]/25 px-6 py-3 text-sm font-medium text-[#E6E2DA] transition-colors hover:border-[#A6824A] hover:text-[#A6824A]"
-          >
-            Contact Studio
+          <Link href="/contact" className="lubb-btn-secondary">
+            <span>Contact Studio</span>
           </Link>
         </div>
       </div>

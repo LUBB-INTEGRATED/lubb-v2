@@ -54,8 +54,8 @@ export default async function InsightArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <article className="bg-[#101111] pb-24 pt-32 md:pt-40">
-        <div className="mx-auto max-w-4xl px-6 md:px-12">
+      <article className="bg-[#101112] pb-24 pt-32 text-[#F2F0E9] md:pt-40">
+        <div className="mx-auto max-w-4xl px-6 md:px-10">
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
@@ -64,49 +64,48 @@ export default async function InsightArticlePage({
             ]}
           />
 
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#E6E2DA]/65">
-            <span className="text-[#A6824A]">{article.category}</span>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#A3A5A0]">
+            <span className="text-[#1FB29A]">{article.category}</span>
             <span aria-hidden="true">·</span>
             <span>{article.date}</span>
             <span aria-hidden="true">·</span>
             <span>{article.readTime}</span>
           </div>
 
-          <h1 className="mt-4 font-serif text-[clamp(2.3rem,4.8vw,4rem)] font-medium leading-[1.08] text-[#E6E2DA]">
+          <h1 className="mt-4 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#F2F0E9]">
             {article.title}
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-[#E6E2DA]/80">
+          <p className="mt-5 text-lg leading-relaxed text-[#A3A5A0]">
             {article.excerpt}
           </p>
 
-          <div className="mt-6 border border-[#A6824A]/25 bg-[#141615] px-5 py-3.5 text-xs text-[#E6E2DA]/70">
+          <div className="mt-6 rounded-xl border border-[#303533] bg-[#17191A] px-5 py-3.5 text-xs text-[#A3A5A0]">
             {article.sampleNotice}
           </div>
 
           {article.coverImage && (
-            <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden border border-[#A6824A]/25">
+            <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#303533] bg-[#1D2020]">
               <ResilientImage
                 src={article.coverImage}
                 alt={article.coverAlt || article.title}
                 priority
                 sizes="(max-width: 1024px) 100vw, 896px"
                 fallbackTitle={article.title}
-                fallbackAccent={article.accent}
               />
             </div>
           )}
 
-          <div className="mt-12 space-y-10 border-t border-[#A6824A]/20 pt-10">
+          <div className="mt-12 space-y-10 border-t border-[#303533] pt-10">
             {article.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
-                <h2 className="font-serif text-3xl font-medium text-[#E6E2DA]">
+                <h2 className="font-display text-2xl font-medium text-[#F2F0E9] md:text-3xl">
                   {section.heading}
                 </h2>
                 {section.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="lubb-dark-copy text-base leading-[1.85] text-[#E6E2DA]/78"
+                    className="text-base leading-[1.85] text-[#A3A5A0]"
                   >
                     {paragraph}
                   </p>
@@ -115,10 +114,10 @@ export default async function InsightArticlePage({
             ))}
           </div>
 
-          <div className="mt-14 border-t border-[#A6824A]/20 pt-8">
+          <div className="mt-14 border-t border-[#303533] pt-8">
             <Link
               href="/insights"
-              className="inline-flex items-center gap-2 text-sm text-[#E6E2DA]/78 hover:text-[#A6824A]"
+              className="inline-flex items-center gap-2 text-sm text-[#A3A5A0] transition-colors hover:text-[#1FB29A]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to all insights</span>

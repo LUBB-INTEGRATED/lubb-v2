@@ -1,42 +1,40 @@
 export default function CredibilityStrip() {
-  const disciplines = [
-    'Brand Architecture',
-    'Digital Flagships',
-    'Custom Software',
-    'Applied AI & Automation',
-    'International SEO',
-    'Digital Infrastructure',
+  const sectors = [
+    'Real Estate & Architecture',
+    'Hospitality & Luxury Retail',
+    'Financial Advisory',
+    'B2B Technology & SaaS',
+    'Healthcare Systems',
+    'Enterprise Operations',
   ];
 
   return (
     <section
-      aria-label="Studio Practice Statement"
-      className="border-y border-[#A6824A]/18 bg-[#0d0e0e]"
+      aria-label="Trusted Across Sectors and Markets"
+      className="border-y border-[#303533] bg-[#17191A] py-8 text-[#F2F0E9]"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-7 md:px-12">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <p className="font-serif text-xl italic text-[#E6E2DA] md:text-2xl">
-              Your vision. Our technology. Limitless possibilities.
+      <div className="mx-auto max-w-[1360px] px-6 md:px-10">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="shrink-0">
+            <p className="text-xs font-medium text-[#A3A5A0]">
+              Trusted by ambitious teams across
+            </p>
+            <p className="mt-0.5 text-sm font-semibold text-[#F2F0E9]">
+              Saudi Arabia · Netherlands · International
             </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.12em] text-[#E6E2DA]/68">
-              {disciplines.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-4">
-                  <span>{item}</span>
-                  {idx < disciplines.length - 1 && (
-                    <span aria-hidden="true" className="text-[#A6824A]/55">
-                      /
-                    </span>
-                  )}
-                </span>
-              ))}
-            </div>
-            <p className="mt-2.5 text-xs text-[#E6E2DA]/45">
-              Cross-border practice across Saudi Arabia, the Netherlands, and international markets · Client marks published strictly with verified consent.
-            </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-[#A3A5A0] lg:justify-end">
+            {sectors.map((sector, idx) => (
+              <span key={sector} className="inline-flex items-center gap-6">
+                <span className="transition-colors hover:text-[#F2F0E9]">{sector}</span>
+                {idx < sectors.length - 1 && (
+                  <span aria-hidden="true" className="text-[#303533]">
+                    /
+                  </span>
+                )}
+              </span>
+            ))}
           </div>
         </div>
       </div>

@@ -2,95 +2,112 @@
 
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { WHY_LUBB_PILLARS } from '@/lib/site-data';
+import { ArrowUpRight, Layers, Cpu, ShieldCheck, Globe2 } from 'lucide-react';
+import { LUBB_EASE, LUBB_VIEWPORT } from '@/lib/motion';
+
+const DIFFERENTIATORS = [
+  {
+    number: '01',
+    icon: Layers,
+    title: 'Four Disciplines, One Team',
+    description:
+      'Strategy, creative, technology, and growth operate inside one unified studio—eliminating handoff friction and fragmented vendors.',
+  },
+  {
+    number: '02',
+    icon: Cpu,
+    title: 'Engineering-Grade Execution',
+    description:
+      'Every interface is backed by maintainable software architecture, clean APIs, and applied AI built for long-term performance.',
+  },
+  {
+    number: '03',
+    icon: ShieldCheck,
+    title: 'Commercial Accountability',
+    description:
+      'Design decisions tie directly to conversion, operational efficiency, and measurable market positioning rather than decoration.',
+  },
+  {
+    number: '04',
+    icon: Globe2,
+    title: 'Cross-Border Fluency',
+    description:
+      'Rooted in Riyadh and Amsterdam with bilingual Arabic–English readiness, regional nuance, and international delivery standards.',
+  },
+] as const;
 
 export default function WhyLubbSection() {
   return (
     <section
       id="why-lubb"
-      data-surface="cream"
       aria-labelledby="why-lubb-heading"
-      className="relative border-b border-[#101111]/15 bg-[#E6E2DA] py-28 text-[#101111] md:py-36 lg:py-44"
+      className="relative border-b border-[#303533] bg-[#101112] py-24 text-[#F2F0E9] md:py-32"
     >
-      {/* Subtle Travertine Dither Texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-dither-light opacity-60"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12">
-        <div className="grid gap-16 lg:grid-cols-12 lg:items-start">
-          {/* Left Sticky Editorial Monograph Thesis */}
-          <div className="lg:sticky lg:top-32 lg:col-span-5">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-[#5D1E21]">
-              05 / EDITORIAL INTERMISSION · WHY LUBB
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Sticky Positioning Statement */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
+              Why LUBB
             </p>
-
             <h2
               id="why-lubb-heading"
-              className="mt-5 text-[clamp(2.5rem,4.8vw,4.5rem)] leading-[1.01] tracking-[-0.025em] text-[#101111]"
+              className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]"
             >
-              <span className="block font-display font-medium">One Partner.</span>
-              <span className="block font-serif font-normal italic text-[#5D1E21]">
-                A Complete Digital Ecosystem.
-              </span>
+              One partner. Built for lasting advantage.
             </h2>
-
-            <p className="mt-7 max-w-md text-base leading-[1.75] text-[#101111]/76">
-              Strategy, design, custom software, applied AI, and resilient infrastructure reach their highest expression when authored together by a single accountable studio.
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#A3A5A0]">
+              Conventional agencies stop at deliverables. LUBB connects brand clarity, technical execution, and commercial growth into a coherent system.
             </p>
 
-            <div className="mt-10 border-t border-[#101111]/16 pt-6">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#101111]/55">
-                PARTNERSHIP PRINCIPLE
-              </p>
-              <p className="mt-2 font-serif text-xl italic text-[#101111]">
-                “We build enduring digital architecture—never disposable agency deliverables.”
-              </p>
-
-              <Link
-                href="/about"
-                className="mt-7 inline-flex items-center gap-2.5 border-b border-[#5D1E21] pb-2 text-sm font-semibold text-[#101111] transition-colors hover:text-[#5D1E21]"
-              >
-                <span>Read Our Studio Approach</span>
-                <ArrowUpRight className="h-4 w-4 text-[#5D1E21]" aria-hidden="true" />
+            <div className="mt-8 border-t border-[#303533] pt-6">
+              <Link href="/about" className="group lubb-btn-secondary">
+                <span>About the Studio</span>
+                <ArrowUpRight
+                  className="h-4 w-4 text-[#1FB29A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>
 
-          {/* Right Unboxed Eight-Chapter Monograph Ledger */}
-          <div className="border-t border-[#101111]/18 lg:col-span-7">
-            {WHY_LUBB_PILLARS.map((pillar, idx) => (
-              <motion.div
-                key={pillar.number}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.55,
-                  delay: Math.min(idx * 0.04, 0.16),
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="grid gap-4 border-b border-[#101111]/16 py-8 sm:grid-cols-12 sm:items-baseline md:py-10"
-              >
-                <div className="sm:col-span-2">
-                  <span className="font-mono text-xs tabular-nums text-[#A6824A]">
-                    {pillar.number}
-                  </span>
-                </div>
+          {/* Right 2x2 High-Signal Differentiator Cards */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {DIFFERENTIATORS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.number}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={LUBB_VIEWPORT}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.06,
+                    ease: LUBB_EASE,
+                  }}
+                  className="flex flex-col justify-between rounded-2xl border border-[#303533] bg-[#1D2020] p-6 transition-colors duration-200 hover:border-[#1FB29A]/45 md:p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#303533] bg-[#252928] text-[#1FB29A]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums text-[#A3A5A0]">
+                        {item.number}
+                      </span>
+                    </div>
 
-                <div className="sm:col-span-4">
-                  <h3 className="font-display text-xl font-medium tracking-tight text-[#101111] md:text-2xl">
-                    {pillar.title}
-                  </h3>
-                </div>
-
-                <p className="text-sm leading-[1.75] text-[#101111]/74 sm:col-span-6">
-                  {pillar.description}
-                </p>
-              </motion.div>
-            ))}
+                    <h3 className="mt-6 font-display text-xl font-medium tracking-tight text-[#F2F0E9]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#A3A5A0]">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,31 +1,34 @@
 import HeroSection from '@/components/HeroSection';
 import CredibilityStrip from '@/components/CredibilityStrip';
 import IntroSection from '@/components/IntroSection';
+import AnimatedServicesSection from '@/components/AnimatedServicesSection';
 import FeaturedWork from '@/components/FeaturedWork';
-import ServicesExplorer from '@/components/ServicesExplorer';
-import AIAutomationSection from '@/components/AIAutomationSection';
-import WhyLubbSection from '@/components/WhyLubbSection';
 import ProcessSection from '@/components/ProcessSection';
-import TechnologySection from '@/components/TechnologySection';
+import WhyLubbSection from '@/components/WhyLubbSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
-import InsightsSection from '@/components/InsightsSection';
-import FinalCTASection from '@/components/FinalCTASection';
+import ContactSection from '@/components/ContactSection';
 
 export default function HomePage() {
   return (
     <>
+      {/* 1. Hero */}
       <HeroSection />
+      {/* 2. Trusted By */}
       <CredibilityStrip />
+      {/* 3. Introduction */}
       <IntroSection />
+      {/* 4. Capabilities / Animated Services */}
+      <AnimatedServicesSection />
+      {/* 5. Selected Work */}
       <FeaturedWork />
-      <ServicesExplorer />
-      <AIAutomationSection />
-      <WhyLubbSection />
+      {/* 6. Our Approach */}
       <ProcessSection />
-      <TechnologySection />
+      {/* 7. Why LUBB */}
+      <WhyLubbSection />
+      {/* 8. Testimonials */}
       <TestimonialsSection />
-      <InsightsSection />
-      <FinalCTASection />
+      {/* 9. Contact */}
+      <ContactSection />
     </>
   );
 }

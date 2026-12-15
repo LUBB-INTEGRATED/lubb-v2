@@ -14,7 +14,7 @@ interface ResilientImageProps {
   priority?: boolean;
   className?: string;
   fallbackTitle?: string;
-  fallbackAccent?: 'emerald' | 'burgundy' | 'gold';
+  fallbackAccent?: 'emerald' | 'burgundy' | 'gold' | 'teal';
 }
 
 export default function ResilientImage({
@@ -27,23 +27,14 @@ export default function ResilientImage({
   priority = false,
   className,
   fallbackTitle,
-  fallbackAccent = 'emerald',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
-    const gradientClass =
-      fallbackAccent === 'burgundy'
-        ? 'lubb-gradient-burgundy-depth'
-        : fallbackAccent === 'gold'
-          ? 'lubb-gradient-dark-emerald'
-          : 'lubb-gradient-dark-emerald';
-
     return (
       <div
         className={cn(
-          'relative flex h-full w-full items-end justify-between overflow-hidden p-8',
-          gradientClass,
+          'relative flex h-full w-full items-end justify-between overflow-hidden bg-[#1D2020] p-8',
           className
         )}
         role="img"
@@ -51,9 +42,9 @@ export default function ResilientImage({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 border border-[#A6824A]/20"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#1FB29A]"
         />
-        <span className="font-serif text-2xl italic text-[#E6E2DA]/80">
+        <span className="font-display text-xl font-medium text-[#F2F0E9]/80">
           {fallbackTitle || alt}
         </span>
       </div>

@@ -1,44 +1,73 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme inline {
   --font-display: "Syne", system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-lubb-charcoal: #101111;
-  --color-lubb-charcoal-deep: #0c0d0d;
-  --color-lubb-charcoal-step: #151716;
-  --color-lubb-charcoal-lift: #1a1c1b;
-  --color-lubb-emerald: #154230;
-  --color-lubb-emerald-mid: #265b43;
-  --color-lubb-emerald-light: #326044;
-  --color-lubb-burgundy: #5d1e21;
-  --color-lubb-gold: #a6824a;
-  --color-lubb-cream: #e6e2da;
+  /* LUBB Semantic Color Palette */
+  --color-lubb-bg: #101112;
+  --color-lubb-bg-secondary: #17191a;
+  --color-lubb-card: #1d2020;
+  --color-lubb-elevated: #252928;
+  --color-lubb-text: #f2f0e9;
+  --color-lubb-text-secondary: #a3a5a0;
+  --color-lubb-accent: #1fb29a;
+  --color-lubb-accent-hover: #25c7ac;
+  --color-lubb-border: #303533;
+}
+
+:root {
+  /* ==========================================================================
+     LUBB — STRICT DARK SEMANTIC DESIGN TOKENS
+     ========================================================================== */
+  --lubb-bg: #101112;
+  --lubb-bg-secondary: #17191a;
+  --lubb-surface-card: #1d2020;
+  --lubb-surface-elevated: #252928;
+
+  --lubb-text-primary: #f2f0e9;
+  --lubb-text-secondary: #a3a5a0;
+  --lubb-text-muted: rgba(163, 165, 160, 0.72);
+
+  /* Primary Accent — Strictly CTAs, interactive states & key indicators */
+  --lubb-accent: #1fb29a;
+  --lubb-accent-hover: #25c7ac;
+  --lubb-accent-subtle: rgba(31, 178, 154, 0.12);
+
+  --lubb-border: #303533;
+  --lubb-border-hover: rgba(242, 240, 233, 0.22);
+
+  /* Consistent Architectural Radius Scale */
+  --lubb-radius-card: 16px;
+  --lubb-radius-panel: 12px;
+  --lubb-radius-control: 8px;
+
+  /* Motion Timing */
+  --lubb-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background-color: #101111;
-    color: #e6e2da;
+    background-color: var(--lubb-bg);
+    color: var(--lubb-text-primary);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #101111;
-    color: #e6e2da;
+    background-color: var(--lubb-bg);
+    color: var(--lubb-text-primary);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #154230;
-    color: #e6e2da;
+    background-color: var(--lubb-accent);
+    color: #101112;
   }
 
   h1,
@@ -49,168 +78,80 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid #a6824a;
-    outline-offset: 4px;
+    outline: 1.5px solid var(--lubb-accent);
+    outline-offset: 3px;
   }
 }
 
-/* Official LUBB Integrated Gradient System (Strictly 5 Brand Colors) */
-.lubb-gradient-signature {
-  background-image: linear-gradient(
-    120deg,
-    #154230 0%,
-    #326044 35%,
-    #a6824a 75%,
-    #e6e2da 100%
-  );
-}
+/* ============================================================================
+   REUSABLE SEMANTIC COMPONENT PRIMITIVES
+   ============================================================================ */
 
-.lubb-gradient-signature-text {
-  background-image: linear-gradient(
-    120deg,
-    #326044 0%,
-    #a6824a 52%,
-    #e6e2da 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.lubb-gradient-dark-emerald {
-  background-image: linear-gradient(
-    135deg,
-    #101111 0%,
-    #154230 55%,
-    #101111 100%
-  );
-}
-
-.lubb-gradient-burgundy-depth {
-  background-image: linear-gradient(
-    135deg,
-    #101111 0%,
-    #5d1e21 60%,
-    #101111 100%
-  );
-}
-
-.lubb-gradient-antique-gold {
-  background-image: linear-gradient(
-    120deg,
-    #a6824a 0%,
-    #e6e2da 45%,
-    #a6824a 100%
-  );
-}
-
-.lubb-gradient-antique-gold-text {
-  background-image: linear-gradient(
-    120deg,
-    #a6824a 0%,
-    #e6e2da 50%,
-    #a6824a 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.lubb-gradient-emerald-atmosphere {
-  background-image: radial-gradient(
-    ellipse at 50% 45%,
-    rgba(21, 66, 48, 0.58) 0%,
-    rgba(16, 17, 17, 0.96) 72%
-  );
-}
-
-/* Architectural Dithered / Fine Film Grain Surface */
-.lubb-dither-overlay {
-  background-image: radial-gradient(rgba(230, 226, 218, 0.055) 0.75px, transparent 0);
-  background-size: 18px 18px;
-}
-
-.lubb-dither-light {
-  background-image: radial-gradient(rgba(16, 17, 17, 0.07) 0.75px, transparent 0);
-  background-size: 18px 18px;
-}
-
-/* Architectural Hairline Grid Rules */
-.lubb-hairline-top {
-  border-top: 1px solid rgba(166, 130, 74, 0.22);
-}
-
-.lubb-hairline-bottom {
-  border-bottom: 1px solid rgba(166, 130, 74, 0.22);
-}
-
-/* Dual-Layer Kinetic Vertical Link Roll */
-.lubb-roll-link {
-  position: relative;
+.lubb-btn-primary {
   display: inline-flex;
-  overflow: hidden;
-  line-height: 1.25;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--lubb-radius-control);
+  background-color: var(--lubb-accent);
+  color: #101112;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--lubb-ease), transform 0.2s var(--lubb-ease);
 }
 
-.lubb-roll-link-primary,
-.lubb-roll-link-secondary {
-  display: inline-block;
-  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+.lubb-btn-primary:hover {
+  background-color: var(--lubb-accent-hover);
 }
 
-.lubb-roll-link-secondary {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: #a6824a;
+.lubb-btn-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--lubb-radius-control);
+  border: 1px solid var(--lubb-border);
+  background-color: var(--lubb-surface-card);
+  color: var(--lubb-text-primary);
+  padding: 0.65rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--lubb-ease), background-color 0.2s var(--lubb-ease),
+    color 0.2s var(--lubb-ease);
 }
 
-.lubb-roll-link:hover .lubb-roll-link-primary,
-.lubb-roll-link:focus-visible .lubb-roll-link-primary {
-  transform: translateY(-100%);
+.lubb-btn-secondary:hover {
+  border-color: var(--lubb-accent);
+  background-color: var(--lubb-surface-elevated);
+  color: var(--lubb-text-primary);
 }
 
-.lubb-roll-link:hover .lubb-roll-link-secondary,
-.lubb-roll-link:focus-visible .lubb-roll-link-secondary {
-  transform: translateY(-100%);
+.lubb-card {
+  border-radius: var(--lubb-radius-card);
+  border: 1px solid var(--lubb-border);
+  background-color: var(--lubb-surface-card);
+  transition: border-color 0.25s var(--lubb-ease), background-color 0.25s var(--lubb-ease);
 }
 
-/* Darkroom Image Desaturation-to-Richness Hover Treatment */
-.lubb-darkroom-media {
-  filter: saturate(0.76) contrast(1.04);
-  transition: filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+.lubb-card:hover {
+  border-color: rgba(242, 240, 233, 0.22);
 }
 
-.group:hover .lubb-darkroom-media,
-.lubb-darkroom-media:hover {
-  filter: saturate(1.04) contrast(1.02);
+/* Optical dark-mode body copy compensation */
+.lubb-copy {
+  letter-spacing: 0.008em;
 }
 
-/* Optical Dark Mode Compensation */
-.lubb-dark-copy {
-  letter-spacing: 0.012em;
-}
-
-/* Subtle Ambient Gradient Drift */
-@keyframes lubbGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.lubb-animate-gradient {
-  background-size: 200% 200%;
-  animation: lubbGradientShift 16s ease-in-out infinite;
+/* Subtle architectural dot grid for visual mockups only */
+.lubb-grid-subtle {
+  background-image: radial-gradient(rgba(242, 240, 233, 0.07) 1px, transparent 0);
+  background-size: 20px 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,162 +159,11 @@
     scroll-behavior: auto;
   }
 
-  .lubb-animate-gradient {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
-  .lubb-roll-link-primary,
-  .lubb-roll-link-secondary {
-    transition: none;
-  }
-
-  .lubb-eco-core-pulse,
-  .lubb-eco-growth-ring,
-  .lubb-eco-growth-rise,
-  .lubb-eco-conduit-flow,
-  .lubb-eco-cap-1,
-  .lubb-eco-cap-2,
-  .lubb-eco-cap-3,
-  .lubb-eco-cap-4,
-  .lubb-eco-cap-5,
-  .lubb-eco-cap-6,
-  .lubb-eco-swatch,
-  .lubb-eco-browser-mask,
-  .lubb-eco-chart-draw,
-  .lubb-eco-ai-step-1,
-  .lubb-eco-ai-step-2,
-  .lubb-eco-ai-step-3,
-  .lubb-eco-bar-rise,
-  .lubb-eco-infra-sync {
-    animation: none !important;
-  }
-}
-
-/* ============================================================================
-   THE LUBB BUSINESS ECOSYSTEM — 16s Seamless 4-Phase Architectural Choreography
-   Phase 1 (0–18%): The Core emerges
-   Phase 2 (18–48%): Six capabilities activate with distinct domain micro-motion
-   Phase 3 (48–74%): Architectural pathways connect capabilities to the core
-   Phase 4 (74–94%): Unified ecosystem breathes and expands upward (Growth)
-   94–100%: Seamless settle back to Core without any visible reset
-   ============================================================================ */
-
-@keyframes lubbEcoCorePulse {
-  0%, 100% { opacity: 0.72; transform: scale(1); }
-  10%, 18% { opacity: 1; transform: scale(1.03); }
-  52% { opacity: 0.85; transform: scale(1); }
-  78%, 90% { opacity: 1; transform: scale(1.045); }
-}
-
-@keyframes lubbEcoGrowthRing {
-  0%, 70%, 100% { opacity: 0; transform: scale(0.86); }
-  80% { opacity: 0.42; transform: scale(1.04); }
-  93% { opacity: 0.14; transform: scale(1.16); }
-}
-
-@keyframes lubbEcoGrowthRise {
-  0%, 72%, 100% { opacity: 0.35; transform: translateY(4px); }
-  82%, 91% { opacity: 1; transform: translateY(-4px); }
-}
-
-@keyframes lubbEcoConduitFlow {
-  0%, 44% { stroke-dashoffset: 240; opacity: 0.12; }
-  50% { opacity: 0.92; }
-  72% { stroke-dashoffset: 0; opacity: 0.95; }
-  88% { stroke-dashoffset: 0; opacity: 0.65; }
-  98%, 100% { stroke-dashoffset: 0; opacity: 0.12; }
-}
-
-@keyframes lubbEcoCapAccent {
-  0%, 100% { opacity: 0.84; }
-  12%, 28% { opacity: 1; }
-  76%, 92% { opacity: 1; }
-}
-
-@keyframes lubbEcoSwatchFan {
-  0%, 16%, 96%, 100% { transform: translateX(0px); }
-  26%, 88% { transform: translateX(6px); }
-}
-
-@keyframes lubbEcoBrowserMask {
-  0%, 20%, 96%, 100% { transform: scaleX(0.45); opacity: 0.65; }
-  30%, 88% { transform: scaleX(1); opacity: 1; }
-}
-
-@keyframes lubbEcoChartDraw {
-  0%, 24%, 97%, 100% { stroke-dashoffset: 140; opacity: 0.55; }
-  38%, 88% { stroke-dashoffset: 0; opacity: 1; }
-}
-
-@keyframes lubbEcoAiStep {
-  0%, 28%, 95%, 100% { opacity: 0.42; }
-  36%, 48% { opacity: 1; }
-  78%, 90% { opacity: 0.92; }
-}
-
-@keyframes lubbEcoBarRise {
-  0%, 34%, 96%, 100% { transform: scaleY(0.58); }
-  45%, 88% { transform: scaleY(1); }
-}
-
-@keyframes lubbEcoInfraSync {
-  0%, 38%, 96%, 100% { opacity: 0.48; transform: translateY(0px); }
-  48%, 88% { opacity: 1; transform: translateY(-2px); }
-}
-
-.lubb-eco-core-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lubbEcoCorePulse 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-growth-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lubbEcoGrowthRing 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-growth-rise {
-  animation: lubbEcoGrowthRise 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-conduit-flow {
-  stroke-dasharray: 240;
-  animation: lubbEcoConduitFlow 16s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.lubb-eco-cap-1 { animation: lubbEcoCapAccent 16s ease-in-out infinite 2.4s; }
-.lubb-eco-cap-2 { animation: lubbEcoCapAccent 16s ease-in-out infinite 3.0s; }
-.lubb-eco-cap-3 { animation: lubbEcoCapAccent 16s ease-in-out infinite 3.6s; }
-.lubb-eco-cap-4 { animation: lubbEcoCapAccent 16s ease-in-out infinite 4.2s; }
-.lubb-eco-cap-5 { animation: lubbEcoCapAccent 16s ease-in-out infinite 4.8s; }
-.lubb-eco-cap-6 { animation: lubbEcoCapAccent 16s ease-in-out infinite 5.4s; }
-
-.lubb-eco-swatch {
-  animation: lubbEcoSwatchFan 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-browser-mask {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: lubbEcoBrowserMask 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-chart-draw {
-  stroke-dasharray: 140;
-  animation: lubbEcoChartDraw 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-ai-step-1 { animation: lubbEcoAiStep 16s ease-in-out infinite 0s; }
-.lubb-eco-ai-step-2 { animation: lubbEcoAiStep 16s ease-in-out infinite 0.55s; }
-.lubb-eco-ai-step-3 { animation: lubbEcoAiStep 16s ease-in-out infinite 1.1s; }
-
-.lubb-eco-bar-rise {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: lubbEcoBarRise 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.lubb-eco-infra-sync {
-  animation: lubbEcoInfraSync 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
