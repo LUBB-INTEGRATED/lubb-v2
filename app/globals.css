@@ -226,4 +226,154 @@
   .lubb-roll-link-secondary {
     transition: none;
   }
+
+  .lubb-eco-core-pulse,
+  .lubb-eco-growth-ring,
+  .lubb-eco-growth-rise,
+  .lubb-eco-conduit-flow,
+  .lubb-eco-cap-1,
+  .lubb-eco-cap-2,
+  .lubb-eco-cap-3,
+  .lubb-eco-cap-4,
+  .lubb-eco-cap-5,
+  .lubb-eco-cap-6,
+  .lubb-eco-swatch,
+  .lubb-eco-browser-mask,
+  .lubb-eco-chart-draw,
+  .lubb-eco-ai-step-1,
+  .lubb-eco-ai-step-2,
+  .lubb-eco-ai-step-3,
+  .lubb-eco-bar-rise,
+  .lubb-eco-infra-sync {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   THE LUBB BUSINESS ECOSYSTEM — 16s Seamless 4-Phase Architectural Choreography
+   Phase 1 (0–18%): The Core emerges
+   Phase 2 (18–48%): Six capabilities activate with distinct domain micro-motion
+   Phase 3 (48–74%): Architectural pathways connect capabilities to the core
+   Phase 4 (74–94%): Unified ecosystem breathes and expands upward (Growth)
+   94–100%: Seamless settle back to Core without any visible reset
+   ============================================================================ */
+
+@keyframes lubbEcoCorePulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  10%, 18% { opacity: 1; transform: scale(1.03); }
+  52% { opacity: 0.85; transform: scale(1); }
+  78%, 90% { opacity: 1; transform: scale(1.045); }
+}
+
+@keyframes lubbEcoGrowthRing {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.86); }
+  80% { opacity: 0.42; transform: scale(1.04); }
+  93% { opacity: 0.14; transform: scale(1.16); }
+}
+
+@keyframes lubbEcoGrowthRise {
+  0%, 72%, 100% { opacity: 0.35; transform: translateY(4px); }
+  82%, 91% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes lubbEcoConduitFlow {
+  0%, 44% { stroke-dashoffset: 240; opacity: 0.12; }
+  50% { opacity: 0.92; }
+  72% { stroke-dashoffset: 0; opacity: 0.95; }
+  88% { stroke-dashoffset: 0; opacity: 0.65; }
+  98%, 100% { stroke-dashoffset: 0; opacity: 0.12; }
+}
+
+@keyframes lubbEcoCapAccent {
+  0%, 100% { opacity: 0.84; }
+  12%, 28% { opacity: 1; }
+  76%, 92% { opacity: 1; }
+}
+
+@keyframes lubbEcoSwatchFan {
+  0%, 16%, 96%, 100% { transform: translateX(0px); }
+  26%, 88% { transform: translateX(6px); }
+}
+
+@keyframes lubbEcoBrowserMask {
+  0%, 20%, 96%, 100% { transform: scaleX(0.45); opacity: 0.65; }
+  30%, 88% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes lubbEcoChartDraw {
+  0%, 24%, 97%, 100% { stroke-dashoffset: 140; opacity: 0.55; }
+  38%, 88% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes lubbEcoAiStep {
+  0%, 28%, 95%, 100% { opacity: 0.42; }
+  36%, 48% { opacity: 1; }
+  78%, 90% { opacity: 0.92; }
+}
+
+@keyframes lubbEcoBarRise {
+  0%, 34%, 96%, 100% { transform: scaleY(0.58); }
+  45%, 88% { transform: scaleY(1); }
+}
+
+@keyframes lubbEcoInfraSync {
+  0%, 38%, 96%, 100% { opacity: 0.48; transform: translateY(0px); }
+  48%, 88% { opacity: 1; transform: translateY(-2px); }
+}
+
+.lubb-eco-core-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lubbEcoCorePulse 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-growth-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lubbEcoGrowthRing 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-growth-rise {
+  animation: lubbEcoGrowthRise 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-conduit-flow {
+  stroke-dasharray: 240;
+  animation: lubbEcoConduitFlow 16s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lubb-eco-cap-1 { animation: lubbEcoCapAccent 16s ease-in-out infinite 2.4s; }
+.lubb-eco-cap-2 { animation: lubbEcoCapAccent 16s ease-in-out infinite 3.0s; }
+.lubb-eco-cap-3 { animation: lubbEcoCapAccent 16s ease-in-out infinite 3.6s; }
+.lubb-eco-cap-4 { animation: lubbEcoCapAccent 16s ease-in-out infinite 4.2s; }
+.lubb-eco-cap-5 { animation: lubbEcoCapAccent 16s ease-in-out infinite 4.8s; }
+.lubb-eco-cap-6 { animation: lubbEcoCapAccent 16s ease-in-out infinite 5.4s; }
+
+.lubb-eco-swatch {
+  animation: lubbEcoSwatchFan 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-browser-mask {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lubbEcoBrowserMask 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-chart-draw {
+  stroke-dasharray: 140;
+  animation: lubbEcoChartDraw 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-ai-step-1 { animation: lubbEcoAiStep 16s ease-in-out infinite 0s; }
+.lubb-eco-ai-step-2 { animation: lubbEcoAiStep 16s ease-in-out infinite 0.55s; }
+.lubb-eco-ai-step-3 { animation: lubbEcoAiStep 16s ease-in-out infinite 1.1s; }
+
+.lubb-eco-bar-rise {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: lubbEcoBarRise 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.lubb-eco-infra-sync {
+  animation: lubbEcoInfraSync 16s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
