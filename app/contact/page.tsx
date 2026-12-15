@@ -18,7 +18,7 @@ export default async function ContactPage({
   const { service } = await searchParams;
 
   return (
-    <section className="relative overflow-hidden border-b border-[#141211]/12 bg-[#EFEAE1] pb-24 pt-32 text-[#141211] md:pb-32 md:pt-40">
+    <section className="relative overflow-hidden border-b border-[#111112]/12 bg-[#F2EEE5] pb-24 pt-32 text-[#111112] md:pb-32 md:pt-40">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 lubb-cream-ambient"
@@ -32,12 +32,12 @@ export default async function ContactPage({
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Left Advisory Details */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E222B]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#713B46]">
               Start a Project
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#141211]">
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#111112]">
               Let’s build what comes next{' '}
-              <span className="font-serif font-normal italic text-[#6E222B]">
+              <span className="font-serif font-normal italic text-[#713B46]">
                 together.
               </span>
             </h1>
@@ -45,15 +45,15 @@ export default async function ContactPage({
               Share your goals, timeline, and required capabilities. Our leadership team will review your brief and follow up with clear next steps.
             </p>
 
-            <div className="mt-10 divide-y divide-[#141211]/12 border-y border-[#141211]/12">
+            <div className="mt-10 divide-y divide-[#111112]/12 border-y border-[#111112]/12">
               <div className="py-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E222B]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#713B46]">
                   Direct Desk
                 </p>
-                <p className="mt-2 font-display text-xl text-[#141211]">
+                <p className="mt-2 font-display text-xl text-[#111112]">
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="transition-colors hover:text-[#6E222B]"
+                    className="transition-colors hover:text-[#713B46]"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -61,7 +61,7 @@ export default async function ContactPage({
               </div>
 
               <div className="py-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E222B]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#713B46]">
                   Regional Desks
                 </p>
                 <ul className="mt-3 space-y-2 text-sm text-[#5C554E]">

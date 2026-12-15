@@ -46,7 +46,7 @@ export default function Breadcrumbs({
                 <Link
                   href={item.href}
                   className={`transition-colors ${
-                    isCream ? 'hover:text-[#6E222B]' : 'hover:text-[#F4EFE8]'
+                    isCream ? 'hover:text-[#713B46]' : 'hover:text-[#F4EFE8]'
                   }`}
                 >
                   {item.label}
@@ -54,7 +54,7 @@ export default function Breadcrumbs({
               ) : (
                 <span
                   aria-current={isLast ? 'page' : undefined}
-                  className={isCream ? 'text-[#6E222B]' : 'text-[#B45B67]'}
+                  className={isCream ? 'text-[#713B46]' : 'text-[#B06C7A]'}
                 >
                   {item.label}
                 </span>
@@ -62,7 +62,7 @@ export default function Breadcrumbs({
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className={isCream ? 'text-[#141211]/25' : 'text-[#2A2729]'}
+                  className={isCream ? 'text-[#111112]/25' : 'text-[#2A282B]'}
                 >
                   /
                 </span>

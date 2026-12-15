@@ -34,7 +34,7 @@ export default function ResilientImage({
     return (
       <div
         className={cn(
-          'relative flex h-full w-full items-end justify-between overflow-hidden bg-[#171618] p-8',
+          'relative flex h-full w-full items-end justify-between overflow-hidden bg-[#19181A] p-8',
           className
         )}
         role="img"
@@ -42,7 +42,7 @@ export default function ResilientImage({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#6E222B]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#713B46]"
         />
         <span className="font-display text-xl font-medium text-[#F4EFE8]/80">
           {fallbackTitle || alt}

@@ -60,13 +60,13 @@ function HeroFocalVisual({
     <div
       onMouseEnter={() => onPauseChange(true)}
       onMouseLeave={() => onPauseChange(false)}
-      className="overflow-hidden rounded-2xl border border-[#2A2729] bg-[#171618]"
+      className="overflow-hidden rounded-2xl border border-[#B49A70]/22 bg-[#19181A]"
     >
       {/* Interactive Pillar Switcher */}
       <div
         role="tablist"
         aria-label="Preview LUBB integrated capabilities"
-        className="grid grid-cols-4 border-b border-[#2A2729] bg-[#141315]"
+        className="grid grid-cols-4 border-b border-[#2A282B] bg-[#161517]"
       >
         {PILLARS.map((pillar) => {
           const isActive = pillar.id === activeId;
@@ -83,7 +83,7 @@ function HeroFocalVisual({
                   : 'text-[#A9A29B] hover:text-[#F4EFE8]'
               }`}
             >
-              <span className="hidden font-mono text-[10px] tabular-nums text-[#B45B67] sm:inline">
+              <span className="hidden font-mono text-[10px] tabular-nums text-[#B49A70] sm:inline">
                 {pillar.num}
               </span>
               <span>{pillar.label}</span>
@@ -91,7 +91,7 @@ function HeroFocalVisual({
                 <motion.span
                   layoutId="hero-pillar-indicator"
                   transition={{ duration: 0.3, ease: LUBB_EASE }}
-                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#B45B67]"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#713B46]"
                 />
               )}
             </button>
@@ -100,7 +100,7 @@ function HeroFocalVisual({
       </div>
 
       {/* Unified Visual Viewport */}
-      <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0E0E10] p-5 sm:p-7">
+      <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#111112] p-5 sm:p-7">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 lubb-grid-subtle opacity-60"
@@ -116,28 +116,28 @@ function HeroFocalVisual({
               transition={{ duration: 0.36, ease: LUBB_EASE }}
               className="relative z-10 flex h-full flex-col justify-between"
             >
-              <div className="flex items-center justify-between border-b border-[#2A2729] pb-3">
+              <div className="flex items-center justify-between border-b border-[#2A282B] pb-3">
                 <span className="text-xs font-medium text-[#F4EFE8]">
-                  Transformation Architecture
+                  Mavera Hospitality · Growth Roadmap
                 </span>
-                <span className="font-mono text-[11px] tabular-nums text-[#B45B67]">
-                  Q1 — Q4 Roadmap
+                <span className="font-mono text-[11px] tabular-nums text-[#B06C7A]">
+                  Riyadh · Q1–Q4
                 </span>
               </div>
 
               {/* Connected Strategic Phase Diagram */}
               <div className="my-auto grid grid-cols-3 gap-3 py-4">
                 {[
-                  { phase: '01', name: 'Discovery & Audit', progress: 100 },
-                  { phase: '02', name: 'Product Strategy', progress: 78 },
-                  { phase: '03', name: 'Market Rollout', progress: 44 },
+                  { phase: '01', name: 'Venue Market Audit', progress: 100 },
+                  { phase: '02', name: 'Booking Platform', progress: 84 },
+                  { phase: '03', name: 'Multi-Hall Scale', progress: 62 },
                 ].map((stage, idx) => (
                   <motion.div
                     key={stage.phase}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.08, duration: 0.4, ease: LUBB_EASE }}
-                    className="rounded-xl border border-[#2A2729] bg-[#171618] p-3.5"
+                    className="rounded-xl border border-[#2A282B] bg-[#19181A] p-3.5"
                   >
                     <span className="font-mono text-[10px] tabular-nums text-[#A9A29B]">
                       Phase {stage.phase}
@@ -152,7 +152,7 @@ function HeroFocalVisual({
                         transition={{ delay: 0.15 + idx * 0.1, duration: 0.6, ease: LUBB_EASE }}
                         style={{ transformOrigin: 'left' }}
                         className={`h-full w-full ${
-                          idx === 0 ? 'bg-[#B45B67]' : 'bg-[#7A353F]'
+                          idx === 0 ? 'bg-[#B06C7A]' : 'bg-[#713B46]'
                         }`}
                       />
                     </div>
@@ -161,23 +161,23 @@ function HeroFocalVisual({
               </div>
 
               {/* Bottom Strategic Alignment Strip */}
-              <div className="grid grid-cols-3 gap-3 border-t border-[#2A2729] pt-3.5">
+              <div className="grid grid-cols-3 gap-3 border-t border-[#2A282B] pt-3.5">
                 <div>
-                  <span className="block text-[11px] text-[#A9A29B]">Scope</span>
-                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#F4EFE8]">
-                    Brand + Platform
+                  <span className="block text-[11px] text-[#A9A29B]">Bookings</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium tabular-nums text-[#F4EFE8]">
+                    1,428 Managed
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-[#A9A29B]">Markets</span>
-                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#F4EFE8]">
-                    KSA · NL · Global
+                  <span className="block text-[11px] text-[#A9A29B]">Monthly Volume</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium tabular-nums text-[#F4EFE8]">
+                    SAR 487,200
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[11px] text-[#A9A29B]">Alignment</span>
-                  <span className="mt-0.5 block font-mono text-xs font-medium text-[#B45B67]">
-                    Unified Model
+                  <span className="block text-[11px] text-[#A9A29B]">Occupancy</span>
+                  <span className="mt-0.5 block font-mono text-xs font-medium tabular-nums text-[#B06C7A]">
+                    76% Active
                   </span>
                 </div>
               </div>
@@ -194,28 +194,28 @@ function HeroFocalVisual({
               className="relative z-10 grid h-full grid-cols-12 gap-3"
             >
               {/* Brand Photography Showcase */}
-              <div className="relative col-span-7 overflow-hidden rounded-xl border border-[#2A2729] bg-[#171618]">
+              <div className="relative col-span-7 overflow-hidden rounded-xl border border-[#2A282B] bg-[#19181A]">
                 <ResilientImage
-                  src="/images/hero_flagship_lifestyle_1797326212059.jpg"
-                  alt="Editorial brand direction and flagship digital experience composition"
+                  src="/images/work_nukhbat_branding_1797339734370.jpg"
+                  alt="Nukhbat Heritage Holdings deep burgundy embossed brand dossier and cream stationery"
                   priority
                   sizes="(max-width: 1024px) 60vw, 30vw"
-                  fallbackTitle="Brand & Digital"
+                  fallbackTitle="Nukhbat Identity"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0E10]/80 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111112]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                   <span className="text-xs font-medium text-[#F4EFE8]">
-                    Flagship Experience
+                    Nukhbat · Brand System
                   </span>
-                  <span className="font-mono text-[10px] text-[#B45B67]">
-                    UI / Art Direction
+                  <span className="font-mono text-[10px] text-[#B06C7A]">
+                    Identity &amp; Flagship
                   </span>
                 </div>
               </div>
 
               {/* Typography & Swatch Spec Column */}
               <div className="col-span-5 flex flex-col justify-between gap-3">
-                <div className="flex-1 rounded-xl border border-[#2A2729] bg-[#171618] p-3.5">
+                <div className="flex-1 rounded-xl border border-[#2A282B] bg-[#19181A] p-3.5">
                   <span className="font-mono text-[10px] text-[#A9A29B]">
                     Type System
                   </span>
@@ -227,15 +227,15 @@ function HeroFocalVisual({
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#2A2729] bg-[#171618] p-3.5">
+                <div className="rounded-xl border border-[#2A282B] bg-[#19181A] p-3.5">
                   <span className="font-mono text-[10px] text-[#A9A29B]">
                     Identity Palette
                   </span>
                   <div className="mt-2.5 grid grid-cols-4 gap-1.5">
-                    <span className="h-5 rounded bg-[#5D1E21]" />
+                    <span className="h-5 rounded bg-[#713B46]" />
                     <span className="h-5 rounded bg-[#14231E]" />
-                    <span className="h-5 rounded bg-[#EFEAE1]" />
-                    <span className="h-5 rounded bg-[#B89F8B]" />
+                    <span className="h-5 rounded bg-[#F2EEE5]" />
+                    <span className="h-5 rounded bg-[#B49A70]" />
                   </div>
                 </div>
               </div>
@@ -251,30 +251,30 @@ function HeroFocalVisual({
               transition={{ duration: 0.36, ease: LUBB_EASE }}
               className="relative z-10 flex h-full flex-col justify-between gap-3"
             >
-              <div className="flex items-center justify-between rounded-xl border border-[#2A2729] bg-[#171618] px-4 py-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-[#2A282B] bg-[#19181A] px-4 py-2.5">
                 <span className="font-mono text-[11px] text-[#F4EFE8]">
-                  Product Workspace &amp; AI Core
+                  Mavera · Operations Platform
                 </span>
-                <span className="font-mono text-[10px] text-[#B45B67]">
-                  API Synced
+                <span className="font-mono text-[10px] text-[#B06C7A]">
+                  Riyadh Live
                 </span>
               </div>
 
               <div className="grid flex-1 grid-cols-12 gap-3">
-                <div className="col-span-7 flex flex-col justify-between rounded-xl border border-[#2A2729] bg-[#171618] p-4">
+                <div className="col-span-7 flex flex-col justify-between rounded-xl border border-[#2A282B] bg-[#19181A] p-4">
                   <div>
                     <span className="font-mono text-[10px] text-[#A9A29B]">
-                      Application Modules
+                      Active Hall Modules
                     </span>
                     <div className="mt-3 space-y-2">
                       {[
-                        { label: 'Next.js Web Platform', state: 'Deployed' },
-                        { label: 'Client Portal & Auth', state: 'Active' },
-                        { label: 'AI Intake Agent', state: 'Routing' },
+                        { label: 'Main Hall Booking', state: 'Confirmed' },
+                        { label: 'Garden Hall Calendar', state: 'Synced' },
+                        { label: 'AI Concierge Triage', state: 'Active' },
                       ].map((row, idx) => (
                         <div
                           key={row.label}
-                          className="flex items-center justify-between rounded-lg bg-[#201E21] px-3 py-2 text-xs"
+                          className="flex items-center justify-between rounded-lg bg-[#222023] px-3 py-2 text-xs"
                         >
                           <span className="text-[#F4EFE8]">{row.label}</span>
                           <span
@@ -290,17 +290,21 @@ function HeroFocalVisual({
                   </div>
                 </div>
 
-                <div className="col-span-5 flex flex-col justify-between rounded-xl border border-[#2A2729] bg-[#171618] p-4">
+                <div className="col-span-5 flex flex-col justify-between overflow-hidden rounded-xl border border-[#2A282B] bg-[#19181A] p-3">
                   <span className="font-mono text-[10px] text-[#A9A29B]">
-                    Mobile Companion
+                    Venue Booking App
                   </span>
-                  <div className="my-2 space-y-2 rounded-lg border border-[#2A2729] bg-[#0E0E10] p-2.5">
-                    <div className="h-2 w-12 rounded bg-[#B45B67]/85" />
-                    <div className="h-1.5 w-full rounded bg-[#242124]" />
-                    <div className="h-1.5 w-4/5 rounded bg-[#242124]" />
+                  <div className="relative my-2 flex-1 overflow-hidden rounded-lg border border-[#2A282B] bg-[#111112]">
+                    <ResilientImage
+                      src="/images/work_mavera_hospitality_1797339736308.jpg"
+                      alt="Mavera private hospitality hall reception lobby"
+                      sizes="(max-width: 1024px) 40vw, 18vw"
+                      fallbackTitle="Mavera Venue"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111112]/75 via-transparent to-transparent" />
                   </div>
-                  <span className="font-mono text-[10px] text-[#A9A29B]">
-                    iOS · Android · Web
+                  <span className="font-mono text-[10px] tabular-nums text-[#F4EFE8]">
+                    SAR 487.2K · 76% Occ.
                   </span>
                 </div>
               </div>
@@ -319,14 +323,14 @@ function HeroFocalVisual({
               <div className="flex items-center justify-between">
                 <div>
                   <span className="block text-xs font-medium text-[#F4EFE8]">
-                    Qualified Demand Trajectory
+                    RabwaTech · Pipeline Growth
                   </span>
                   <span className="block text-[11px] text-[#A9A29B]">
-                    Organic SEO · Paid Acquisition · Automation
+                    142,390 Sessions · 3.4% Demo Conversion
                   </span>
                 </div>
                 <span className="font-mono text-xs font-medium tabular-nums text-[#1FB29A]">
-                  +38% Conversion Rate
+                  +142% Organic Pipeline
                 </span>
               </div>
 
@@ -334,7 +338,7 @@ function HeroFocalVisual({
                 viewBox="0 0 420 130"
                 className="my-2 h-[120px] w-full overflow-visible"
                 role="img"
-                aria-label="Illustrative conversion and organic growth trajectory"
+                aria-label="RabwaTech organic pipeline growth trajectory"
               >
                 {[30, 70, 110].map((y) => (
                   <line
@@ -343,7 +347,7 @@ function HeroFocalVisual({
                     y1={y}
                     x2="420"
                     y2={y}
-                    stroke="#2A2729"
+                    stroke="#2A282B"
                     strokeWidth="1"
                   />
                 ))}
@@ -367,14 +371,14 @@ function HeroFocalVisual({
                     cx={pt.x}
                     cy={pt.y}
                     r="4"
-                    fill="#0E0E10"
+                    fill="#111112"
                     stroke="#1FB29A"
                     strokeWidth="2"
                   />
                 ))}
               </svg>
 
-              <div className="grid grid-cols-3 gap-3 border-t border-[#2A2729] pt-3">
+              <div className="grid grid-cols-3 gap-3 border-t border-[#2A282B] pt-3">
                 {[
                   { k: 'Technical SEO', v: 'Indexed EN / AR' },
                   { k: 'Pipeline Routing', v: 'Automated' },
@@ -394,7 +398,7 @@ function HeroFocalVisual({
       </div>
 
       {/* Quiet Context Bar */}
-      <div className="flex items-center justify-between gap-4 border-t border-[#2A2729] bg-[#141315] px-5 py-3.5">
+      <div className="flex items-center justify-between gap-4 border-t border-[#2A282B] bg-[#161517] px-5 py-3.5">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-[#F4EFE8]">
             {activePillar.headline}
@@ -403,10 +407,10 @@ function HeroFocalVisual({
         </div>
         <Link
           href={activePillar.href}
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#F4EFE8] transition-colors hover:text-[#B45B67] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1 text-xs font-medium text-[#F4EFE8] transition-colors hover:text-[#B06C7A] whitespace-nowrap shrink-0"
         >
           <span>Explore</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-[#B45B67]" aria-hidden="true" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#B06C7A]" aria-hidden="true" />
         </Link>
       </div>
     </div>
@@ -431,7 +435,7 @@ export default function HeroSection() {
   return (
     <section
       aria-label="LUBB Integrated — Business, Creative and Technology Partner"
-      className="relative flex min-h-[calc(100svh-1px)] flex-col justify-center overflow-hidden bg-[#0E0E10] pb-16 pt-28 text-[#F4EFE8] md:pb-24 md:pt-36"
+      className="relative flex min-h-[calc(100svh-1px)] flex-col justify-center overflow-hidden bg-[#111112] pb-16 pt-28 text-[#F4EFE8] md:pb-24 md:pt-36"
     >
       {/* Subtle Deep Burgundy Ambient Glow & Restrained Technical Grid */}
       <div
@@ -453,9 +457,9 @@ export default function HeroSection() {
               transition={{ duration: 0.55, ease: LUBB_EASE }}
               className="font-mono text-xs tracking-[0.14em] text-[#A9A29B]"
             >
-              Strategy <span className="text-[#B45B67]">·</span> Creative{' '}
-              <span className="text-[#B45B67]">·</span> Technology{' '}
-              <span className="text-[#B45B67]">·</span> Growth
+              Strategy <span className="text-[#B49A70]">·</span> Creative{' '}
+              <span className="text-[#B49A70]">·</span> Technology{' '}
+              <span className="text-[#B49A70]">·</span> Growth
             </motion.p>
 
             <motion.h1
@@ -465,7 +469,7 @@ export default function HeroSection() {
               className="mt-5 font-display text-[clamp(2.55rem,4.7vw,4.45rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#F4EFE8]"
             >
               We build the systems that move ambitious businesses{' '}
-              <span className="font-serif font-normal italic text-[#B45B67]">
+              <span className="font-serif font-normal italic text-[#B06C7A]">
                 forward.
               </span>
             </motion.h1>
@@ -500,14 +504,14 @@ export default function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.32, ease: LUBB_EASE }}
-              className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#2A2729] pt-5 text-xs text-[#A9A29B]"
+              className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#B49A70]/20 pt-5 text-xs text-[#A9A29B]"
             >
               <span>Saudi Arabia</span>
-              <span aria-hidden="true" className="text-[#6E222B]">
+              <span aria-hidden="true" className="text-[#B49A70]">
                 ·
               </span>
               <span>Netherlands</span>
-              <span aria-hidden="true" className="text-[#6E222B]">
+              <span aria-hidden="true" className="text-[#B49A70]">
                 ·
               </span>
               <span>International Partnerships</span>

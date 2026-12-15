@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="border-b border-[#141211]/12 bg-[#EFEAE1] pb-24 pt-32 text-[#141211] md:pt-40">
+    <article className="border-b border-[#111112]/12 bg-[#F2EEE5] pb-24 pt-32 text-[#111112] md:pt-40">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
         <Breadcrumbs
           surface="cream"
@@ -19,19 +19,19 @@ export default function TermsPage() {
             { label: 'Terms & Conditions' },
           ]}
         />
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#713B46]">
           Legal Documentation
         </p>
-        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-[#141211] md:text-5xl">
+        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-[#111112] md:text-5xl">
           Terms &amp; Conditions
         </h1>
         <p className="mt-4 text-xs text-[#5C554E]">
           Configurable website terms template — finalize with legal counsel for your operating entities.
         </p>
 
-        <div className="mt-10 space-y-8 border-t border-[#141211]/12 pt-8 text-sm leading-[1.85] text-[#5C554E]">
+        <div className="mt-10 space-y-8 border-t border-[#111112]/12 pt-8 text-sm leading-[1.85] text-[#5C554E]">
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               1. Use of Website
             </h2>
             <p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               2. Project Engagements
             </h2>
             <p>
@@ -49,7 +49,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               3. Intellectual Property
             </h2>
             <p>

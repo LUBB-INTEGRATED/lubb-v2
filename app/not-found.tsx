@@ -3,13 +3,13 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[75vh] items-center justify-center overflow-hidden border-b border-[#2A2729] bg-[#0E0E10] px-6 py-32 text-[#F4EFE8]">
+    <section className="relative flex min-h-[75vh] items-center justify-center overflow-hidden border-b border-[#2A282B] bg-[#111112] px-6 py-32 text-[#F4EFE8]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 lubb-dark-ambient"
       />
-      <div className="relative z-10 max-w-xl rounded-2xl border border-[#2A2729] bg-[#171618] p-9 text-center md:p-12">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B45B67] tabular-nums">
+      <div className="relative z-10 max-w-xl rounded-2xl border border-[#2A282B] bg-[#19181A] p-9 text-center md:p-12">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B06C7A] tabular-nums">
           404 · Page Not Found
         </p>
         <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#F4EFE8] md:text-4xl">

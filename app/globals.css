@@ -8,25 +8,28 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* LUBB Refined Color System: Dark Charcoal, Deep Burgundy, Warm Cream & Exclusive CTA Green */
-  --color-lubb-bg: #0e0e10;
-  --color-lubb-bg-secondary: #141315;
-  --color-lubb-card: #171618;
-  --color-lubb-elevated: #201e21;
+  /* LUBB Refined Color System: Charcoal, Warm Cream, Deep Burgundy, Primary Green & Champagne Gold */
+  --color-lubb-bg: #111112;
+  --color-lubb-bg-secondary: #161517;
+  --color-lubb-card: #19181a;
+  --color-lubb-elevated: #222023;
   --color-lubb-text: #f4efe8;
   --color-lubb-text-secondary: #a9a29b;
-  --color-lubb-border: #2a2729;
+  --color-lubb-border: #2a282b;
 
   /* Warm Cream / Ivory Light Surfaces */
-  --color-lubb-cream: #efeae1;
-  --color-lubb-ivory: #f7f3ec;
-  --color-lubb-ink: #141211;
+  --color-lubb-cream: #f2eee5;
+  --color-lubb-ivory: #f9f6f0;
+  --color-lubb-ink: #111112;
   --color-lubb-ink-muted: #5c554e;
 
   /* Deep Burgundy Identity Accents */
-  --color-lubb-burgundy: #6e222b;
-  --color-lubb-burgundy-light: #b45b67;
-  --color-lubb-burgundy-deep: #4a151c;
+  --color-lubb-burgundy: #713b46;
+  --color-lubb-burgundy-light: #b06c7a;
+  --color-lubb-burgundy-deep: #4e242d;
+
+  /* Restrained Champagne Gold Accent */
+  --color-lubb-gold: #b49a70;
 
   /* Exclusive Primary CTA Green */
   --color-lubb-accent: #1fb29a;
@@ -36,33 +39,37 @@
 :root {
   /* ==========================================================================
      LUBB — REFINED SEMANTIC COLOR SYSTEM
-     Dark Charcoal + Deep Burgundy + Warm Cream/Ivory + Exclusive CTA Green
+     Charcoal #111112 · Warm Cream #F2EEE5 · Deep Burgundy #713B46
+     Primary Green #1FB29A · Champagne Gold #B49A70
      ========================================================================== */
-  --lubb-bg: #0e0e10;
-  --lubb-bg-secondary: #141315;
-  --lubb-surface-card: #171618;
-  --lubb-surface-elevated: #201e21;
+  --lubb-bg: #111112;
+  --lubb-bg-secondary: #161517;
+  --lubb-surface-card: #19181a;
+  --lubb-surface-elevated: #222023;
 
   --lubb-text-primary: #f4efe8;
   --lubb-text-secondary: #a9a29b;
 
-  --lubb-cream-bg: #efeae1;
-  --lubb-cream-card: #f7f3ec;
-  --lubb-cream-ink: #141211;
+  --lubb-cream-bg: #f2eee5;
+  --lubb-cream-card: #f9f6f0;
+  --lubb-cream-ink: #111112;
   --lubb-cream-muted: #5c554e;
 
   /* Deep Burgundy Visual Identity */
-  --lubb-burgundy: #6e222b;
-  --lubb-burgundy-light: #b45b67;
-  --lubb-burgundy-deep: #4a151c;
+  --lubb-burgundy: #713b46;
+  --lubb-burgundy-light: #b06c7a;
+  --lubb-burgundy-deep: #4e242d;
+
+  /* Restrained Champagne Gold Premium Accent */
+  --lubb-gold: #b49a70;
 
   /* Green — Exclusively for Primary Actions */
   --lubb-cta: #1fb29a;
   --lubb-cta-hover: #179a84;
-  --lubb-cta-ink: #0e0f10;
+  --lubb-cta-ink: #111112;
 
   --lubb-border-dark: rgba(244, 239, 232, 0.11);
-  --lubb-border-light: rgba(20, 18, 17, 0.12);
+  --lubb-border-light: rgba(17, 17, 18, 0.12);
 
   /* Consistent Architectural Radius Scale */
   --lubb-radius-card: 16px;
@@ -165,7 +172,7 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: var(--lubb-radius-control);
-  border: 1px solid rgba(20, 18, 17, 0.2);
+  border: 1px solid rgba(17, 17, 18, 0.2);
   background-color: transparent;
   color: var(--lubb-cream-ink);
   padding: 0.65rem 1.4rem;
@@ -178,21 +185,21 @@
 
 .lubb-btn-secondary-light:hover {
   border-color: var(--lubb-burgundy);
-  background-color: rgba(110, 34, 43, 0.05);
+  background-color: rgba(113, 59, 70, 0.05);
   color: var(--lubb-burgundy);
 }
 
-/* Subtle Dark Burgundy Ambient Glow for Dark Sections */
+/* Subtle Deep Burgundy Ambient Glow for Dark Sections */
 .lubb-dark-ambient {
   background-image:
-    radial-gradient(62% 58% at 78% 72%, rgba(110, 34, 43, 0.24) 0%, rgba(74, 21, 28, 0.08) 46%, transparent 76%),
-    radial-gradient(48% 52% at 14% 92%, rgba(93, 30, 33, 0.22) 0%, transparent 72%);
+    radial-gradient(62% 58% at 78% 72%, rgba(113, 59, 70, 0.26) 0%, rgba(78, 36, 45, 0.09) 46%, transparent 76%),
+    radial-gradient(48% 52% at 14% 92%, rgba(113, 59, 70, 0.22) 0%, transparent 72%);
 }
 
 /* Subtle Warm Rose-Cream Ambient Wash for Light Sections */
 .lubb-cream-ambient {
   background-image:
-    radial-gradient(46% 78% at 96% 88%, rgba(154, 92, 99, 0.14) 0%, rgba(180, 128, 132, 0.05) 48%, transparent 74%);
+    radial-gradient(46% 78% at 96% 88%, rgba(113, 59, 70, 0.13) 0%, rgba(180, 154, 112, 0.05) 48%, transparent 74%);
 }
 
 /* Restrained Technical Grid for Dark Visual Areas */

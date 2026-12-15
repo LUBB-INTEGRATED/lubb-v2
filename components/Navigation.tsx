@@ -59,7 +59,7 @@ export default function Navigation() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
           scrolled || mobileOpen
-            ? 'border-b border-[#2A2729] bg-[#0E0E10]/92 backdrop-blur-md'
+            ? 'border-b border-[#2A282B] bg-[#111112]/92 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -96,7 +96,7 @@ export default function Navigation() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#B45B67]"
+                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#B06C7A]"
                     />
                   )}
                 </Link>
@@ -120,7 +120,7 @@ export default function Navigation() {
               aria-expanded={mobileOpen}
               aria-controls="lubb-mobile-menu"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#2A2729] bg-[#171618] text-[#F4EFE8] transition-colors hover:border-[#B45B67] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#2A282B] bg-[#19181A] text-[#F4EFE8] transition-colors hover:border-[#B06C7A] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -141,21 +141,21 @@ export default function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: LUBB_EASE }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-[#0E0E10] px-6 pb-10 pt-24 md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-[#111112] px-6 pb-10 pt-24 md:hidden"
           >
             <nav
               aria-label="Mobile Navigation"
-              className="divide-y divide-[#2A2729] border-y border-[#2A2729]"
+              className="divide-y divide-[#2A282B] border-y border-[#2A282B]"
             >
               {MOBILE_LINKS.map((item, idx) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpenForPath(null)}
-                  className="flex items-center justify-between py-4 text-lg font-medium text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
+                  className="flex items-center justify-between py-4 text-lg font-medium text-[#F4EFE8] transition-colors hover:text-[#B06C7A]"
                 >
                   <span className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs tabular-nums text-[#B45B67]">
+                    <span className="font-mono text-xs tabular-nums text-[#B06C7A]">
                       0{idx + 1}
                     </span>
                     <span className="font-display">{item.label}</span>

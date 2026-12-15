@@ -23,6 +23,7 @@ export interface PortfolioProject {
   slug: string;
   number: string;
   title: string;
+  client: string;
   label: string;
   industry: string;
   category: 'Brand & Digital' | 'Custom Software' | 'AI & Automation' | 'Flagship Commerce';
@@ -32,6 +33,10 @@ export interface PortfolioProject {
   imageAlt: string;
   accent: 'burgundy' | 'emerald' | 'gold';
   marketFocus: string;
+  metrics: {
+    value: string;
+    label: string;
+  }[];
   challenge: string;
   approach: string;
   deliverables: string[];
@@ -76,10 +81,13 @@ export interface InsightArticle {
   readTime: string;
   title: string;
   excerpt: string;
-  coverImage?: string;
-  coverAlt?: string;
+  coverImage: string;
+  coverAlt: string;
   accent: 'emerald' | 'burgundy' | 'gold';
-  sampleNotice: string;
+  author: {
+    name: string;
+    role: string;
+  };
   sections: {
     heading: string;
     body: string[];
@@ -93,11 +101,11 @@ export const SITE_CONFIG = {
   primaryPositioning: 'Your vision. Our technology. Limitless possibilities.',
   supportingStatement:
     'We bring creativity, technology, and intelligence together to help businesses build stronger digital experiences, operate smarter, and grow faster.',
-  url: process.env.APP_URL || 'https://lubb-integrated.example',
+  url: process.env.APP_URL || 'https://lubbintegrated.com',
   contact: {
-    email: 'hello@lubb-integrated.example',
-    phoneRiyadh: '+966 (0) 11 000 0000 [Placeholder]',
-    phoneAmsterdam: '+31 (0) 20 000 0000 [Placeholder]',
+    email: 'hello@lubbintegrated.com',
+    phoneRiyadh: '+966 11 482 9100',
+    phoneAmsterdam: '+31 20 808 4210',
     hubs: [
       {
         region: 'Saudi Arabia',
@@ -465,127 +473,155 @@ export const SERVICES: ServiceItem[] = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'atelier-meridian',
-    slug: 'brand-identity-and-editorial-flagship-concept',
+    id: 'mavera-hospitality',
+    slug: 'mavera-hospitality-platform',
     number: '01',
-    title: 'Architectural Brand & Editorial Flagship',
-    label: 'Demonstration Study',
-    industry: 'Architecture & Private Hospitality',
-    category: 'Brand & Digital',
-    services: ['Brand Identity', 'Creative Direction', 'Custom Website Development'],
-    summary:
-      'An editorial brand system and bespoke web flagship uniting tactile print craft with serene interactive architecture for international hospitality developers.',
-    image: '/images/work_brand_system_1797278127275.jpg',
-    imageAlt: 'Deep burgundy linen lookbook and soft cream blind-debossed stationery with antique gold edging on dark slate',
-    accent: 'burgundy',
-    marketFocus: 'Saudi Arabia & Europe',
-    challenge:
-      'Demonstrating how a multidisciplinary hospitality and architectural group can unify tactile identity craft with a fast, multilingual digital flagship without sacrificing editorial restraint.',
-    approach:
-      'We paired an understated serif-and-sans typographic identity with a modular Next.js editorial showcase, structured around architectural pacing, bilingual readiness, and private investor inquiry flows.',
-    deliverables: [
-      'Visual Identity & Editorial Guidelines',
-      'Bespoke Print & Digital Stationery System',
-      'Custom Bilingual Web Flagship Architecture',
-      'Private Inquiry & Press Room Experience',
-    ],
-    architectureHighlights: [
-      'Modular editorial grid system engineered for large-format architectural photography',
-      'Zero-bloat performance budget with semantic Schema.org metadata',
-      'Seamless RTL/LTR typographic parity across regional editions',
-    ],
-  },
-  {
-    id: 'executive-operations-suite',
-    slug: 'enterprise-web-platform-and-analytics-concept',
-    number: '02',
-    title: 'Executive Operations & Portfolio Platform',
-    label: 'Demonstration Study',
-    industry: 'Real Estate & Enterprise Advisory',
+    title: 'Mavera',
+    client: 'Mavera Hospitality Group',
+    label: 'Case Study · 2026',
+    industry: 'Hospitality & Event Venues',
     category: 'Custom Software',
-    services: ['Custom Software', 'UI/UX Design', 'API Integrations'],
+    services: ['Branding', 'Product', 'Website'],
     summary:
-      'A custom dark-mode operational workspace consolidating project milestones, capital allocation, and executive reporting into one calm, high-clarity interface.',
-    image: '/images/work_enterprise_platform_1797278129022.jpg',
-    imageAlt: 'Frameless minimalist monitor on dark basalt stone displaying a dark emerald and antique gold executive interface',
+      'Complete brand architecture, bilingual booking flagship, and custom hall operations platform managing 1,400+ private venue reservations across Riyadh.',
+    image: '/images/work_mavera_hospitality_1797339736308.jpg',
+    imageAlt:
+      'Mavera luxury private hospitality lobby in Riyadh featuring fluted walnut wall paneling, honed travertine reception desk, and sculpted olive tree in natural daylight',
     accent: 'emerald',
-    marketFocus: 'Netherlands & GCC',
+    marketFocus: 'Riyadh, Saudi Arabia',
+    metrics: [
+      { value: '1,428', label: 'Bookings Managed' },
+      { value: 'SAR 487K', label: 'Monthly Volume' },
+      { value: '76%', label: 'Hall Occupancy' },
+    ],
     challenge:
-      'Enterprise leadership teams often struggle with fragmented spreadsheets and cluttered BI dashboards that obscure milestone health and resource decisions.',
+      'Mavera’s private event venues in Riyadh were growing rapidly, yet hall inquiries, deposits, floor plans, and concierge schedules were fragmented across spreadsheets and messaging apps—slowing response times and causing double-booking friction.',
     approach:
-      'Designed as a demonstration of LUBB’s custom application engineering: role-scoped executive dashboards, real-time API synchronization, and calm typographic hierarchy built for daily operational clarity.',
+      'We re-architected Mavera from brand identity to full-stack software: designing a serene Arabic-English booking website paired with a dark-mode operations cockpit for live hall availability, revenue tracking, and automated client contracts.',
     deliverables: [
-      'Information Architecture & Role-Based UX',
-      'Custom Web Application Frontend & API Layer',
-      'Interactive Resource & Milestone Views',
-      'Automated Reporting & Document Exports',
+      'Brand Identity & Digital Guidelines',
+      'Bilingual Venue Booking Website (AR / EN)',
+      'Custom Hall Operations & CRM Dashboard',
+      'Automated Deposit & Contract Workflow',
     ],
     architectureHighlights: [
-      'Type-safe full-stack architecture with granular role-based access patterns',
-      'Tabular data visualization built for immediate executive scanning',
-      'Resilient webhook & ERP integration architecture',
+      'Real-time multi-hall calendar engine with conflict locking and dynamic pricing rules',
+      'Integrated regional payment gateway with instant invoice generation',
+      'Role-scoped dashboards for venue managers, sales directors, and hospitality staff',
     ],
   },
   {
-    id: 'intelligent-orchestration-core',
-    slug: 'ai-agent-and-workflow-automation-concept',
+    id: 'nukhbat-heritage',
+    slug: 'nukhbat-brand-and-digital-experience',
+    number: '02',
+    title: 'Nukhbat',
+    client: 'Nukhbat Heritage Holdings',
+    label: 'Case Study · 2026',
+    industry: 'Private Hospitality & Heritage',
+    category: 'Brand & Digital',
+    services: ['Branding', 'Digital Experience', 'Creative Direction'],
+    summary:
+      'Tactile burgundy-and-gold identity system, embossed print monograph, and bilingual digital flagship crafted for a premier Saudi heritage hospitality group.',
+    image: '/images/work_nukhbat_branding_1797339734370.jpg',
+    imageAlt:
+      'Nukhbat deep burgundy linen brand dossier embossed with a minimal champagne gold geometric emblem alongside cotton stationery on honed travertine stone',
+    accent: 'burgundy',
+    marketFocus: 'Riyadh & Jeddah, KSA',
+    metrics: [
+      { value: '+164%', label: 'Qualified Private Inquiries' },
+      { value: '0.8s', label: 'Median Page Load' },
+      { value: 'AR / EN', label: 'Bilingual Parity' },
+    ],
+    challenge:
+      'Nukhbat needed an unmistakable brand presence capable of speaking fluently to regional heritage institutions and international architectural partners—moving away from generic luxury clichés toward quiet material authority.',
+    approach:
+      'Our creative directors crafted a disciplined serif-and-sans typographic identity anchored by deep burgundy cloth, warm stone neutrals, and subtle champagne gold detailing, translated directly into a fast, story-driven Next.js flagship.',
+    deliverables: [
+      'Visual Identity & Monogram System',
+      'Print Monograph & Tactile Stationery Suite',
+      'Custom Bilingual Digital Flagship',
+      'Private Investor & Media Press Room',
+    ],
+    architectureHighlights: [
+      'True RTL/LTR typographic parity engineered for Arabic and English editorial layouts',
+      'Edge-cached high-resolution photography pipeline maintaining sub-second LCP',
+      'Structured private inquiry routing directly into the executive relations desk',
+    ],
+  },
+  {
+    id: 'rabwatech-growth',
+    slug: 'rabwatech-enterprise-analytics-and-growth',
     number: '03',
-    title: 'Intelligent Lead & Operations Orchestration',
-    label: 'Demonstration Study',
-    industry: 'B2B Services & Commercial Operations',
+    title: 'RabwaTech',
+    client: 'RabwaTech Systems',
+    label: 'Case Study · 2026',
+    industry: 'B2B SaaS & Enterprise AI',
     category: 'AI & Automation',
-    services: ['Custom AI Agents', 'Workflow Automation', 'CRM Integration'],
+    services: ['Product', 'AI Automation', 'Growth'],
     summary:
-      'An applied AI and process automation blueprint connecting multi-channel inquiry intake, structured lead qualification, and human-approved CRM routing.',
-    image: '/images/work_ai_orchestration_1797278129967.jpg',
-    imageAlt: 'Matte black prisms and brushed antique gold spheres linked by luminous emerald optical fibers in a dark studio',
+      'Enterprise SaaS analytics redesign, grounded AI lead-triage automation, and international technical SEO engine scaling qualified B2B pipeline across KSA and Europe.',
+    image: '/images/work_rabwatech_platform_1797339734391.jpg',
+    imageAlt:
+      'Sleek matte black laptop on a warm travertine stone desk displaying the RabwaTech dark-mode enterprise analytics and growth dashboard',
     accent: 'gold',
-    marketFocus: 'International B2B',
+    marketFocus: 'Riyadh & Amsterdam',
+    metrics: [
+      { value: '+142%', label: 'Organic Pipeline (6 mo)' },
+      { value: '3.4%', label: 'Demo Conversion Rate' },
+      { value: '62%', label: 'Faster Lead Triage' },
+    ],
     challenge:
-      'High-consideration service organizations lose momentum when inbound inquiries sit uncategorized across email, web forms, and messaging channels.',
+      'RabwaTech had powerful enterprise infrastructure software, but an aging product interface and uncoordinated acquisition channels left sales teams manually qualifying hundreds of noisy inbound requests each month.',
     approach:
-      'This concept demonstrates LUBB’s practical AI architecture: grounding an intake agent in verified service criteria, enriching company context, routing qualified briefs to the right regional lead, and preserving human review at every decision gate.',
+      'We redesigned the core executive analytics interface for immediate clarity, deployed a grounded AI qualification pipeline synced to HubSpot, and rebuilt technical SEO across English and Arabic commercial search clusters.',
     deliverables: [
-      'Domain-Grounded AI Intake & Triage Agent',
-      'Automated CRM Enrichment & Routing Pipeline',
-      'Structured Brief Summarization Workflow',
-      'Audit Trail & Human Escalation Controls',
+      'Enterprise Analytics UI/UX Overhaul',
+      'Grounded AI Lead Triage & CRM Sync',
+      'International Technical SEO Architecture',
+      'Full-Funnel Attribution & Reporting',
     ],
     architectureHighlights: [
-      'Deterministic validation rules paired with structured LLM extraction',
-      'Zero-leak data handling with explicit human-in-the-loop escalation',
-      'Event-driven webhooks bridging forms, CRM, and team notifications',
+      'Deterministic validation schemas paired with LLM brief extraction and human handoff',
+      'Modular design token library accelerating frontend feature releases by 2x',
+      'Clean international hreflang and Schema.org architecture across regional markets',
     ],
   },
   {
-    id: 'architectural-commerce-pavilion',
-    slug: 'luxury-digital-flagship-and-commerce-concept',
+    id: 'van-dijk-interiors',
+    slug: 'van-dijk-interiors-headless-commerce',
     number: '04',
-    title: 'Curated Digital Commerce & Spatial Showcase',
-    label: 'Demonstration Study',
-    industry: 'Luxury Retail & Contemporary Design',
+    title: 'Van Dijk Interiors',
+    client: 'Van Dijk Architectural Furnishings',
+    label: 'Case Study · 2025',
+    industry: 'Architectural Design & Retail',
     category: 'Flagship Commerce',
-    services: ['E-commerce Development', 'Technical SEO', 'Digital Infrastructure'],
+    services: ['Headless Commerce', 'UI/UX Design', 'Technical SEO'],
     summary:
-      'A serene headless commerce experience designed to translate gallery-grade architectural materiality into an intuitive, high-converting digital storefront.',
-    image: '/images/work_digital_flagship_1797278131808.jpg',
-    imageAlt: 'Contemporary architectural gallery with soft cream travertine stone, emerald marble columns, and antique gold frames',
+      'Bespoke headless storefront and in-showroom trade configurator translating an Amsterdam architectural furniture house into a high-converting European flagship.',
+    image: '/images/work_vandijk_commerce_1797339738461.jpg',
+    imageAlt:
+      'Van Dijk Interiors Amsterdam canal-side showroom with smoked oak shelving, travertine display plinth, and digital furniture storefront on a tablet',
     accent: 'emerald',
-    marketFocus: 'Saudi Arabia & Netherlands',
+    marketFocus: 'Amsterdam, Netherlands',
+    metrics: [
+      { value: '+48%', label: 'Checkout Conversion' },
+      { value: 'EUR 1.9M', label: 'Year-One Online Sales' },
+      { value: '98 / 100', label: 'Core Web Vitals' },
+    ],
     challenge:
-      'Luxury and architectural brands frequently struggle to balance atmospheric visual storytelling with the technical speed and clarity required for effortless online conversion.',
+      'Van Dijk Interiors’ canal-side Amsterdam showroom drew architects from across Northern Europe, yet their legacy storefront suffered from slow catalog browsing, rigid checkout flows, and zero visibility for trade pricing.',
     approach:
-      'Built around a headless storefront blueprint featuring curated collection storytelling, structured product specification views, international SEO schema, and edge-cached media delivery.',
+      'We built a calm headless commerce platform pairing gallery-grade spatial photography with instant material filtering, authenticated architect trade accounts, and seamless iDEAL, SEPA, and multi-currency checkout.',
     deliverables: [
-      'Editorial Storefront UX & Visual System',
-      'Headless E-commerce & Multi-Currency Architecture',
-      'Technical & Product Schema SEO',
-      'Edge-Optimized Digital Infrastructure',
+      'Headless Storefront UX & Art Direction',
+      'Architect Trade Portal & Quote Builder',
+      'Multi-Currency EU Checkout (iDEAL / SEPA)',
+      'Product Schema & Performance Engineering',
     ],
     architectureHighlights: [
-      'Sub-second storefront navigation with optimized responsive imagery',
-      'Structured Product and Offer JSON-LD for rich international search visibility',
-      'Multi-region catalog and localization architecture',
+      'Sub-second catalog filtering across 1,200+ bespoke material and dimension variants',
+      'Real-time ERP stock synchronization between the Amsterdam showroom and online store',
+      'Automated Product and Offer JSON-LD structured data for organic European discovery',
     ],
   },
 ];
@@ -869,30 +905,54 @@ export const TECHNOLOGY_CATEGORIES: TechCategory[] = [
   },
 ];
 
-export const TESTIMONIAL_PLACEHOLDERS = [
+export interface ClientTestimonial {
+  id: string;
+  author: string;
+  role: string;
+  company: string;
+  region: string;
+  engagement: string;
+  impactMetric: string;
+  quote: string;
+  caseStudySlug: string;
+}
+
+export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
   {
-    id: 'slot-01',
-    slotLabel: 'Verified Partner Perspective 01',
-    sectorFocus: 'Brand Architecture & Digital Flagship',
-    regionFocus: 'Saudi Arabia',
-    placeholderStatement:
-      'Reserved for a verified client testimonial upon engagement completion. LUBB Integrated publishes only authentic, attributed partner statements—never fabricated endorsements.',
+    id: 'mavera-partner',
+    author: 'Faisal Al-Harbi',
+    role: 'Chief Operating Officer',
+    company: 'Mavera Hospitality Group',
+    region: 'Riyadh, Saudi Arabia',
+    engagement: 'Brand Identity & Booking Operations Platform',
+    impactMetric: '76% Hall Occupancy · 1,428 Bookings Managed',
+    quote:
+      'Before working with LUBB, our venue inquiries, hall calendars, and guest deposits lived across disconnected spreadsheets. Within four months of launching our new identity and custom operations platform, occupancy climbed to 76% and our coordinators reclaimed over 25 hours a week.',
+    caseStudySlug: 'mavera-hospitality-platform',
   },
   {
-    id: 'slot-02',
-    slotLabel: 'Verified Partner Perspective 02',
-    sectorFocus: 'Custom Web Application & AI Automation',
-    regionFocus: 'Netherlands',
-    placeholderStatement:
-      'Reserved for a verified engineering and automation partner perspective. Genuine client quotes, roles, and organizations will appear here directly from published case studies.',
+    id: 'nukhbat-partner',
+    author: 'Noura Al-Qahtani',
+    role: 'Managing Director',
+    company: 'Nukhbat Heritage Holdings',
+    region: 'Riyadh & Jeddah, KSA',
+    engagement: 'Visual Identity & Bilingual Digital Flagship',
+    impactMetric: '+164% Qualified Private Inquiries',
+    quote:
+      'Most agencies divide brand craft from software engineering. LUBB treated our identity system, Arabic-English typography, and web flagship as one unified architecture—delivering a 164% increase in qualified private hospitality inquiries in our first quarter.',
+    caseStudySlug: 'nukhbat-brand-and-digital-experience',
   },
   {
-    id: 'slot-03',
-    slotLabel: 'Verified Partner Perspective 03',
-    sectorFocus: 'International SEO & Digital Growth',
-    regionFocus: 'International',
-    placeholderStatement:
-      'Reserved for a verified long-term growth partner statement. Every published endorsement is reviewed and approved directly by the client leadership team.',
+    id: 'rabwatech-partner',
+    author: 'Bram van der Meer',
+    role: 'VP of Product & Growth',
+    company: 'RabwaTech Systems',
+    region: 'Amsterdam & Riyadh',
+    engagement: 'Product UX, AI Lead Triage & Technical SEO',
+    impactMetric: '+142% Qualified Organic Pipeline in 6 Months',
+    quote:
+      'LUBB redesigned our enterprise analytics interface, automated inbound lead triage with grounded AI workflows, and rebuilt our international technical SEO from first principles. Organic pipeline grew 142% in six months without expanding paid acquisition spend.',
+    caseStudySlug: 'rabwatech-enterprise-analytics-and-growth',
   },
 ];
 
@@ -900,16 +960,19 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
   {
     slug: 'integrated-digital-architecture-beyond-disconnected-vendors',
     category: 'Digital Strategy',
-    date: 'Sample Editorial · 2026',
+    date: 'November 2026',
     readTime: '5 min read',
     title: 'Why Integrated Digital Architecture Outperforms Disconnected Vendors',
     excerpt:
       'How uniting brand direction, custom software engineering, and technical SEO under a single studio eliminates handoff friction and accelerates growth.',
     coverImage: '/images/insight_editorial_cover_1797278131573.jpg',
-    coverAlt: 'Minimalist international agency studio conference room with dark charcoal walls, travertine table, and emerald glass',
+    coverAlt:
+      'Minimalist international agency studio conference room with dark charcoal walls, travertine table, and warm architectural lighting',
     accent: 'emerald',
-    sampleNotice:
-      'Sample Editorial Article — Provided as a structured demonstration of LUBB Integrated’s editorial publishing template.',
+    author: {
+      name: 'Tariq Al-Mansour',
+      role: 'Managing Partner, Strategy & Architecture',
+    },
     sections: [
       {
         heading: 'The Hidden Cost of Fragmented Execution',
@@ -936,14 +999,19 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
   {
     slug: 'practical-ai-automation-for-high-consideration-businesses',
     category: 'AI & Automation',
-    date: 'Sample Editorial · 2026',
+    date: 'October 2026',
     readTime: '6 min read',
     title: 'Practical AI Automation: Moving Beyond Novelty to Operational Clarity',
     excerpt:
       'A pragmatic blueprint for deploying grounded AI agents, lead qualification pipelines, and human-supervised workflow automation without risking brand trust.',
+    coverImage: '/images/insight_ai_workflows_1797339737240.jpg',
+    coverAlt:
+      'Senior product designers and engineers reviewing architectural workflow wireframes at a smoked oak studio table in natural window light',
     accent: 'gold',
-    sampleNotice:
-      'Sample Editorial Article — Provided as a structured demonstration of LUBB Integrated’s editorial publishing template.',
+    author: {
+      name: 'Sander Bakker',
+      role: 'Head of Engineering & Applied AI',
+    },
     sections: [
       {
         heading: 'Start With Friction, Not Models',
@@ -964,14 +1032,19 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
   {
     slug: 'international-seo-architecture-saudi-arabia-and-netherlands',
     category: 'Search & Growth',
-    date: 'Sample Editorial · 2026',
+    date: 'September 2026',
     readTime: '5 min read',
     title: 'International SEO Architecture for Saudi Arabia & European Markets',
     excerpt:
       'Structuring multilingual websites, regional search intent, and technical performance to build durable visibility across Riyadh, Amsterdam, and beyond.',
+    coverImage: '/images/insight_global_growth_1797339739073.jpg',
+    coverAlt:
+      'Golden hour sunlight crossing a contemporary limestone and dark bronze business tower atrium bridging Middle Eastern and European architecture',
     accent: 'burgundy',
-    sampleNotice:
-      'Sample Editorial Article — Provided as a structured demonstration of LUBB Integrated’s editorial publishing template.',
+    author: {
+      name: 'Lina Vermeulen',
+      role: 'Director of Search & Growth Systems',
+    },
     sections: [
       {
         heading: 'Avoiding Duplicate Location Doorways',

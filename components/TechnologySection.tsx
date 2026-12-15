@@ -15,7 +15,7 @@ export default function TechnologySection() {
     <section
       id="technology"
       aria-labelledby="technology-section-heading"
-      className="relative overflow-hidden border-b border-[#141211]/12 bg-[#EFEAE1] py-24 text-[#141211] md:py-32"
+      className="relative overflow-hidden border-b border-[#111112]/12 bg-[#F2EEE5] py-24 text-[#111112] md:py-32"
     >
       <div
         aria-hidden="true"
@@ -25,15 +25,15 @@ export default function TechnologySection() {
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E222B]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#713B46]">
               Engineering Ecosystem
             </p>
             <h2
               id="technology-section-heading"
-              className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#141211]"
+              className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#111112]"
             >
               Built with modern,{' '}
-              <span className="font-serif font-normal italic text-[#6E222B]">
+              <span className="font-serif font-normal italic text-[#713B46]">
                 maintainable technology.
               </span>
             </h2>
@@ -50,7 +50,7 @@ export default function TechnologySection() {
         <div
           role="tablist"
           aria-label="Technology stack domains"
-          className="mt-12 flex flex-wrap items-center gap-2 border-y border-[#141211]/12 py-4"
+          className="mt-12 flex flex-wrap items-center gap-2 border-y border-[#111112]/12 py-4"
         >
           {TECHNOLOGY_CATEGORIES.map((category, idx) => {
             const isActive = category.id === activeId;
@@ -63,11 +63,11 @@ export default function TechnologySection() {
                 onClick={() => setActiveId(category.id)}
                 className={`rounded-lg px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#F7F3EC] text-[#141211] ring-1 ring-[#6E222B]/55'
-                    : 'text-[#5C554E] hover:bg-[#F7F3EC]/70 hover:text-[#141211]'
+                    ? 'bg-[#F9F6F0] text-[#111112] ring-1 ring-[#713B46]/55'
+                    : 'text-[#5C554E] hover:bg-[#F9F6F0]/70 hover:text-[#111112]'
                 }`}
               >
-                <span className="mr-1.5 text-[#6E222B]">0{idx + 1}</span>
+                <span className="mr-1.5 text-[#713B46]">0{idx + 1}</span>
                 {category.label}
               </button>
             );
@@ -75,7 +75,7 @@ export default function TechnologySection() {
         </div>
 
         {/* Technology Card */}
-        <div className="mt-8 rounded-2xl border border-[#141211]/12 bg-[#F7F3EC] p-6 md:p-10">
+        <div className="mt-8 rounded-2xl border border-[#111112]/12 bg-[#F9F6F0] p-6 md:p-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -86,10 +86,10 @@ export default function TechnologySection() {
               className="grid gap-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E222B]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#713B46]">
                   Active Domain
                 </p>
-                <h3 className="mt-3 font-display text-2xl font-medium text-[#141211] md:text-3xl">
+                <h3 className="mt-3 font-display text-2xl font-medium text-[#111112] md:text-3xl">
                   {current.label}
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-[#5C554E]">
@@ -97,16 +97,16 @@ export default function TechnologySection() {
                 </p>
               </div>
 
-              <div className="divide-y divide-[#141211]/10 border-y border-[#141211]/12 lg:col-span-8">
+              <div className="divide-y divide-[#111112]/10 border-y border-[#111112]/12 lg:col-span-8">
                 {current.technologies.map((tech, idx) => (
                   <div
                     key={tech.name}
                     className="grid gap-3 py-4 sm:grid-cols-12 sm:items-baseline"
                   >
-                    <span className="font-mono text-xs tabular-nums text-[#6E222B] sm:col-span-2">
+                    <span className="font-mono text-xs tabular-nums text-[#713B46] sm:col-span-2">
                       0{idx + 1}
                     </span>
-                    <span className="font-display text-base font-medium text-[#141211] sm:col-span-4">
+                    <span className="font-display text-base font-medium text-[#111112] sm:col-span-4">
                       {tech.name}
                     </span>
                     <p className="text-sm text-[#5C554E] sm:col-span-6">

@@ -8,7 +8,7 @@ export default function FinalCTASection() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden border-y border-[#2A2729] bg-[#0E0E10] py-24 text-[#F4EFE8] md:py-32"
+      className="relative overflow-hidden border-y border-[#2A282B] bg-[#111112] py-24 text-[#F4EFE8] md:py-32"
     >
       <div
         aria-hidden="true"
@@ -18,7 +18,7 @@ export default function FinalCTASection() {
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B45B67]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B06C7A]">
               Start a Partnership
             </p>
             <h2
@@ -26,7 +26,7 @@ export default function FinalCTASection() {
               className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.6rem)] font-medium leading-[1.01] tracking-[-0.03em] text-[#F4EFE8]"
             >
               Ready to build something{' '}
-              <span className="font-serif font-normal italic text-[#B45B67]">
+              <span className="font-serif font-normal italic text-[#B06C7A]">
                 built to last?
               </span>
             </h2>

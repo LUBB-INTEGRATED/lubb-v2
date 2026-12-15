@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-[#141211]/12 bg-[#EFEAE1] pb-14 pt-32 text-[#141211] md:pb-16 md:pt-40">
+      <section className="relative overflow-hidden border-b border-[#111112]/12 bg-[#F2EEE5] pb-14 pt-32 text-[#111112] md:pb-16 md:pt-40">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 lubb-cream-ambient"
@@ -25,12 +25,12 @@ export default function ProcessPage() {
             items={[{ label: 'Home', href: '/' }, { label: 'Approach' }]}
           />
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E222B]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#713B46]">
               How We Work
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#141211]">
+            <h1 className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#111112]">
               Structured discipline.{' '}
-              <span className="font-serif font-normal italic text-[#6E222B]">
+              <span className="font-serif font-normal italic text-[#713B46]">
                 Predictable execution.
               </span>
             </h1>

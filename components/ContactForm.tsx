@@ -88,7 +88,7 @@ export default function ContactForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#141211]/15 bg-[#F7F3EC] p-7 text-[#141211] md:p-9"
+        className="rounded-2xl border border-[#111112]/15 bg-[#F9F6F0] p-7 text-[#111112] md:p-9"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
@@ -96,46 +96,46 @@ export default function ContactForm({
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#713B46]">
               Brief Validated &amp; Ready
             </p>
-            <h3 className="mt-2 font-display text-2xl font-medium text-[#141211] md:text-3xl">
+            <h3 className="mt-2 font-display text-2xl font-medium text-[#111112] md:text-3xl">
               Thank you, {submittedPayload.name}.
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[#5C554E]">
               Your {mode === 'quote' ? 'quote request' : 'project inquiry'} for{' '}
-              <span className="font-medium text-[#141211]">
+              <span className="font-medium text-[#111112]">
                 {submittedPayload.service}
               </span>{' '}
               has been validated and structured for dispatch.
             </p>
 
-            <dl className="mt-6 grid gap-4 border-y border-[#141211]/12 py-5 text-xs sm:grid-cols-2">
+            <dl className="mt-6 grid gap-4 border-y border-[#111112]/12 py-5 text-xs sm:grid-cols-2">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#713B46]">
                   Business Email
                 </dt>
-                <dd className="mt-1 text-[#141211]">{submittedPayload.email}</dd>
+                <dd className="mt-1 text-[#111112]">{submittedPayload.email}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#713B46]">
                   Company
                 </dt>
-                <dd className="mt-1 text-[#141211]">
+                <dd className="mt-1 text-[#111112]">
                   {submittedPayload.company || 'Not specified'}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#713B46]">
                   Capability
                 </dt>
-                <dd className="mt-1 text-[#141211]">{submittedPayload.service}</dd>
+                <dd className="mt-1 text-[#111112]">{submittedPayload.service}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#713B46]">
                   Estimated Budget
                 </dt>
-                <dd className="mt-1 text-[#141211]">{submittedPayload.budget}</dd>
+                <dd className="mt-1 text-[#111112]">{submittedPayload.budget}</dd>
               </div>
             </dl>
 
@@ -170,13 +170,13 @@ export default function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#141211]/12 bg-[#F7F3EC] p-6 text-[#141211] md:p-9"
+      className="rounded-2xl border border-[#111112]/12 bg-[#F9F6F0] p-6 text-[#111112] md:p-9"
     >
-      <div className="border-b border-[#141211]/12 pb-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
+      <div className="border-b border-[#111112]/12 pb-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#713B46]">
           {mode === 'quote' ? 'Project Scoping Brief' : 'Project Inquiry'}
         </p>
-        <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#141211]">
+        <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#111112]">
           {mode === 'quote'
             ? 'Request a Tailored Proposal'
             : 'Tell us about your project'}
@@ -187,7 +187,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-medium text-[#141211]/85"
+            className="block text-xs font-medium text-[#111112]/85"
           >
             Full Name *
           </label>
@@ -202,12 +202,12 @@ export default function ContactForm({
             placeholder="Your full name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
           {errors.name && (
             <p
               id="contact-name-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
+              className="mt-2 flex items-center gap-1.5 text-xs text-[#713B46]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.name}</span>
@@ -218,7 +218,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-medium text-[#141211]/85"
+            className="block text-xs font-medium text-[#111112]/85"
           >
             Business Email *
           </label>
@@ -233,12 +233,12 @@ export default function ContactForm({
             placeholder="name@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
           {errors.email && (
             <p
               id="contact-email-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
+              className="mt-2 flex items-center gap-1.5 text-xs text-[#713B46]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.email}</span>
@@ -249,7 +249,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-xs font-medium text-[#141211]/85"
+            className="block text-xs font-medium text-[#111112]/85"
           >
             Company / Organization
           </label>
@@ -261,14 +261,14 @@ export default function ContactForm({
             value={values.company}
             onChange={(e) => handleChange('company', e.target.value)}
             placeholder="Company name"
-            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-service"
-            className="block text-xs font-medium text-[#141211]/85"
+            className="block text-xs font-medium text-[#111112]/85"
           >
             Primary Capability *
           </label>
@@ -277,7 +277,7 @@ export default function ContactForm({
             name="service"
             value={values.service}
             onChange={(e) => handleChange('service', e.target.value)}
-            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           >
             {SERVICES.map((svc) => (
               <option key={svc.id} value={svc.title}>
@@ -294,7 +294,7 @@ export default function ContactForm({
       <div className="mt-5">
         <label
           htmlFor="contact-budget"
-          className="block text-xs font-medium text-[#141211]/85"
+          className="block text-xs font-medium text-[#111112]/85"
         >
           Estimated Budget Range
         </label>
@@ -303,7 +303,7 @@ export default function ContactForm({
           name="budget"
           value={values.budget}
           onChange={(e) => handleChange('budget', e.target.value)}
-          className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
         >
           {BUDGET_RANGES.map((range) => (
             <option key={range} value={range}>
@@ -316,7 +316,7 @@ export default function ContactForm({
       <div className="mt-5">
         <label
           htmlFor="contact-description"
-          className="block text-xs font-medium text-[#141211]/85"
+          className="block text-xs font-medium text-[#111112]/85"
         >
           Project Overview *
         </label>
@@ -332,12 +332,12 @@ export default function ContactForm({
           aria-describedby={
             errors.description ? 'contact-description-error' : undefined
           }
-          className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-[#111112]/16 bg-[#F2EEE5]/65 px-4 py-3 text-sm text-[#111112] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
         />
         {errors.description && (
           <p
             id="contact-description-error"
-            className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
+            className="mt-2 flex items-center gap-1.5 text-xs text-[#713B46]"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.description}</span>

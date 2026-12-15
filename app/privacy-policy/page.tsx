@@ -10,25 +10,25 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="border-b border-[#141211]/12 bg-[#EFEAE1] pb-24 pt-32 text-[#141211] md:pt-40">
+    <article className="border-b border-[#111112]/12 bg-[#F2EEE5] pb-24 pt-32 text-[#111112] md:pt-40">
       <div className="mx-auto max-w-3xl px-6 md:px-10">
         <Breadcrumbs
           surface="cream"
           items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
         />
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#713B46]">
           Legal Documentation
         </p>
-        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-[#141211] md:text-5xl">
+        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-[#111112] md:text-5xl">
           Privacy Policy
         </h1>
         <p className="mt-4 text-xs text-[#5C554E]">
           Configurable legal copy — review with qualified counsel prior to commercial launch in Saudi Arabia (PDPL) and the European Union / Netherlands (GDPR).
         </p>
 
-        <div className="mt-10 space-y-8 border-t border-[#141211]/12 pt-8 text-sm leading-[1.85] text-[#5C554E]">
+        <div className="mt-10 space-y-8 border-t border-[#111112]/12 pt-8 text-sm leading-[1.85] text-[#5C554E]">
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               1. Information We Collect
             </h2>
             <p>
@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               2. How We Use Information
             </h2>
             <p>
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-medium text-[#141211]">
+            <h2 className="font-display text-xl font-medium text-[#111112]">
               3. Data Protection &amp; Contact
             </h2>
             <p>

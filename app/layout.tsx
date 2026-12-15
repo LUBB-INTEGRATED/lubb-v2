@@ -68,10 +68,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="bg-[#0E0E10]">
+    <html lang="en" className="bg-[#111112]">
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#0E0E10] font-sans text-[#F4EFE8] antialiased"
+        className="min-h-screen bg-[#111112] font-sans text-[#F4EFE8] antialiased"
       >
         <script
           type="application/ld+json"
@@ -81,7 +81,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1FB29A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0E0F10]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1FB29A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111112]"
         >
           Skip to main content
         </a>

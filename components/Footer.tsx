@@ -26,9 +26,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0E0E10] text-[#F4EFE8]">
+    <footer className="bg-[#111112] text-[#F4EFE8]">
       <div className="mx-auto max-w-[1400px] px-6 pb-12 pt-20 md:px-10">
-        <div className="grid gap-12 border-b border-[#2A2729] pb-14 lg:grid-cols-12">
+        <div className="grid gap-12 border-b border-[#2A282B] pb-14 lg:grid-cols-12">
           {/* Studio Identity */}
           <div className="lg:col-span-4">
             <Link
@@ -37,7 +37,7 @@ export default function Footer() {
             >
               LUBB
             </Link>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B45B67]">
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B06C7A]">
               Strategy · Creative · Technology · Growth
             </p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A9A29B]">
@@ -96,7 +96,7 @@ export default function Footer() {
                 <p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
+                    className="text-[#F4EFE8] transition-colors hover:text-[#B06C7A]"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -113,11 +113,11 @@ export default function Footer() {
             <div>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
+                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#F4EFE8] transition-colors hover:text-[#B06C7A]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 text-[#B45B67] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 text-[#B06C7A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
