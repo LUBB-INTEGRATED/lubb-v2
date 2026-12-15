@@ -26,39 +26,39 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#101112] text-[#F2F0E9]">
+    <footer className="bg-[#0E0E10] text-[#F4EFE8]">
       <div className="mx-auto max-w-[1400px] px-6 pb-12 pt-20 md:px-10">
-        <div className="grid gap-12 border-b border-[#303533] pb-14 lg:grid-cols-12">
+        <div className="grid gap-12 border-b border-[#2A2729] pb-14 lg:grid-cols-12">
           {/* Studio Identity */}
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="font-display text-xl font-semibold tracking-[0.26em] text-[#F2F0E9]"
+              className="font-display text-xl font-semibold tracking-[0.26em] text-[#F4EFE8]"
             >
               LUBB
             </Link>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#1FB29A]">
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B45B67]">
               Strategy · Creative · Technology · Growth
             </p>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A3A5A0]">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A9A29B]">
               An integrated business, creative, and technology partner helping organizations clarify strategy, design distinctive experiences, engineer software, and scale growth.
             </p>
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A3A5A0]/80">
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A9A29B]/80">
               Riyadh · Amsterdam · International
             </p>
           </div>
 
           {/* Studio Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2F0E9]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EFE8]">
               Studio
             </h3>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#A3A5A0]">
+            <ul className="mt-5 space-y-2.5 text-sm text-[#A9A29B]">
               {STUDIO_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors duration-200 hover:text-[#1FB29A]"
+                    className="transition-colors duration-200 hover:text-[#F4EFE8]"
                   >
                     {item.label}
                   </Link>
@@ -69,15 +69,15 @@ export default function Footer() {
 
           {/* Capabilities */}
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2F0E9]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EFE8]">
               Capabilities
             </h3>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#A3A5A0]">
+            <ul className="mt-5 space-y-2.5 text-sm text-[#A9A29B]">
               {CAPABILITY_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors duration-200 hover:text-[#1FB29A]"
+                    className="transition-colors duration-200 hover:text-[#F4EFE8]"
                   >
                     {item.label}
                   </Link>
@@ -89,14 +89,14 @@ export default function Footer() {
           {/* Contact */}
           <div className="space-y-6 lg:col-span-3">
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2F0E9]">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EFE8]">
                 Contact
               </h3>
-              <div className="mt-5 space-y-2 text-sm text-[#A3A5A0]">
+              <div className="mt-5 space-y-2 text-sm text-[#A9A29B]">
                 <p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="text-[#F2F0E9] transition-colors hover:text-[#1FB29A]"
+                    className="text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -113,11 +113,11 @@ export default function Footer() {
             <div>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#1FB29A] transition-colors hover:text-[#25C7AC]"
+                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 text-[#B45B67] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -126,19 +126,19 @@ export default function Footer() {
         </div>
 
         {/* Legal Row */}
-        <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] text-[#A3A5A0] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] text-[#A9A29B] sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} LUBB Integrated. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy-policy" className="transition-colors hover:text-[#1FB29A]">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#F4EFE8]">
               Privacy Policy
             </Link>
             <Link
               href="/terms-and-conditions"
-              className="transition-colors hover:text-[#1FB29A]"
+              className="transition-colors hover:text-[#F4EFE8]"
             >
               Terms &amp; Conditions
             </Link>
-            <Link href="/cookie-policy" className="transition-colors hover:text-[#1FB29A]">
+            <Link href="/cookie-policy" className="transition-colors hover:text-[#F4EFE8]">
               Cookie Policy
             </Link>
           </div>

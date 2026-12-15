@@ -88,7 +88,7 @@ export default function ContactForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#1FB29A]/45 bg-[#1D2020] p-7 text-[#F2F0E9] md:p-9"
+        className="rounded-2xl border border-[#141211]/15 bg-[#F7F3EC] p-7 text-[#141211] md:p-9"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
@@ -96,50 +96,50 @@ export default function ContactForm({
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1FB29A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
               Brief Validated &amp; Ready
             </p>
-            <h3 className="mt-2 font-display text-2xl font-medium text-[#F2F0E9] md:text-3xl">
+            <h3 className="mt-2 font-display text-2xl font-medium text-[#141211] md:text-3xl">
               Thank you, {submittedPayload.name}.
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#A3A5A0]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5C554E]">
               Your {mode === 'quote' ? 'quote request' : 'project inquiry'} for{' '}
-              <span className="font-medium text-[#F2F0E9]">
+              <span className="font-medium text-[#141211]">
                 {submittedPayload.service}
               </span>{' '}
               has been validated and structured for dispatch.
             </p>
 
-            <dl className="mt-6 grid gap-4 border-y border-[#303533] py-5 text-xs sm:grid-cols-2">
+            <dl className="mt-6 grid gap-4 border-y border-[#141211]/12 py-5 text-xs sm:grid-cols-2">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A5A0]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
                   Business Email
                 </dt>
-                <dd className="mt-1 text-[#F2F0E9]">{submittedPayload.email}</dd>
+                <dd className="mt-1 text-[#141211]">{submittedPayload.email}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A5A0]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
                   Company
                 </dt>
-                <dd className="mt-1 text-[#F2F0E9]">
+                <dd className="mt-1 text-[#141211]">
                   {submittedPayload.company || 'Not specified'}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A5A0]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
                   Capability
                 </dt>
-                <dd className="mt-1 text-[#F2F0E9]">{submittedPayload.service}</dd>
+                <dd className="mt-1 text-[#141211]">{submittedPayload.service}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A5A0]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E222B]">
                   Estimated Budget
                 </dt>
-                <dd className="mt-1 text-[#F2F0E9]">{submittedPayload.budget}</dd>
+                <dd className="mt-1 text-[#141211]">{submittedPayload.budget}</dd>
               </div>
             </dl>
 
-            <p className="mt-5 text-xs leading-relaxed text-[#A3A5A0]">
+            <p className="mt-5 text-xs leading-relaxed text-[#5C554E]">
               Integration Notice: This form validates inquiry payloads client-side. Connect your preferred CRM webhook or transactional email service on deployment to route live submissions.
             </p>
 
@@ -156,7 +156,7 @@ export default function ContactForm({
                   description: '',
                 });
               }}
-              className="mt-6 lubb-btn-secondary"
+              className="mt-6 lubb-btn-secondary-light"
             >
               Prepare another brief
             </button>
@@ -170,13 +170,13 @@ export default function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#303533] bg-[#1D2020] p-6 text-[#F2F0E9] md:p-9"
+      className="rounded-2xl border border-[#141211]/12 bg-[#F7F3EC] p-6 text-[#141211] md:p-9"
     >
-      <div className="border-b border-[#303533] pb-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1FB29A]">
+      <div className="border-b border-[#141211]/12 pb-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E222B]">
           {mode === 'quote' ? 'Project Scoping Brief' : 'Project Inquiry'}
         </p>
-        <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#F2F0E9]">
+        <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-[#141211]">
           {mode === 'quote'
             ? 'Request a Tailored Proposal'
             : 'Tell us about your project'}
@@ -187,7 +187,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-medium text-[#F2F0E9]/88"
+            className="block text-xs font-medium text-[#141211]/85"
           >
             Full Name *
           </label>
@@ -202,12 +202,12 @@ export default function ContactForm({
             placeholder="Your full name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] placeholder:text-[#A3A5A0]/55 transition-colors focus:border-[#1FB29A] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
           {errors.name && (
             <p
               id="contact-name-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-400"
+              className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.name}</span>
@@ -218,7 +218,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-medium text-[#F2F0E9]/88"
+            className="block text-xs font-medium text-[#141211]/85"
           >
             Business Email *
           </label>
@@ -233,12 +233,12 @@ export default function ContactForm({
             placeholder="name@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] placeholder:text-[#A3A5A0]/55 transition-colors focus:border-[#1FB29A] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
           {errors.email && (
             <p
               id="contact-email-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-400"
+              className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.email}</span>
@@ -249,7 +249,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-xs font-medium text-[#F2F0E9]/88"
+            className="block text-xs font-medium text-[#141211]/85"
           >
             Company / Organization
           </label>
@@ -261,14 +261,14 @@ export default function ContactForm({
             value={values.company}
             onChange={(e) => handleChange('company', e.target.value)}
             placeholder="Company name"
-            className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] placeholder:text-[#A3A5A0]/55 transition-colors focus:border-[#1FB29A] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-service"
-            className="block text-xs font-medium text-[#F2F0E9]/88"
+            className="block text-xs font-medium text-[#141211]/85"
           >
             Primary Capability *
           </label>
@@ -277,17 +277,14 @@ export default function ContactForm({
             name="service"
             value={values.service}
             onChange={(e) => handleChange('service', e.target.value)}
-            className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] transition-colors focus:border-[#1FB29A] focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
           >
             {SERVICES.map((svc) => (
-              <option key={svc.id} value={svc.title} className="bg-[#17191A]">
+              <option key={svc.id} value={svc.title}>
                 {svc.title}
               </option>
             ))}
-            <option
-              value="Integrated Strategy, Creative, Technology & Growth"
-              className="bg-[#17191A]"
-            >
+            <option value="Integrated Strategy, Creative, Technology & Growth">
               Integrated Partnership (All Pillars)
             </option>
           </select>
@@ -297,7 +294,7 @@ export default function ContactForm({
       <div className="mt-5">
         <label
           htmlFor="contact-budget"
-          className="block text-xs font-medium text-[#F2F0E9]/88"
+          className="block text-xs font-medium text-[#141211]/85"
         >
           Estimated Budget Range
         </label>
@@ -306,10 +303,10 @@ export default function ContactForm({
           name="budget"
           value={values.budget}
           onChange={(e) => handleChange('budget', e.target.value)}
-          className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] transition-colors focus:border-[#1FB29A] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
         >
           {BUDGET_RANGES.map((range) => (
-            <option key={range} value={range} className="bg-[#17191A]">
+            <option key={range} value={range}>
               {range}
             </option>
           ))}
@@ -319,7 +316,7 @@ export default function ContactForm({
       <div className="mt-5">
         <label
           htmlFor="contact-description"
-          className="block text-xs font-medium text-[#F2F0E9]/88"
+          className="block text-xs font-medium text-[#141211]/85"
         >
           Project Overview *
         </label>
@@ -335,12 +332,12 @@ export default function ContactForm({
           aria-describedby={
             errors.description ? 'contact-description-error' : undefined
           }
-          className="mt-2 w-full rounded-lg border border-[#303533] bg-[#101112] px-4 py-3 text-sm text-[#F2F0E9] placeholder:text-[#A3A5A0]/55 transition-colors focus:border-[#1FB29A] focus:outline-none"
+          className="mt-2 w-full rounded-lg border border-[#141211]/16 bg-[#EFEAE1]/65 px-4 py-3 text-sm text-[#141211] placeholder:text-[#5C554E]/60 transition-colors focus:border-[#1FB29A] focus:bg-[#FFFFFF] focus:outline-none"
         />
         {errors.description && (
           <p
             id="contact-description-error"
-            className="mt-2 flex items-center gap-1.5 text-xs text-rose-400"
+            className="mt-2 flex items-center gap-1.5 text-xs text-[#6E222B]"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.description}</span>
@@ -359,7 +356,7 @@ export default function ContactForm({
           />
         </button>
 
-        <p className="text-xs text-[#A3A5A0]">
+        <p className="text-xs text-[#5C554E]">
           Validated client-side · Ready for CRM webhook
         </p>
       </div>

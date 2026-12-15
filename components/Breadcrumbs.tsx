@@ -8,6 +8,7 @@ export interface BreadcrumbItem {
 
 export default function Breadcrumbs({
   items,
+  surface = 'dark',
 }: {
   items: BreadcrumbItem[];
   surface?: 'cream' | 'dark';
@@ -23,6 +24,8 @@ export default function Breadcrumbs({
     })),
   };
 
+  const isCream = surface === 'cream';
+
   return (
     <>
       <script
@@ -31,7 +34,9 @@ export default function Breadcrumbs({
       />
       <nav
         aria-label="Breadcrumb"
-        className="mb-8 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#A3A5A0]"
+        className={`mb-8 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] ${
+          isCream ? 'text-[#5C554E]' : 'text-[#A9A29B]'
+        }`}
       >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -40,17 +45,25 @@ export default function Breadcrumbs({
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-[#1FB29A]"
+                  className={`transition-colors ${
+                    isCream ? 'hover:text-[#6E222B]' : 'hover:text-[#F4EFE8]'
+                  }`}
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={isLast ? 'page' : undefined} className="text-[#1FB29A]">
+                <span
+                  aria-current={isLast ? 'page' : undefined}
+                  className={isCream ? 'text-[#6E222B]' : 'text-[#B45B67]'}
+                >
                   {item.label}
                 </span>
               )}
               {!isLast && (
-                <span aria-hidden="true" className="text-[#303533]">
+                <span
+                  aria-hidden="true"
+                  className={isCream ? 'text-[#141211]/25' : 'text-[#2A2729]'}
+                >
                   /
                 </span>
               )}

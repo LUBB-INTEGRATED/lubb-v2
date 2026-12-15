@@ -3,15 +3,19 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[75vh] items-center justify-center border-b border-[#303533] bg-[#101112] px-6 py-32 text-[#F2F0E9]">
-      <div className="max-w-xl rounded-2xl border border-[#303533] bg-[#1D2020] p-9 text-center md:p-12">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A] tabular-nums">
+    <section className="relative flex min-h-[75vh] items-center justify-center overflow-hidden border-b border-[#2A2729] bg-[#0E0E10] px-6 py-32 text-[#F4EFE8]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-dark-ambient"
+      />
+      <div className="relative z-10 max-w-xl rounded-2xl border border-[#2A2729] bg-[#171618] p-9 text-center md:p-12">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B45B67] tabular-nums">
           404 · Page Not Found
         </p>
-        <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#F2F0E9] md:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-[#F4EFE8] md:text-4xl">
           This page has moved or does not exist.
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#A3A5A0]">
+        <p className="mt-4 text-sm leading-relaxed text-[#A9A29B]">
           Return to the LUBB homepage or explore our capabilities and selected work.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

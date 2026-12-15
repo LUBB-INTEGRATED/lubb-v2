@@ -15,30 +15,38 @@ export default function ProcessSection() {
     <section
       id="approach"
       aria-labelledby="approach-section-heading"
-      className="relative border-b border-[#303533] bg-[#17191A] py-24 text-[#F2F0E9] md:py-32"
+      className="relative overflow-hidden border-b border-[#2A2729] bg-[#0E0E10] py-24 text-[#F4EFE8] md:py-32"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-dark-ambient opacity-75"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B45B67]">
               Our Approach
             </p>
             <h2
               id="approach-section-heading"
-              className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]"
+              className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F4EFE8]"
             >
-              Structured clarity from first brief to scale.
+              Structured clarity from first brief to{' '}
+              <span className="font-serif font-normal italic text-[#B45B67]">
+                scale.
+              </span>
             </h2>
           </div>
 
           <Link
             href="/process"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-[#F2F0E9] transition-colors hover:text-[#1FB29A] whitespace-nowrap"
+            className="group inline-flex items-center gap-2 border-b border-[#F4EFE8]/25 pb-1 text-sm font-medium text-[#F4EFE8] transition-colors hover:border-[#B45B67] hover:text-[#B45B67] whitespace-nowrap"
           >
             <span>Explore full methodology</span>
             <ArrowUpRight
-              className="h-4 w-4 text-[#1FB29A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 text-[#B45B67] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
@@ -48,10 +56,10 @@ export default function ProcessSection() {
         <div className="mt-14">
           <div
             aria-hidden="true"
-            className="relative mb-6 h-px w-full bg-[#303533]"
+            className="relative mb-6 h-px w-full bg-[#2A2729]"
           >
             <motion.div
-              className="absolute left-0 top-0 h-[2px] bg-[#1FB29A]"
+              className="absolute left-0 top-0 h-[2px] bg-[#B45B67]"
               animate={{
                 width: `${((activeStage + 1) / PROCESS_STAGES.length) * 100}%`,
               }}
@@ -76,13 +84,13 @@ export default function ProcessSection() {
                   onClick={() => setActiveStage(idx)}
                   className={`group rounded-xl border p-4 text-left transition-colors duration-200 ${
                     selected
-                      ? 'border-[#1FB29A]/60 bg-[#252928] text-[#F2F0E9]'
-                      : 'border-[#303533] bg-[#1D2020] text-[#A3A5A0] hover:border-[#303533] hover:bg-[#252928]/70 hover:text-[#F2F0E9]'
+                      ? 'border-[#B45B67]/65 bg-[#201E21] text-[#F4EFE8]'
+                      : 'border-[#2A2729] bg-[#171618] text-[#A9A29B] hover:border-[#2A2729] hover:bg-[#201E21]/70 hover:text-[#F4EFE8]'
                   }`}
                 >
                   <span
                     className={`block font-mono text-[11px] tabular-nums ${
-                      selected ? 'text-[#1FB29A]' : 'text-[#A3A5A0]'
+                      selected ? 'text-[#B45B67]' : 'text-[#A9A29B]'
                     }`}
                   >
                     {stage.number}
@@ -96,7 +104,7 @@ export default function ProcessSection() {
           </div>
 
           {/* Specification Card */}
-          <div className="mt-6 rounded-2xl border border-[#303533] bg-[#1D2020] p-6 md:p-10">
+          <div className="mt-6 rounded-2xl border border-[#2A2729] bg-[#171618] p-6 md:p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.number}
@@ -107,36 +115,36 @@ export default function ProcessSection() {
                 className="grid gap-8 lg:grid-cols-12 lg:items-start"
               >
                 <div className="lg:col-span-5">
-                  <span className="font-mono text-xs uppercase tabular-nums tracking-[0.16em] text-[#1FB29A]">
+                  <span className="font-mono text-xs uppercase tabular-nums tracking-[0.16em] text-[#B45B67]">
                     Phase {current.number} / 06
                   </span>
-                  <h3 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#F2F0E9] md:text-4xl">
+                  <h3 className="mt-3 font-display text-3xl font-medium tracking-tight text-[#F4EFE8] md:text-4xl">
                     {current.title}
                   </h3>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-[#F2F0E9]/88">
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-[#F4EFE8]/88">
                     {current.summary}
                   </p>
                 </div>
 
-                <div className="lg:col-span-7 lg:border-l lg:border-[#303533] lg:pl-10">
-                  <p className="text-sm leading-relaxed text-[#A3A5A0] md:text-base">
+                <div className="lg:col-span-7 lg:border-l lg:border-[#2A2729] lg:pl-10">
+                  <p className="text-sm leading-relaxed text-[#A9A29B] md:text-base">
                     {current.detail}
                   </p>
 
-                  <div className="mt-8 border-t border-[#303533] pt-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A3A5A0]">
+                  <div className="mt-8 border-t border-[#2A2729] pt-6">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A9A29B]">
                       Core Outputs
                     </p>
                     <div className="mt-4 grid gap-4 sm:grid-cols-3">
                       {current.keyOutputs.map((output, i) => (
                         <div
                           key={output}
-                          className="rounded-xl border border-[#303533] bg-[#17191A] p-3.5"
+                          className="rounded-xl border border-[#2A2729] bg-[#121113] p-3.5"
                         >
-                          <span className="block font-mono text-[11px] tabular-nums text-[#1FB29A]">
+                          <span className="block font-mono text-[11px] tabular-nums text-[#B45B67]">
                             0{i + 1}
                           </span>
-                          <span className="mt-1.5 block text-sm text-[#F2F0E9]/90">
+                          <span className="mt-1.5 block text-sm text-[#F4EFE8]/90">
                             {output}
                           </span>
                         </div>
@@ -144,13 +152,13 @@ export default function ProcessSection() {
                     </div>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#303533] pt-5">
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#2A2729] pt-5">
                     <button
                       type="button"
                       onClick={() =>
                         setActiveStage((prev) => (prev + 1) % PROCESS_STAGES.length)
                       }
-                      className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#1FB29A] transition-colors hover:text-[#25C7AC]"
+                      className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#B45B67] transition-colors hover:text-[#F4EFE8]"
                     >
                       <span>
                         Next Phase 0{((activeStage + 1) % PROCESS_STAGES.length) + 1}
@@ -160,10 +168,10 @@ export default function ProcessSection() {
 
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F2F0E9] transition-colors hover:text-[#1FB29A]"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4EFE8] transition-colors hover:text-[#B45B67]"
                     >
                       <span>Start Discovery</span>
-                      <ArrowUpRight className="h-4 w-4 text-[#1FB29A]" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 text-[#B45B67]" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

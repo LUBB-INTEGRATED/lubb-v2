@@ -11,9 +11,14 @@ export const metadata: Metadata = {
 
 export default function RequestQuotePage() {
   return (
-    <section className="relative overflow-hidden border-b border-[#303533] bg-[#101112] pb-24 pt-32 text-[#F2F0E9] md:pb-32 md:pt-40">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+    <section className="relative overflow-hidden border-b border-[#141211]/12 bg-[#EFEAE1] pb-24 pt-32 text-[#141211] md:pb-32 md:pt-40">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-cream-ambient"
+      />
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-10">
         <Breadcrumbs
+          surface="cream"
           items={[
             { label: 'Home', href: '/' },
             { label: 'Request a Quote' },
@@ -22,27 +27,30 @@ export default function RequestQuotePage() {
 
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E222B]">
               Proposal &amp; Scope
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]">
-              Request a tailored project quote.
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#141211]">
+              Request a tailored{' '}
+              <span className="font-serif font-normal italic text-[#6E222B]">
+                project quote.
+              </span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#A3A5A0]">
+            <p className="mt-5 text-base leading-relaxed text-[#5C554E]">
               Every LUBB engagement is scoped around your exact commercial and technical requirements—never generic tiers or bloated retainers.
             </p>
 
-            <div className="mt-10 space-y-4 border-t border-[#303533] pt-6 text-sm text-[#A3A5A0]">
+            <div className="mt-10 space-y-4 border-t border-[#141211]/12 pt-6 text-sm text-[#5C554E]">
               <p>
-                <span className="mr-2 font-mono text-xs text-[#1FB29A]">01</span>
+                <span className="mr-2 font-mono text-xs text-[#6E222B]">01</span>
                 Share your objectives, required capabilities, and estimated budget.
               </p>
               <p>
-                <span className="mr-2 font-mono text-xs text-[#1FB29A]">02</span>
+                <span className="mr-2 font-mono text-xs text-[#6E222B]">02</span>
                 Join a focused scoping call with our creative and engineering leads.
               </p>
               <p>
-                <span className="mr-2 font-mono text-xs text-[#1FB29A]">03</span>
+                <span className="mr-2 font-mono text-xs text-[#6E222B]">03</span>
                 Receive a clear roadmap covering architecture, timeline, and investment.
               </p>
             </div>

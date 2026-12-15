@@ -40,18 +40,18 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
   ];
 
   return (
-    <div className="relative flex h-[280px] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#303533] bg-[#101112] p-4 sm:h-[300px] sm:p-5">
+    <div className="relative flex h-[280px] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#2A2729] bg-[#0E0E10] p-4 sm:h-[300px] sm:p-5">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lubb-grid-subtle opacity-55"
+        className="pointer-events-none absolute inset-0 lubb-grid-subtle opacity-50"
       />
 
       {/* Top Workspace Bar */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[#303533] pb-2.5">
-        <span className="text-xs font-medium text-[#F2F0E9]">
+      <div className="relative z-10 flex items-center justify-between border-b border-[#2A2729] pb-2.5">
+        <span className="text-xs font-medium text-[#F4EFE8]">
           Strategic Workspace
         </span>
-        <span className="font-mono text-[10px] tabular-nums text-[#1FB29A]">
+        <span className="font-mono text-[10px] tabular-nums text-[#B45B67]">
           Stage 0{activeNode + 1} / 04 · {STRATEGY_NODES[activeNode].label}
         </span>
       </div>
@@ -67,14 +67,14 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
           <path
             d={STRATEGY_PATH}
             fill="none"
-            stroke="#303533"
+            stroke="#2A2729"
             strokeWidth="1.5"
             strokeDasharray="4 4"
           />
           <motion.path
             d={STRATEGY_PATH}
             fill="none"
-            stroke="#1FB29A"
+            stroke="#B45B67"
             strokeWidth="2"
             strokeLinecap="round"
             initial={false}
@@ -92,8 +92,8 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
                   cx={node.x}
                   cy={node.y}
                   r={isCurrent ? 14 : 9}
-                  fill={isCurrent ? '#1D2020' : '#101112'}
-                  stroke={isReached ? '#1FB29A' : '#303533'}
+                  fill={isCurrent ? '#171618' : '#0E0E10'}
+                  stroke={isReached ? '#B45B67' : '#2A2729'}
                   strokeWidth={isCurrent ? '1.5' : '1'}
                   animate={
                     prefersReducedMotion
@@ -106,13 +106,13 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
                   cx={node.x}
                   cy={node.y}
                   r="3"
-                  fill={isReached ? '#1FB29A' : '#A3A5A0'}
+                  fill={isReached ? '#B45B67' : '#A9A29B'}
                 />
                 <text
                   x={node.x}
                   y={node.y + 24}
                   textAnchor="middle"
-                  fill={isCurrent ? '#F2F0E9' : '#A3A5A0'}
+                  fill={isCurrent ? '#F4EFE8' : '#A9A29B'}
                   fontSize="10"
                   fontFamily="IBM Plex Mono, monospace"
                 >
@@ -125,17 +125,17 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
       </div>
 
       {/* Live Roadmap Bars + Alignment KPIs */}
-      <div className="relative z-10 grid grid-cols-12 items-end gap-3 border-t border-[#303533] pt-3">
+      <div className="relative z-10 grid grid-cols-12 items-end gap-3 border-t border-[#2A2729] pt-3">
         <div className="col-span-8 space-y-2">
           {milestones.map((item, idx) => (
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-[10px]">
-                <span className="truncate text-[#A3A5A0]">{item.label}</span>
-                <span className="font-mono tabular-nums text-[#F2F0E9]">
+                <span className="truncate text-[#A9A29B]">{item.label}</span>
+                <span className="font-mono tabular-nums text-[#F4EFE8]">
                   {item.q}
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#252928]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242124]">
                 <motion.div
                   initial={prefersReducedMotion ? false : { scaleX: 0.25 }}
                   whileInView={{ scaleX: item.pct / 100 }}
@@ -147,7 +147,7 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
                   }}
                   style={{ transformOrigin: 'left' }}
                   className={`h-full w-full ${
-                    idx === activeNode % 3 ? 'bg-[#1FB29A]' : 'bg-[#F2F0E9]/55'
+                    idx === activeNode % 3 ? 'bg-[#B45B67]' : 'bg-[#7A353F]/80'
                   }`}
                 />
               </div>
@@ -155,12 +155,12 @@ function StrategyWorkspaceVisual({ hovered }: { hovered: boolean }) {
           ))}
         </div>
 
-        <div className="col-span-4 rounded-lg border border-[#303533] bg-[#1D2020] p-2.5 text-right">
-          <span className="block text-[10px] text-[#A3A5A0]">Roadmap Clarity</span>
-          <span className="mt-1 block font-mono text-base font-semibold tabular-nums text-[#1FB29A]">
+        <div className="col-span-4 rounded-lg border border-[#2A2729] bg-[#171618] p-2.5 text-right">
+          <span className="block text-[10px] text-[#A9A29B]">Roadmap Clarity</span>
+          <span className="mt-1 block font-mono text-base font-semibold tabular-nums text-[#F4EFE8]">
             4 Tracks
           </span>
-          <span className="block text-[10px] text-[#A3A5A0]">Unified KPIs</span>
+          <span className="block text-[10px] text-[#B45B67]">Unified KPIs</span>
         </div>
       </div>
     </div>
@@ -203,7 +203,7 @@ function CreativeStudioVisual({ hovered }: { hovered: boolean }) {
   const activeFrame = CREATIVE_FRAMES[frameIdx];
 
   return (
-    <div className="relative grid h-[280px] w-full grid-cols-12 gap-3 overflow-hidden rounded-xl border border-[#303533] bg-[#101112] p-4 sm:h-[300px] sm:p-5">
+    <div className="relative grid h-[280px] w-full grid-cols-12 gap-3 overflow-hidden rounded-xl border border-[#2A2729] bg-[#0E0E10] p-4 sm:h-[300px] sm:p-5">
       {/* Left Identity Specimen Stack */}
       <div className="col-span-5 flex flex-col justify-between gap-2.5">
         {/* Monogram & Typography Card */}
@@ -214,37 +214,37 @@ function CreativeStudioVisual({ hovered }: { hovered: boolean }) {
               : { y: hovered ? -2 : 0 }
           }
           transition={{ duration: 0.35, ease: LUBB_EASE }}
-          className="flex flex-1 flex-col justify-between rounded-lg border border-[#303533] bg-[#1D2020] p-3"
+          className="flex flex-1 flex-col justify-between rounded-lg border border-[#2A2729] bg-[#171618] p-3"
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9.5px] text-[#A3A5A0]">Identity</span>
-            <span className="font-mono text-[9.5px] text-[#1FB29A]">Grid 8px</span>
+            <span className="font-mono text-[9.5px] text-[#A9A29B]">Identity</span>
+            <span className="font-mono text-[9.5px] text-[#B45B67]">Grid 8px</span>
           </div>
           <div className="my-1 flex items-baseline justify-between">
-            <span className="font-display text-3xl font-semibold tracking-tight text-[#F2F0E9]">
+            <span className="font-serif text-4xl italic tracking-tight text-[#F4EFE8]">
               Aa
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#303533] bg-[#252928] font-display text-xs font-bold tracking-[0.12em] text-[#F2F0E9]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#B45B67]/35 bg-[#5D1E21] font-display text-xs font-bold tracking-[0.12em] text-[#EFEAE1]">
               LB
             </div>
           </div>
-          <span className="truncate text-[10px] text-[#A3A5A0]">
-            Display · Sans · Guidelines
+          <span className="truncate text-[10px] text-[#A9A29B]">
+            Display · Serif · Guidelines
           </span>
         </motion.div>
 
-        {/* Animated Palette Specimen */}
-        <div className="rounded-lg border border-[#303533] bg-[#1D2020] p-3">
-          <div className="flex items-center justify-between text-[9.5px] text-[#A3A5A0]">
+        {/* Animated Burgundy & Cream Palette Specimen */}
+        <div className="rounded-lg border border-[#2A2729] bg-[#171618] p-3">
+          <div className="flex items-center justify-between text-[9.5px] text-[#A9A29B]">
             <span>Palette</span>
-            <span className="font-mono tabular-nums text-[#F2F0E9]">04 Tokens</span>
+            <span className="font-mono tabular-nums text-[#F4EFE8]">04 Tokens</span>
           </div>
           <div className="mt-2 grid grid-cols-4 gap-1.5">
             {[
-              { hex: '#101112', ring: true },
-              { hex: '#252928', ring: false },
-              { hex: '#F2F0E9', ring: false },
-              { hex: '#1FB29A', ring: false },
+              { hex: '#5D1E21', ring: false },
+              { hex: '#14231E', ring: true },
+              { hex: '#EFEAE1', ring: false },
+              { hex: '#B89F8B', ring: false },
             ].map((swatch, idx) => (
               <motion.span
                 key={swatch.hex}
@@ -256,7 +256,7 @@ function CreativeStudioVisual({ hovered }: { hovered: boolean }) {
                 transition={{ duration: 0.35, delay: idx * 0.04, ease: LUBB_EASE }}
                 style={{ backgroundColor: swatch.hex }}
                 className={`block h-6 rounded ${
-                  swatch.ring ? 'ring-1 ring-[#303533]' : ''
+                  swatch.ring ? 'ring-1 ring-[#2A2729]' : ''
                 }`}
                 title={swatch.hex}
               />
@@ -266,19 +266,19 @@ function CreativeStudioVisual({ hovered }: { hovered: boolean }) {
       </div>
 
       {/* Right Website & Brand Application Mockup */}
-      <div className="col-span-7 flex flex-col overflow-hidden rounded-lg border border-[#303533] bg-[#1D2020]">
-        <div className="flex items-center justify-between border-b border-[#303533] bg-[#17191A] px-3 py-2">
+      <div className="col-span-7 flex flex-col overflow-hidden rounded-lg border border-[#2A2729] bg-[#171618]">
+        <div className="flex items-center justify-between border-b border-[#2A2729] bg-[#141315] px-3 py-2">
           <div className="flex items-center gap-1" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#303533]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#303533]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1FB29A]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2A2729]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2A2729]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B45B67]" />
           </div>
-          <span className="font-mono text-[9.5px] text-[#A3A5A0]">
+          <span className="font-mono text-[9.5px] text-[#A9A29B]">
             {activeFrame.label}
           </span>
         </div>
 
-        <div className="relative flex-1 overflow-hidden bg-[#101112]">
+        <div className="relative flex-1 overflow-hidden bg-[#0E0E10]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFrame.id}
@@ -294,12 +294,12 @@ function CreativeStudioVisual({ hovered }: { hovered: boolean }) {
                 sizes="(max-width: 1024px) 60vw, 24vw"
                 fallbackTitle={activeFrame.label}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101112]/82 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0E10]/82 via-transparent to-transparent" />
               <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
-                <span className="truncate text-[11px] font-medium text-[#F2F0E9]">
+                <span className="truncate text-[11px] font-medium text-[#F4EFE8]">
                   {activeFrame.caption}
                 </span>
-                <span className="font-mono text-[9.5px] tabular-nums text-[#1FB29A]">
+                <span className="font-mono text-[9.5px] tabular-nums text-[#B45B67]">
                   0{frameIdx + 1}/02
                 </span>
               </div>
@@ -334,15 +334,15 @@ function TechnologyProductVisual({ hovered }: { hovered: boolean }) {
   }, [prefersReducedMotion, hovered]);
 
   return (
-    <div className="relative grid h-[280px] w-full grid-cols-12 gap-3 overflow-hidden rounded-xl border border-[#303533] bg-[#101112] p-4 sm:h-[300px] sm:p-5">
+    <div className="relative grid h-[280px] w-full grid-cols-12 gap-3 overflow-hidden rounded-xl border border-[#2A2729] bg-[#0E0E10] p-4 sm:h-[300px] sm:p-5">
       {/* Main Product Application Shell */}
-      <div className="col-span-8 flex flex-col justify-between overflow-hidden rounded-lg border border-[#303533] bg-[#1D2020] p-3.5">
-        <div className="flex items-center justify-between border-b border-[#303533] pb-2.5">
-          <span className="text-xs font-medium text-[#F2F0E9]">
+      <div className="col-span-8 flex flex-col justify-between overflow-hidden rounded-lg border border-[#2A2729] bg-[#171618] p-3.5">
+        <div className="flex items-center justify-between border-b border-[#2A2729] pb-2.5">
+          <span className="text-xs font-medium text-[#F4EFE8]">
             Product &amp; AI Architecture
           </span>
-          <span className="font-mono text-[9.5px] text-[#1FB29A]">
-            v2 · Production
+          <span className="font-mono text-[9.5px] text-[#B45B67]">
+            Production
           </span>
         </div>
 
@@ -361,21 +361,21 @@ function TechnologyProductVisual({ hovered }: { hovered: boolean }) {
                 transition={{ duration: 0.3, ease: LUBB_EASE }}
                 className={`flex items-center justify-between rounded-md border px-2.5 py-2 transition-colors ${
                   isSelected
-                    ? 'border-[#1FB29A]/60 bg-[#252928]'
-                    : 'border-[#303533] bg-[#17191A]'
+                    ? 'border-[#B45B67]/60 bg-[#201E21]'
+                    : 'border-[#2A2729] bg-[#141315]'
                 }`}
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-medium text-[#F2F0E9]">
+                  <p className="truncate text-[11px] font-medium text-[#F4EFE8]">
                     {task.name}
                   </p>
-                  <p className="truncate font-mono text-[9.5px] text-[#A3A5A0]">
+                  <p className="truncate font-mono text-[9.5px] text-[#A9A29B]">
                     {task.meta}
                   </p>
                 </div>
                 <span
                   className={`font-mono text-[9.5px] whitespace-nowrap ${
-                    isSelected ? 'text-[#1FB29A]' : 'text-[#A3A5A0]'
+                    isSelected ? 'text-[#B45B67]' : 'text-[#A9A29B]'
                   }`}
                 >
                   {task.status}
@@ -386,9 +386,9 @@ function TechnologyProductVisual({ hovered }: { hovered: boolean }) {
         </div>
 
         {/* Animated Response Pipeline Bar */}
-        <div className="flex items-center justify-between border-t border-[#303533] pt-2 text-[10px]">
-          <span className="text-[#A3A5A0]">Automated API Pipeline</span>
-          <span className="font-mono tabular-nums text-[#F2F0E9]">
+        <div className="flex items-center justify-between border-t border-[#2A2729] pt-2 text-[10px]">
+          <span className="text-[#A9A29B]">Automated API Pipeline</span>
+          <span className="font-mono tabular-nums text-[#F4EFE8]">
             99.9% Uptime SLA
           </span>
         </div>
@@ -402,20 +402,20 @@ function TechnologyProductVisual({ hovered }: { hovered: boolean }) {
             : { y: hovered ? -4 : 0 }
         }
         transition={{ duration: 0.4, ease: LUBB_EASE }}
-        className="col-span-4 flex flex-col justify-between rounded-lg border border-[#303533] bg-[#17191A] p-3"
+        className="col-span-4 flex flex-col justify-between rounded-lg border border-[#2A2729] bg-[#141315] p-3"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[9px] text-[#A3A5A0]">Mobile App</span>
-          <span className="h-1 w-5 rounded-full bg-[#303533]" aria-hidden="true" />
+          <span className="font-mono text-[9px] text-[#A9A29B]">Mobile App</span>
+          <span className="h-1 w-5 rounded-full bg-[#2A2729]" aria-hidden="true" />
         </div>
 
         <div className="my-2 space-y-2">
-          <div className="rounded-md border border-[#303533] bg-[#1D2020] p-2">
-            <span className="block font-mono text-[8.5px] text-[#1FB29A]">
+          <div className="rounded-md border border-[#2A2729] bg-[#171618] p-2">
+            <span className="block font-mono text-[8.5px] text-[#B45B67]">
               AI Assistant
             </span>
             <div className="mt-1.5 space-y-1">
-              <div className="h-1.5 w-full rounded bg-[#252928]" />
+              <div className="h-1.5 w-full rounded bg-[#242124]" />
               <motion.div
                 animate={
                   prefersReducedMotion
@@ -424,26 +424,25 @@ function TechnologyProductVisual({ hovered }: { hovered: boolean }) {
                 }
                 transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
                 style={{ transformOrigin: 'left' }}
-                className="h-1.5 w-full rounded bg-[#1FB29A]/70"
+                className="h-1.5 w-full rounded bg-[#B45B67]/80"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="h-10 rounded-md border border-[#303533] bg-[#1D2020] p-1.5">
-              <span className="block font-mono text-[8px] text-[#A3A5A0]">iOS</span>
-              <span className="mt-1 block font-mono text-[9px] text-[#F2F0E9]">Ready</span>
+            <div className="h-10 rounded-md border border-[#2A2729] bg-[#171618] p-1.5">
+              <span className="block font-mono text-[8px] text-[#A9A29B]">iOS</span>
+              <span className="mt-1 block font-mono text-[9px] text-[#F4EFE8]">Ready</span>
             </div>
-            <div className="h-10 rounded-md border border-[#303533] bg-[#1D2020] p-1.5">
-              <span className="block font-mono text-[8px] text-[#A3A5A0]">Web</span>
-              <span className="mt-1 block font-mono text-[9px] text-[#1FB29A]">Synced</span>
+            <div className="h-10 rounded-md border border-[#2A2729] bg-[#171618] p-1.5">
+              <span className="block font-mono text-[8px] text-[#A9A29B]">Web</span>
+              <span className="mt-1 block font-mono text-[9px] text-[#F4EFE8]">Synced</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#303533] pt-2 font-mono text-[9px] text-[#A3A5A0]">
-          <span>SDK</span>
-          <span className="text-[#F2F0E9]">API · AI</span>
+        <div className="rounded-md bg-[#1FB29A] px-2 py-1 text-center font-mono text-[9px] font-semibold text-[#0E0F10]">
+          Book Now
         </div>
       </motion.div>
     </div>
@@ -487,14 +486,14 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
   const channels = ['Technical SEO', 'Performance Media', 'CRM Automation'];
 
   return (
-    <div className="relative flex h-[280px] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#303533] bg-[#101112] p-4 sm:h-[300px] sm:p-5">
+    <div className="relative flex h-[280px] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#2A2729] bg-[#0E0E10] p-4 sm:h-[300px] sm:p-5">
       {/* Top KPI Row */}
-      <div className="flex items-center justify-between gap-2 border-b border-[#303533] pb-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[#2A2729] pb-2.5">
         <div>
-          <span className="block text-xs font-medium text-[#F2F0E9]">
-            Acquisition &amp; Conversion
+          <span className="block text-xs font-medium text-[#F4EFE8]">
+            Marketing Performance
           </span>
-          <span className="block text-[10px] text-[#A3A5A0]">
+          <span className="block text-[10px] text-[#A9A29B]">
             {active.period} · Illustrative model
           </span>
         </div>
@@ -503,7 +502,7 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
           <span className="block font-mono text-base font-semibold tabular-nums text-[#1FB29A]">
             {active.lift}
           </span>
-          <span className="block font-mono text-[9.5px] text-[#A3A5A0]">
+          <span className="block font-mono text-[9.5px] text-[#A9A29B]">
             Qualified Demand
           </span>
         </div>
@@ -518,8 +517,8 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
           aria-label="Animated analytics conversion chart"
         >
           <defs>
-            <linearGradient id="lubbTealCurveFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1FB29A" stopOpacity="0.22" />
+            <linearGradient id="lubbGrowthCurveFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#1FB29A" stopOpacity="0.20" />
               <stop offset="100%" stopColor="#1FB29A" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -530,14 +529,14 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
               y1={y}
               x2="370"
               y2={y}
-              stroke="#303533"
+              stroke="#2A2729"
               strokeWidth="1"
             />
           ))}
           <motion.path
             key={`area-${seriesIdx}`}
             d={active.area}
-            fill="url(#lubbTealCurveFill)"
+            fill="url(#lubbGrowthCurveFill)"
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45 }}
@@ -557,7 +556,7 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
             cx="370"
             cy={seriesIdx === 0 ? 6 : 8}
             r="4"
-            fill="#101112"
+            fill="#0E0E10"
             stroke="#1FB29A"
             strokeWidth="2"
           />
@@ -565,24 +564,22 @@ function GrowthAnalyticsVisual({ hovered }: { hovered: boolean }) {
       </div>
 
       {/* Channel Attribution Bars */}
-      <div className="grid grid-cols-3 gap-3 border-t border-[#303533] pt-3">
+      <div className="grid grid-cols-3 gap-3 border-t border-[#2A2729] pt-3">
         {channels.map((name, idx) => (
           <div key={name} className="space-y-1.5">
             <div className="flex items-center justify-between text-[10px]">
-              <span className="truncate text-[#A3A5A0]">{name}</span>
-              <span className="font-mono tabular-nums text-[#F2F0E9]">
+              <span className="truncate text-[#A9A29B]">{name}</span>
+              <span className="font-mono tabular-nums text-[#F4EFE8]">
                 {active.bars[idx]}%
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#252928]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242124]">
               <motion.div
                 initial={false}
                 animate={{ scaleX: active.bars[idx] / 100 }}
                 transition={{ duration: 0.55, delay: idx * 0.06, ease: LUBB_EASE }}
                 style={{ transformOrigin: 'left' }}
-                className={`h-full w-full ${
-                  idx === 2 ? 'bg-[#1FB29A]' : 'bg-[#F2F0E9]/65'
-                }`}
+                className="h-full w-full bg-[#F4EFE8]/55"
               />
             </div>
           </div>
@@ -642,32 +639,37 @@ export default function AnimatedServicesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="border-b border-[#303533] bg-[#17191A] py-24 text-[#F2F0E9] md:py-32"
+      className="relative overflow-hidden border-b border-[#2A2729] bg-[#0E0E10] py-24 text-[#F4EFE8] md:py-32"
     >
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-dark-ambient opacity-80"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1360px] px-6 md:px-10">
         {/* Section Header */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs tabular-nums text-[#1FB29A]">
-              02. Capabilities
+            <p className="font-mono text-xs uppercase tracking-[0.16em] tabular-nums text-[#B45B67]">
+              02. Our Services
             </p>
             <h2
               id="capabilities-heading"
-              className="mt-3 font-display text-[clamp(2.1rem,4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#F2F0E9]"
+              className="mt-3 font-display text-[clamp(2.1rem,4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#F4EFE8]"
             >
               Four disciplines. One integrated system.
             </h2>
           </div>
 
           <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:text-right">
-            <p className="lubb-copy max-w-md text-sm leading-relaxed text-[#A3A5A0]">
+            <p className="lubb-copy max-w-md text-sm leading-relaxed text-[#A9A29B]">
               Every capability is designed to reinforce the others—turning strategic clarity into high-craft experiences, resilient software, and compounding demand.
             </p>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1FB29A] transition-colors hover:text-[#25C7AC]"
+              className="inline-flex items-center gap-1.5 border-b border-[#F4EFE8]/25 pb-1 text-sm font-medium text-[#F4EFE8] transition-colors hover:border-[#B45B67] hover:text-[#B45B67]"
             >
-              <span>View all capabilities</span>
+              <span>Explore All Services</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -691,31 +693,31 @@ export default function AnimatedServicesSection() {
                 }}
                 onMouseEnter={() => setHoveredCard(card.id)}
                 onMouseLeave={() => setHoveredCard(null)}
-                className="group flex flex-col justify-between rounded-2xl border border-[#303533] bg-[#1D2020] p-6 transition-colors duration-200 hover:border-[#F2F0E9]/25 sm:p-7"
+                className="group flex flex-col justify-between rounded-2xl border border-[#2A2729] bg-[#171618] p-6 transition-colors duration-200 hover:border-[#B45B67]/45 sm:p-7"
               >
                 {/* Header & Description */}
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs tabular-nums text-[#1FB29A]">
+                    <span className="font-mono text-xs tabular-nums text-[#B45B67]">
                       {card.number}
                     </span>
                     <Link
                       href={card.href}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#A3A5A0] transition-colors group-hover:text-[#1FB29A]"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#A9A29B] transition-colors group-hover:text-[#F4EFE8]"
                     >
                       <span>{card.cta}</span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="h-3.5 w-3.5 text-[#B45B67] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
                   </div>
 
-                  <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#F2F0E9] sm:text-[1.75rem]">
+                  <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#F4EFE8] sm:text-[1.75rem]">
                     {card.title}
                   </h3>
 
-                  <p className="lubb-copy mt-2 max-w-lg text-sm leading-relaxed text-[#A3A5A0]">
+                  <p className="lubb-copy mt-2 max-w-lg text-sm leading-relaxed text-[#A9A29B]">
                     {card.description}
                   </p>
                 </div>

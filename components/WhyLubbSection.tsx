@@ -41,30 +41,38 @@ export default function WhyLubbSection() {
     <section
       id="why-lubb"
       aria-labelledby="why-lubb-heading"
-      className="relative border-b border-[#303533] bg-[#101112] py-24 text-[#F2F0E9] md:py-32"
+      className="relative overflow-hidden border-b border-[#141211]/12 bg-[#EFEAE1] py-24 text-[#141211] md:py-32"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 lubb-cream-ambient"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Positioning Statement */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1FB29A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E222B]">
               Why LUBB
             </p>
             <h2
               id="why-lubb-heading"
-              className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F2F0E9]"
+              className="mt-4 font-display text-[clamp(2.2rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#141211]"
             >
-              One partner. Built for lasting advantage.
+              One partner. Built for{' '}
+              <span className="font-serif font-normal italic text-[#6E222B]">
+                lasting advantage.
+              </span>
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#A3A5A0]">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#5C554E]">
               Conventional agencies stop at deliverables. LUBB connects brand clarity, technical execution, and commercial growth into a coherent system.
             </p>
 
-            <div className="mt-8 border-t border-[#303533] pt-6">
-              <Link href="/about" className="group lubb-btn-secondary">
+            <div className="mt-8 border-t border-[#141211]/12 pt-6">
+              <Link href="/about" className="group lubb-btn-secondary-light">
                 <span>About the Studio</span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-[#1FB29A] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-4 w-4 text-[#6E222B] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -86,22 +94,22 @@ export default function WhyLubbSection() {
                     delay: idx * 0.06,
                     ease: LUBB_EASE,
                   }}
-                  className="flex flex-col justify-between rounded-2xl border border-[#303533] bg-[#1D2020] p-6 transition-colors duration-200 hover:border-[#1FB29A]/45 md:p-7"
+                  className="flex flex-col justify-between rounded-2xl border border-[#141211]/12 bg-[#F7F3EC] p-6 transition-colors duration-200 hover:border-[#6E222B]/40 md:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#303533] bg-[#252928] text-[#1FB29A]">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#141211]/12 bg-[#EFEAE1] text-[#6E222B]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[11px] tabular-nums text-[#A3A5A0]">
+                      <span className="font-mono text-[11px] tabular-nums text-[#6E222B]">
                         {item.number}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-display text-xl font-medium tracking-tight text-[#F2F0E9]">
+                    <h3 className="mt-6 font-display text-xl font-medium tracking-tight text-[#141211]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A3A5A0]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#5C554E]">
                       {item.description}
                     </p>
                   </div>

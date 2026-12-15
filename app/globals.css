@@ -1,44 +1,68 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme inline {
   --font-display: "Syne", system-ui, sans-serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* LUBB Semantic Color Palette */
-  --color-lubb-bg: #101112;
-  --color-lubb-bg-secondary: #17191a;
-  --color-lubb-card: #1d2020;
-  --color-lubb-elevated: #252928;
-  --color-lubb-text: #f2f0e9;
-  --color-lubb-text-secondary: #a3a5a0;
+  /* LUBB Refined Color System: Dark Charcoal, Deep Burgundy, Warm Cream & Exclusive CTA Green */
+  --color-lubb-bg: #0e0e10;
+  --color-lubb-bg-secondary: #141315;
+  --color-lubb-card: #171618;
+  --color-lubb-elevated: #201e21;
+  --color-lubb-text: #f4efe8;
+  --color-lubb-text-secondary: #a9a29b;
+  --color-lubb-border: #2a2729;
+
+  /* Warm Cream / Ivory Light Surfaces */
+  --color-lubb-cream: #efeae1;
+  --color-lubb-ivory: #f7f3ec;
+  --color-lubb-ink: #141211;
+  --color-lubb-ink-muted: #5c554e;
+
+  /* Deep Burgundy Identity Accents */
+  --color-lubb-burgundy: #6e222b;
+  --color-lubb-burgundy-light: #b45b67;
+  --color-lubb-burgundy-deep: #4a151c;
+
+  /* Exclusive Primary CTA Green */
   --color-lubb-accent: #1fb29a;
-  --color-lubb-accent-hover: #25c7ac;
-  --color-lubb-border: #303533;
+  --color-lubb-accent-hover: #179a84;
 }
 
 :root {
   /* ==========================================================================
-     LUBB — STRICT DARK SEMANTIC DESIGN TOKENS
+     LUBB — REFINED SEMANTIC COLOR SYSTEM
+     Dark Charcoal + Deep Burgundy + Warm Cream/Ivory + Exclusive CTA Green
      ========================================================================== */
-  --lubb-bg: #101112;
-  --lubb-bg-secondary: #17191a;
-  --lubb-surface-card: #1d2020;
-  --lubb-surface-elevated: #252928;
+  --lubb-bg: #0e0e10;
+  --lubb-bg-secondary: #141315;
+  --lubb-surface-card: #171618;
+  --lubb-surface-elevated: #201e21;
 
-  --lubb-text-primary: #f2f0e9;
-  --lubb-text-secondary: #a3a5a0;
-  --lubb-text-muted: rgba(163, 165, 160, 0.72);
+  --lubb-text-primary: #f4efe8;
+  --lubb-text-secondary: #a9a29b;
 
-  /* Primary Accent — Strictly CTAs, interactive states & key indicators */
-  --lubb-accent: #1fb29a;
-  --lubb-accent-hover: #25c7ac;
-  --lubb-accent-subtle: rgba(31, 178, 154, 0.12);
+  --lubb-cream-bg: #efeae1;
+  --lubb-cream-card: #f7f3ec;
+  --lubb-cream-ink: #141211;
+  --lubb-cream-muted: #5c554e;
 
-  --lubb-border: #303533;
-  --lubb-border-hover: rgba(242, 240, 233, 0.22);
+  /* Deep Burgundy Visual Identity */
+  --lubb-burgundy: #6e222b;
+  --lubb-burgundy-light: #b45b67;
+  --lubb-burgundy-deep: #4a151c;
+
+  /* Green — Exclusively for Primary Actions */
+  --lubb-cta: #1fb29a;
+  --lubb-cta-hover: #179a84;
+  --lubb-cta-ink: #0e0f10;
+
+  --lubb-border-dark: rgba(244, 239, 232, 0.11);
+  --lubb-border-light: rgba(20, 18, 17, 0.12);
 
   /* Consistent Architectural Radius Scale */
   --lubb-radius-card: 16px;
@@ -66,8 +90,8 @@
   }
 
   ::selection {
-    background-color: var(--lubb-accent);
-    color: #101112;
+    background-color: var(--lubb-burgundy);
+    color: #f4efe8;
   }
 
   h1,
@@ -78,15 +102,16 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--lubb-accent);
+    outline: 2px solid var(--lubb-cta);
     outline-offset: 3px;
   }
 }
 
 /* ============================================================================
-   REUSABLE SEMANTIC COMPONENT PRIMITIVES
+   REUSABLE SEMANTIC BUTTON & SURFACE PRIMITIVES
    ============================================================================ */
 
+/* Primary CTA — Exclusively Green #1FB29A with Dark Charcoal Text */
 .lubb-btn-primary {
   display: inline-flex;
   min-height: 44px;
@@ -94,9 +119,9 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: var(--lubb-radius-control);
-  background-color: var(--lubb-accent);
-  color: #101112;
-  padding: 0.65rem 1.4rem;
+  background-color: var(--lubb-cta);
+  color: var(--lubb-cta-ink);
+  padding: 0.65rem 1.45rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -105,9 +130,10 @@
 }
 
 .lubb-btn-primary:hover {
-  background-color: var(--lubb-accent-hover);
+  background-color: var(--lubb-cta-hover);
 }
 
+/* Understated Secondary CTA on Dark Surfaces */
 .lubb-btn-secondary {
   display: inline-flex;
   min-height: 44px;
@@ -115,8 +141,8 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: var(--lubb-radius-control);
-  border: 1px solid var(--lubb-border);
-  background-color: var(--lubb-surface-card);
+  border: 1px solid rgba(244, 239, 232, 0.22);
+  background-color: transparent;
   color: var(--lubb-text-primary);
   padding: 0.65rem 1.4rem;
   font-size: 0.875rem;
@@ -127,31 +153,59 @@
 }
 
 .lubb-btn-secondary:hover {
-  border-color: var(--lubb-accent);
-  background-color: var(--lubb-surface-elevated);
-  color: var(--lubb-text-primary);
+  border-color: rgba(244, 239, 232, 0.5);
+  background-color: rgba(244, 239, 232, 0.05);
 }
 
-.lubb-card {
-  border-radius: var(--lubb-radius-card);
-  border: 1px solid var(--lubb-border);
-  background-color: var(--lubb-surface-card);
-  transition: border-color 0.25s var(--lubb-ease), background-color 0.25s var(--lubb-ease);
+/* Understated Secondary CTA on Warm Cream / Ivory Surfaces */
+.lubb-btn-secondary-light {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--lubb-radius-control);
+  border: 1px solid rgba(20, 18, 17, 0.2);
+  background-color: transparent;
+  color: var(--lubb-cream-ink);
+  padding: 0.65rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--lubb-ease), background-color 0.2s var(--lubb-ease),
+    color 0.2s var(--lubb-ease);
 }
 
-.lubb-card:hover {
-  border-color: rgba(242, 240, 233, 0.22);
+.lubb-btn-secondary-light:hover {
+  border-color: var(--lubb-burgundy);
+  background-color: rgba(110, 34, 43, 0.05);
+  color: var(--lubb-burgundy);
+}
+
+/* Subtle Dark Burgundy Ambient Glow for Dark Sections */
+.lubb-dark-ambient {
+  background-image:
+    radial-gradient(62% 58% at 78% 72%, rgba(110, 34, 43, 0.24) 0%, rgba(74, 21, 28, 0.08) 46%, transparent 76%),
+    radial-gradient(48% 52% at 14% 92%, rgba(93, 30, 33, 0.22) 0%, transparent 72%);
+}
+
+/* Subtle Warm Rose-Cream Ambient Wash for Light Sections */
+.lubb-cream-ambient {
+  background-image:
+    radial-gradient(46% 78% at 96% 88%, rgba(154, 92, 99, 0.14) 0%, rgba(180, 128, 132, 0.05) 48%, transparent 74%);
+}
+
+/* Restrained Technical Grid for Dark Visual Areas */
+.lubb-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 232, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 232, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 /* Optical dark-mode body copy compensation */
 .lubb-copy {
   letter-spacing: 0.008em;
-}
-
-/* Subtle architectural dot grid for visual mockups only */
-.lubb-grid-subtle {
-  background-image: radial-gradient(rgba(242, 240, 233, 0.07) 1px, transparent 0);
-  background-size: 20px 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {

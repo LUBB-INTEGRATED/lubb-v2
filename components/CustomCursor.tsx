@@ -71,7 +71,7 @@ export default function CustomCursor() {
         }}
         transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="-ml-1 -mt-1 h-2 w-2 rounded-full bg-[#1FB29A]" />
+        <div className="-ml-1 -mt-1 h-2 w-2 rounded-full bg-[#B45B67]" />
       </motion.div>
 
       <motion.div
@@ -85,8 +85,8 @@ export default function CustomCursor() {
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       >
         {isExplore ? (
-          <div className="-ml-9 -mt-9 flex h-[72px] w-[72px] items-center justify-center rounded-full border border-[#1FB29A]/80 bg-[#101112]/85 backdrop-blur-sm">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-[#F2F0E9]">
+          <div className="-ml-9 -mt-9 flex h-[72px] w-[72px] items-center justify-center rounded-full border border-[#B45B67]/80 bg-[#0E0E10]/88 backdrop-blur-sm">
+            <span className="font-mono text-[10px] tracking-[0.14em] text-[#F4EFE8]">
               View
             </span>
           </div>
@@ -94,8 +94,8 @@ export default function CustomCursor() {
           <div
             className={`-ml-4 -mt-4 h-8 w-8 rounded-full border transition-colors duration-200 ${
               mode === 'pointer'
-                ? 'border-[#1FB29A] bg-[#1FB29A]/10'
-                : 'border-[#F2F0E9]/25'
+                ? 'border-[#B45B67] bg-[#6E222B]/15'
+                : 'border-[#F4EFE8]/25'
             }`}
           />
         )}
