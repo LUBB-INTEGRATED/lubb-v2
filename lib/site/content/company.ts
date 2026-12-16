@@ -50,6 +50,75 @@ export const ABOUT: Record<Lang, AboutPage> = {
         },
       ],
     },
+    guide: {
+      h2: { text: 'كيف نعمل في لُبّ', acc: 'كيف نعمل' },
+      items: [
+        {
+          title: 'ماذا تعني «المتكاملة» في اسم لُبّ المتكاملة؟',
+          text: [
+            'كلمة «المتكاملة» في اسم لُبّ المتكاملة تصف طريقة العمل لا عدد الخدمات. معناها العملي أن الموقع يرسل الطلب إلى نظام ERP، وأن النظام يصدر الفاتورة ويحدّث المخزون، وأن الأتمتة تنقل البيانات بين الأدوات دون نسخ يدوي، وأن الهوية نفسها تظهر في الموقع والنظام والإعلانات. كل جزء يُصمم وهو يعرف ما قبله وما بعده.',
+            'التكامل لا يعني أن تأخذ الخدمات الثماني كلها. يمكن أن تبدأ مع لُبّ بخدمة واحدة، ويبنيها الفريق بحيث تتصل لاحقاً بما تضيفه، فلا تضطر إلى إعادة البناء حين تتوسع منشأتك.',
+          ],
+        },
+        {
+          title: 'كيف يسير المشروع من أول رسالة حتى الدعم الشهري؟',
+          text: [
+            'يبدأ المشروع مع لُبّ برسالة على واتساب تصف فيها ما يعطّل منشأتك، ونرد خلال ٤ ساعات عمل. ثم جلسة تخطيط عن بُعد خلال ٤٨ ساعة نفهم فيها أنظمتك الحالية وأين ينقطع الربط بينها، دون أن نسألك عن الميزانية قبلها. وخلال ٥ أيام عمل تستلم عرضاً مكتوباً بالنطاق والجدول والتكلفة، ولا يبدأ العمل قبل موافقتك عليه.',
+            'بعد الموافقة يبني فريق لُبّ على مراحل، لكل مرحلة نطاق وتسليم تراه قبل الانتقال إلى ما بعدها، ويربط الأجزاء ويختبرها ضمن البناء نفسه. وبعد الإطلاق تختار أن تدير بنفسك، أو تأخذ خطة شهرية يتولى فيها الفريق نفسه التعديلات والدعم، وللأنظمة مستويات دعم شهرية بحسب ما تحتاجه.',
+          ],
+        },
+        {
+          title: 'كيف تعملون مع منشآت في مدن المملكة المختلفة؟',
+          text: [
+            'مقر لُبّ في الرياض، وطريقة العمل مبنية لتخدم المنشآت في أي مدينة بالمملكة. جلسة التخطيط تُعقد عن بُعد، والتواصل اليومي على واتساب، والتسليم على مراحل تراجعها أنت وفريقك أينما كنتم. لذلك لا يختلف مسار المشروع بين منشأة في الرياض وأخرى في مدينة غيرها.',
+            'بعض الخدمات تحتاج حضوراً في المكان، مثل التصوير والإنتاج المرئي وأعمال الشبكات. تفاصيل هذه الخدمات ومواعيدها نتفق عليها في العرض المكتوب قبل أن يبدأ العمل.',
+          ],
+        },
+        {
+          title: 'ما دور شريك لُبّ في هولندا؟',
+          text: [
+            'تخدم لُبّ عملاءها في هولندا بالإنجليزية عبر شريك من لُبّ يعيش ويعمل هناك، لا عبر مكتب. ومن الأعمال المعروضة في صفحة أعمالنا موقع ثنائي اللغة لأطلس هولندا. أما عملاؤنا في المملكة فيتعاملون مع الفريق في الرياض مباشرة، وبالعربية أولاً.',
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: { text: 'أسئلة عن لُبّ', acc: 'لُبّ' },
+      items: [
+        {
+          q: 'أين يقع مقر لُبّ المتكاملة؟',
+          a: 'في الرياض، المملكة العربية السعودية. نخدم المنشآت في مختلف مدن المملكة، ونخدم عملاء في هولندا عبر شريك من لُبّ يعيش ويعمل هناك.',
+        },
+        {
+          q: 'من يبني مشروعي فعلياً؟',
+          a: 'الفريق نفسه الذي تتحدث معه: يصمم الهوية، ويبني الموقع والنظام والأتمتة، ويجهّز البنية التحتية، ثم يشغّل ذلك معك بعد الإطلاق. لا نحيلك إلى مورد آخر حين يحدث خطأ.',
+        },
+        {
+          q: 'لماذا تكتبون وتصممون بالعربية أولاً؟',
+          a: 'لأن عميل المنشأة السعودية يقرأ بالعربية أولاً، والموقع أو النظام المترجم من قالب إنجليزي يظهر فيه ذلك: اتجاه مكسور، وخطوط لا تناسب العربية، وعبارات لا يقولها أحد. نكتب النص العربي أصلاً لا ترجمةً، ونبني الواجهات من اليمين إلى اليسار من البداية، ثم نضيف الإنجليزية حين تحتاجها.',
+        },
+        {
+          q: 'هل تعملون مع الشركات الصغيرة أم الكبيرة فقط؟',
+          a: 'مع الحالتين. صفحة الحلول تعرض ثلاث حالات: شركات ناهضة تدار بين Excel وواتساب، ومتاجر إلكترونية، ومنشآت كبيرة بأنظمة قديمة. ونقترح النطاق بحجم منشأتك، لا أكبر منه.',
+        },
+        {
+          q: 'هل يمكن أن نبدأ بمشروع صغير قبل الالتزام بمشروع أكبر؟',
+          a: 'نعم. يمكن أن تبدأ بخدمة واحدة أو بمرحلة واحدة لها نطاق وتسليم واضحان، فترى طريقة عملنا ونتيجتها قبل أن تقرر ما بعدها.',
+        },
+        {
+          q: 'ماذا يحدث إن تعطل شيء بعد الإطلاق؟',
+          a: 'تتواصل مع الفريق نفسه الذي بناه، لا مع مورد جديد يحتاج أن يفهم المنظومة من الصفر. للمواقع خطط شهرية للتعديلات والدعم، ولنظام ERP ثلاثة مستويات دعم شهري، أعلاها مستوى الأولوية دون حد للساعات واستجابة خلال ٤ ساعات.',
+        },
+        {
+          q: 'كيف أتحقق من أعمالكم قبل التواصل؟',
+          a: 'صفحة الأعمال تعرض مشاريع سلّمناها لعملاء في المملكة وهولندا، بشاشات حقيقية من العمل نفسه. ولا ننشر أرقام أي مشروع قبل موافقة صاحبه.',
+        },
+        {
+          q: 'بأي لغة نتواصل معكم؟',
+          a: 'بالعربية أو الإنجليزية، كما تفضّل. نعمل بالعربية أولاً مع عملائنا في المملكة، ونخدم عملاءنا في هولندا بالإنجليزية.',
+        },
+      ],
+    },
     close: {
       h2: { text: 'تحدث مع الفريق الذي سيبني منظومتك', acc: 'الفريق' },
       text: 'اكتب لنا على واتساب ما الذي يعطّل عمل منشأتك اليوم. نرد خلال ٤ ساعات عمل، ونجلس معك في جلسة تخطيط خلال ٤٨ ساعة.',
@@ -95,6 +164,75 @@ export const ABOUT: Record<Lang, AboutPage> = {
         {
           title: 'The Netherlands',
           text: 'We serve clients in the Netherlands in English through a LUBB partner who lives and works there, not through an office.',
+        },
+      ],
+    },
+    guide: {
+      h2: { text: 'How we work at LUBB', acc: 'How we work' },
+      items: [
+        {
+          title: 'What does “Integrated” mean in LUBB Integrated?',
+          text: [
+            'The word “Integrated” in LUBB Integrated describes how we work, not how many services we offer. In practice it means the website sends the order to the ERP, the ERP issues the invoice and updates stock, automation moves data between tools without copy and paste, and the same brand appears on the website, in the system and in the ads. Each part is designed knowing what comes before and after it.',
+            'Integration does not mean taking all eight services. You can start with LUBB on a single service, and the team builds it so it connects later to whatever you add, so you do not have to rebuild when your business grows.',
+          ],
+        },
+        {
+          title: 'How does a project run, from first message to monthly support?',
+          text: [
+            'A project with LUBB starts with a WhatsApp message describing what is slowing your business down, and we reply within 4 business hours. Then comes a remote planning session within 48 hours, where we learn your current systems and where the links between them break, without asking for your budget first. Within 5 working days you receive a written proposal with scope, schedule and cost, and work does not start until you approve it.',
+            'Once approved, the LUBB team builds in phases, each with a scope and deliverable you see before moving on, and connects and tests the parts as part of the build itself. After launch you choose to run it yourself, or take a monthly plan where the same team handles changes and support, with monthly support levels for systems depending on what you need.',
+          ],
+        },
+        {
+          title: 'How do you work with businesses in different Saudi cities?',
+          text: [
+            'LUBB is based in Riyadh, and the way we work is built to serve businesses in any city in the Kingdom. The planning session is held remotely, day-to-day contact runs on WhatsApp, and delivery comes in phases that you and your team review wherever you are. So a project runs the same way for a business in Riyadh as for one in any other city.',
+            'Some services need someone on site, such as photography, video production and network work. The details and dates for those services are agreed in the written proposal before work starts.',
+          ],
+        },
+        {
+          title: 'What does the LUBB partner in the Netherlands do?',
+          text: [
+            'LUBB serves clients in the Netherlands in English through a LUBB partner who lives and works there, not through an office. The work shown on our case studies page includes a bilingual website for Atlas Holland. Clients in Saudi Arabia deal directly with the team in Riyadh, in Arabic first.',
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: { text: 'Questions about LUBB', acc: 'LUBB' },
+      items: [
+        {
+          q: 'Where is LUBB Integrated based?',
+          a: 'In Riyadh, Saudi Arabia. We serve businesses across the Kingdom, and clients in the Netherlands through a LUBB partner who lives and works there.',
+        },
+        {
+          q: 'Who actually builds my project?',
+          a: 'The same team you talk to: it designs the brand, builds the website, the system and the automation, sets up the infrastructure, then runs it with you after launch. We never pass you to another vendor when something goes wrong.',
+        },
+        {
+          q: 'Why do you write and design in Arabic first?',
+          a: 'Because a Saudi business’s customers read Arabic first, and a website or system translated from an English template shows it: broken direction, type that does not suit Arabic, phrases nobody actually says. We write the Arabic as the original, not a translation, build interfaces right-to-left from the start, then add English when you need it.',
+        },
+        {
+          q: 'Do you work with small companies or only large ones?',
+          a: 'Both. The solutions page covers three cases: scale-ups run between Excel and WhatsApp, online stores, and established companies on legacy systems. We propose a scope at your size, not beyond it.',
+        },
+        {
+          q: 'Can we start with a small project before committing to a larger one?',
+          a: 'Yes. You can start with one service, or one phase with a clear scope and deliverable, and see how we work and what it produces before you decide on the next step.',
+        },
+        {
+          q: 'What happens if something breaks after launch?',
+          a: 'You contact the same team that built it, not a new vendor who has to learn the system from scratch. Websites have monthly plans for changes and support, and the ERP has three monthly support levels, the highest being Priority with no hour cap and a response within 4 hours.',
+        },
+        {
+          q: 'How can I check your work before getting in touch?',
+          a: 'The case studies page shows projects we delivered for clients in Saudi Arabia and the Netherlands, with real screens from the work itself. We do not publish any project’s figures before its owner approves.',
+        },
+        {
+          q: 'Which language do we work in?',
+          a: 'Arabic or English, as you prefer. We work in Arabic first with clients in Saudi Arabia, and serve our clients in the Netherlands in English.',
         },
       ],
     },
@@ -259,6 +397,35 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
         },
       ],
     },
+    faq: {
+      h2: { text: 'أسئلة عن التقنيات', acc: 'التقنيات' },
+      items: [
+        {
+          q: 'هل تعملون بهذه الأدوات فقط؟',
+          a: 'لا. القائمة تعرض الأدوات التي بنينا عليها وربطناها لعملائنا، لا حدود ما نعمل به. إن كانت منشأتك تستخدم أداة أخرى، نراجعها في جلسة التخطيط ونخبرك بوضوح إن كان الربط بها ممكناً وما الذي يتطلبه.',
+        },
+        {
+          q: 'هل تستطيعون العمل على نظامنا الحالي بدل استبداله؟',
+          a: 'نبدأ دائماً بمراجعة ما لديك. قد يكون الأنسب تطوير النظام الحالي أو ربطه بالموقع والمتجر وواتساب عبر خدمة الأتمتة، وقد يكون الاستبدال أوفر على المدى البعيد. نقترح ما يبقى وما يتغير، ونشرح السبب قبل أن تقرر.',
+        },
+        {
+          q: 'هل أنتم شركاء معتمدون لهذه المنصات؟',
+          a: 'هذه قائمة خبرة عملية، لا قائمة شهادات أو اعتمادات. نذكر المنصات التي نبني عليها ونربطها، ولا نصف أنفسنا بشريك معتمد لأي منها.',
+        },
+        {
+          q: 'لماذا WhatsApp Business API وليس أدوات واتساب غير الرسمية؟',
+          a: 'لأن الأدوات غير الرسمية التي تشغّل رقماً عادياً آلياً تخالف شروط واتساب، وقد يُحظر الرقم بسببها فتخسر محادثات عملائك. WhatsApp Business API هي الطريقة الرسمية لربط واتساب بالأنظمة، وتعمل وفق قواعد واتساب للقوالب والموافقات، وعليها نبني الربط في خدمة الأتمتة.',
+        },
+        {
+          q: 'هل تساعدوننا في اختيار بوابة الدفع؟',
+          a: 'نعم. نشرح الفرق بين خيارات الدفع المتاحة، مثل مدى وApple Pay وSTC Pay، وخدمات الدفع بالتقسيط مثل تمارا وتابي، وما يناسب متجرك ونوع عملائك، ثم نربط البوابة التي تختارها بالمتجر والمحاسبة.',
+        },
+        {
+          q: 'هل لهذه المنصات رسوم منفصلة؟',
+          a: 'بعض المنصات لها رسوم أو اشتراكات تُدفع لها مباشرة، مثل رسوم منصة المتجر أو ميزانية الإعلانات. نوضح هذه التكاليف في جلسة التخطيط قبل أن تقرر، ويحدد العرض المكتوب ما يشمله عملنا.',
+        },
+      ],
+    },
     close: {
       h2: { text: 'اختر التقنية المناسبة لمشروعك', acc: 'التقنية المناسبة' },
       text: 'أخبرنا على واتساب بالأدوات التي تعمل عليها اليوم وأين تتعطل. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها أدواتك، ونقترح ما يبقى وما يتغير ولماذا.',
@@ -307,6 +474,35 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
         {
           title: 'A vendor-neutral choice',
           text: 'We recommend a tool because it fits your size, budget and team, and we explain the alternatives and our reasons before you decide.',
+        },
+      ],
+    },
+    faq: {
+      h2: { text: 'Questions about the technologies', acc: 'technologies' },
+      items: [
+        {
+          q: 'Do you only work with these tools?',
+          a: 'No. The list shows tools we have built on and connected for clients, not the limit of what we work with. If your business uses another tool, we review it in the planning session and tell you plainly whether connecting to it is possible and what it takes.',
+        },
+        {
+          q: 'Can you work with our existing system instead of replacing it?',
+          a: 'We always start by reviewing what you have. The better path may be to develop your current system or connect it to the website, store and WhatsApp through our automation service, or replacing it may cost less over time. We propose what stays and what changes, and explain why before you decide.',
+        },
+        {
+          q: 'Are you a certified partner of these platforms?',
+          a: 'This is a list of hands-on experience, not of certifications. We name the platforms we build on and connect, and we do not describe ourselves as a certified partner of any of them.',
+        },
+        {
+          q: 'Why the WhatsApp Business API and not unofficial WhatsApp tools?',
+          a: 'Because unofficial tools that automate an ordinary number break WhatsApp’s terms, and the number can be banned, taking your customer conversations with it. The WhatsApp Business API is the official way to connect WhatsApp to your systems, works within WhatsApp’s rules for templates and approvals, and is what our automation service builds on.',
+        },
+        {
+          q: 'Can you help us choose a payment gateway?',
+          a: 'Yes. We explain the difference between the payment options available, such as mada, Apple Pay and STC Pay, and instalment services such as Tamara and Tabby, and what suits your store and your customers, then connect the gateway you choose to the store and accounting.',
+        },
+        {
+          q: 'Do these platforms charge their own fees?',
+          a: 'Some platforms have fees or subscriptions paid to them directly, such as the store platform’s fees or the ad budget. We explain those costs in the planning session before you decide, and the written proposal sets what our work covers.',
         },
       ],
     },

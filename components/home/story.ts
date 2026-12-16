@@ -77,6 +77,26 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
           q: 'هل تعملون مع شركات خارج الرياض؟',
           a: 'نعم. مقرنا الرياض ونعمل مع منشآت في أنحاء المملكة، وتُعقد الجلسات عن بُعد. ونخدم عملاء في هولندا عبر شريك مقيم هناك.',
         },
+        {
+          q: 'هل لديكم باقات جاهزة؟ وكيف تُحسب التكلفة؟',
+          a: 'نعم. في صفحة «الباقات» تجد باقات المواقع والمتاجر ونظام ERP والتسويق والهوية، بما تشمله كل باقة ومدة تسليمها. التكلفة تتغير بالنطاق والربط بأنظمتك ونقل البيانات واللغات والدعم بعد الإطلاق، لذلك تختار الباقة الأقرب، ثم تصلك التكلفة في العرض المكتوب بعد جلسة التخطيط.',
+        },
+        {
+          q: 'كم يستغرق بناء موقع أو متجر؟',
+          a: 'حسب الباقة: ٥–٧ أيام لصفحة الهبوط، و١٠–١٤ يوماً لموقع تعريفي حتى ٥ صفحات، و٢١–٣٠ يوماً لموقع أعمال حتى ١٥ صفحة، و٣٥–٥٠ يوماً للمتجر الإلكتروني. أما أنظمة ERP والأتمتة فتُحدد مدتها في العرض المكتوب.',
+        },
+        {
+          q: 'هل تبنون المواقع بالعربية والإنجليزية؟',
+          a: 'نعم. نكتب ونصمم بالعربية أولاً، بواجهات مبنية من اليمين إلى اليسار من البداية لا مقلوبة من قالب إنجليزي، ونضيف النسخة الإنجليزية حين تحتاجها.',
+        },
+        {
+          q: 'ما خيارات الدعم بعد الإطلاق؟',
+          a: 'للمواقع: تدير موقعك بنفسك من لوحة التحكم، أو تأخذ خطة شهرية نتولى فيها التعديلات والمحتوى وتحسين الظهور في محركات البحث. ولنظام ERP ثلاثة مستويات: أساسي بـ٨ ساعات شهرياً، وقياسي بـ٢٠ ساعة، وأولوية دون حد للساعات واستجابة خلال ٤ ساعات.',
+        },
+        {
+          q: 'هل يمكن نقل بياناتنا من Excel إلى النظام الجديد؟',
+          a: 'نعم. نرتّب بياناتك الحالية ونراجعها معك قبل نقلها إلى نظام ERP، حتى لا تنتقل الأخطاء نفسها إلى النظام الجديد.',
+        },
       ],
     },
   },
@@ -141,6 +161,26 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
         {
           q: 'Do you work with companies outside Riyadh?',
           a: 'Yes. We are based in Riyadh and work with businesses across Saudi Arabia, with sessions held remotely. We also serve clients in the Netherlands through a partner based there.',
+        },
+        {
+          q: 'Do you have set packages, and how is the cost worked out?',
+          a: 'Yes. The Packages page lists our website and store, ERP, marketing and brand packages, with what each includes and its delivery window. The cost moves with scope, links to your systems, data migration, languages and support after launch, so you pick the closest package and receive the cost in the written proposal after the planning session.',
+        },
+        {
+          q: 'How long does a website or store take to build?',
+          a: 'It depends on the package: 5–7 days for a landing page, 10–14 days for a company site of up to 5 pages, 21–30 days for a business site of up to 15 pages, and 35–50 days for an online store. Timelines for ERP and automation are set in the written proposal.',
+        },
+        {
+          q: 'Do you build websites in Arabic and English?',
+          a: 'Yes. We write and design in Arabic first, with right-to-left layouts built in from the start rather than flipped from an English template, and add the English version when you need it.',
+        },
+        {
+          q: 'What support options are there after launch?',
+          a: 'For websites, you run the site yourself from the dashboard, or take a monthly plan where we handle changes, content and SEO. For the ERP there are three levels: Basic at 8 hours a month, Standard at 20 hours, and Priority with no hour cap and a response within 4 hours.',
+        },
+        {
+          q: 'Can you move our data from Excel into the new system?',
+          a: 'Yes. We clean up and review your current data with you before moving it into the ERP, so the same errors do not carry over into the new system.',
         },
       ],
     },

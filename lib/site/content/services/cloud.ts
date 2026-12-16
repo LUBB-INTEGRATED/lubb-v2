@@ -56,6 +56,54 @@ export const cloud: Record<Lang, ServicePage> = {
         },
       ],
     },
+    guide: {
+      h2: { text: 'ما تحتاج معرفته عن بنيتك التحتية', acc: 'بنيتك التحتية' },
+      lead: 'إجابات مفصلة عن الأسئلة التي تطرحها المنشآت قبل أن تعيد ترتيب شبكتها وخوادمها وسحابتها.',
+      items: [
+        {
+          title: 'ما العلامات التي تقول إن شبكتك أو خوادمك خطر على عملك؟',
+          text: [
+            'أوضح علامة على خطر البنية التحتية أن لا أحد في المنشأة يستطيع أن يجيب بسرعة: أين الخادم، ومتى أُخذت آخر نسخة احتياطية، ومن يملك كلمة مرور جدار الحماية. ومن العلامات أيضاً انقطاعات متكررة للإنترنت في المكتب بلا سبب معروف، وخادم قديم بلا تحديثات، وأجهزة شبكة ما زالت تعمل بكلمة المرور الافتراضية التي جاءت بها من المصنع.',
+            'علامات أخرى: شبكة واي فاي واحدة يتصل بها الموظفون والزوار والكاميرات معاً، وبرامج على الخادم لم تُحدّث منذ تركيبها، وغياب أي توثيق لما رُكّب ومن ركّبه. كل واحدة من هذه قد لا تسبب مشكلة اليوم، لكنها تجعل أي عطل أو اختراق أصعب في الاكتشاف وأطول في الإصلاح. لهذا تبدأ خدمتنا بمراجعة بيئتك الحالية قبل اقتراح أي معدات جديدة.',
+          ],
+        },
+        {
+          title: 'السحابة أم الخادم في المكتب: ما الأنسب لمنشأة صغيرة أو متوسطة؟',
+          text: [
+            'الخادم داخل المكتب يناسب الأنظمة التي تحتاج سرعة عالية داخل الشبكة المحلية، مثل تسجيلات الكاميرات وملفات التصميم الكبيرة، أو البيانات التي تفضل المنشأة إبقاءها في مقرها. لكنه يحتاج غرفة مناسبة وتبريداً وطاقة احتياطية، ومن يتابع تحديثاته ونسخه الاحتياطية، وتُدفع تكلفته الأكبر مقدماً عند شراء الأجهزة.',
+            'السحابة، مثل Azure وAWS وGoogle Cloud، تناسب الأنظمة التي يصل إليها فريق موزع أو عملاء من خارج المكتب، مثل نظام ERP والموقع والبريد. تُدفع تكلفتها شهرياً حسب الاستخدام، وتتوسع دون شراء أجهزة، لكنها تحتاج ضبطاً مستمراً للتكلفة حتى لا تتضخم الفاتورة. وكثير من المنشآت تصل إلى بنية هجينة تجمع الاثنين. ونختار معك موقع البيانات حسب طبيعتها، مع مراعاة متطلبات نظام حماية البيانات الشخصية.',
+          ],
+        },
+        {
+          title: 'كيف تعرف أن النسخ الاحتياطي يعمل فعلاً؟',
+          text: [
+            'النسخة الاحتياطية التي لم تُجرَّب استعادتها لا يُعرف إن كانت تعمل. القاعدة المعروفة في القطاع هي ٣-٢-١: ثلاث نسخ من البيانات، على نوعين مختلفين من التخزين، وواحدة منها خارج المكتب. ومن المهم أن تكون نسخة واحدة على الأقل غير قابلة للتعديل أو الحذف، لأن برامج الفدية تبحث عن النسخ الاحتياطية المتصلة بالشبكة وتشفّرها كذلك.',
+            'الخطوة التي تهملها منشآت كثيرة هي اختبار الاستعادة: استرجاع ملف أو قاعدة بيانات من النسخة في موعد دوري، وقياس الوقت الذي يستغرقه ذلك. هذا الوقت هو ما سيتوقف فيه عملك عند الحاجة الحقيقية. ضمن خدماتنا نجهز نسخاً احتياطية مجدولة في الاستضافة والسحابة، وخطط التعافي من الكوارث التي تحدد ما يُستعاد أولاً.',
+          ],
+        },
+        {
+          title: 'ماذا يحدث لكلمات المرور والصلاحيات عندما يغادر موظف؟',
+          text: [
+            'في كثير من المنشآت تبقى كلمات مرور جدار الحماية والخادم ولوحة الاستضافة والنطاق عند موظف واحد أو مقاول سابق. وعندما يغادر تكتشف المنشأة أنها لا تستطيع الدخول إلى أنظمتها، أو أن حسابه ما زال مفعّلاً بعد رحيله. الحل أن تكون الحسابات الإدارية باسم المنشأة وبريدها لا باسم شخص، وأن تُحفظ في مدير كلمات مرور مشترك بصلاحيات واضحة.',
+            'ويحتاج كل موظف مغادر قائمة إغلاق: إيقاف حسابه في البريد والأنظمة، وتغيير كلمات المرور المشتركة التي كان يعرفها، واسترجاع أجهزته، وإلغاء وصوله عبر VPN. ومع تفعيل التحقق بخطوتين على الحسابات المهمة تقل قيمة كلمة المرور إن تسربت. وعندما نسلّم البنية، نسلّمها موثقة، فتعرف أين تعمل كل خدمة.',
+          ],
+        },
+        {
+          title: 'لماذا فريق واحد للشبكة والأنظمة والموقع؟',
+          text: [
+            'عندما يركّب مقاول الشبكة، وتدير جهة ثانية الاستضافة، وتبني جهة ثالثة النظام، يقف كل طرف عند حدوده. يتوقف نظام ERP فيقول مزود الاستضافة إن الخادم يعمل، ويقول مقاول الشبكة إن الاتصال سليم، وتبقى المشكلة بين الأطراف. الفريق الواحد يرى المسار كاملاً، من جهاز الموظف إلى الشبكة إلى الخادم إلى التطبيق، فيعرف أين يبحث.',
+            'في لُبّ يبني الفريق نفسه الموقع ونظام ERP والأتمتة ويشغّلها، ويصمم الشبكة ويعدّ الاستضافة والسحابة التي تعمل عليها. هذا يعني توثيقاً واحداً، وجهة واحدة تسألها عند العطل، وقرارات بنية تُتخذ مع معرفة الأنظمة التي ستعمل عليها. ويمكنك مع ذلك أن تطلب طبقة واحدة فقط، مثل الشبكة أو الكاميرات.',
+          ],
+        },
+        {
+          title: 'ماذا تحدد قبل تركيب كاميرات المراقبة؟',
+          text: [
+            'تصميم نظام كاميرات المراقبة يبدأ من الغرض قبل عدد الكاميرات: حماية المداخل والمستودع، أو متابعة نقاط البيع، أو عدّ الزوار في المعرض. الغرض يحدد مكان كل كاميرا ودقتها، وهل تحتاج رؤية ليلية أو تحليلات ذكية. ويُحدد معه أين تُحفظ التسجيلات، وكم يوماً تبقى، ومن يحق له مشاهدتها مباشرة أو من الجوال.',
+            'كاميرات المراقبة تجمع صوراً لأشخاص، فتخضع لاعتبارات الخصوصية: لا كاميرات في الأماكن الخاصة، وإشعار واضح بوجود التصوير، وصلاحيات مشاهدة محدودة، وحفظ التسجيلات مدة تتوافق مع الأنظمة التي تنطبق على نشاطك. ومن المفيد أن تعمل الكاميرات على شبكة منفصلة عن أجهزة الموظفين. ونصمم أنظمة المراقبة مع مراعاة ضوابط الهيئة الوطنية للأمن السيبراني ونظام حماية البيانات الشخصية، ونربطها بأنظمة التحكم في الدخول عند الحاجة.',
+          ],
+        },
+      ],
+    },
     faq: {
       h2: { text: 'أسئلة عن البنية التحتية والسحابة', acc: 'البنية التحتية' },
       items: [
@@ -66,6 +114,9 @@ export const cloud: Record<Lang, ServicePage> = {
         { q: 'هل تراعي أنظمة المراقبة المتطلبات التنظيمية؟', a: 'نصمم أنظمة المراقبة مع مراعاة ضوابط الهيئة الوطنية للأمن السيبراني ونظام حماية البيانات الشخصية. اعتماد المنشأة نفسها مسؤولية الجهة المالكة، ونجهز لك التوثيق الفني الذي تحتاجه.' },
         { q: 'كيف تُسعَّر خدمات البنية التحتية؟', a: 'لا نعرض الأسعار على الموقع. نحدد التكلفة بعد معاينة الموقع أو مراجعة بيئتك الحالية، وتصلك في عرض مكتوب.' },
         { q: 'من أين نبدأ؟', a: 'اكتب لنا على واتساب ما لديك الآن وأين يتعطل. نرد خلال ٤ ساعات عمل لنحدد موعد جلسة التخطيط، ثم نعاين موقعك أو نراجع بيئتك الحالية قبل أن نرسل لك التكلفة في عرض مكتوب.' },
+        { q: 'هل يمكن نقل أنظمتنا إلى السحابة دون توقف العمل؟', a: 'نخطط الترحيل بحيث تُنقل الأنظمة على مراحل، ونجرّب كل نظام في السحابة قبل تحويل المستخدمين إليه، ونختار معك موعد التحويل في وقت يقل فيه العمل. إن احتاج نظام ما توقفاً قصيراً، نوضحه لك مسبقاً.' },
+        { q: 'هل تراجعون فاتورة السحابة الحالية لدينا؟', a: 'نعم. نراجع فاتورة Azure أو AWS أو Google Cloud، ونبحث عن موارد لا تُستخدم، وخوادم أكبر من الحاجة، ونسخ قديمة تتراكم تكلفتها، ثم نقترح ما يمكن تقليله.' },
+        { q: 'هل يجب أن نطلب كل الطبقات معاً؟', a: 'لا. يمكنك أن تبدأ بطبقة واحدة، مثل الشبكة أو الكاميرات أو السحابة، وتضيف غيرها لاحقاً. ميزة الفريق الواحد تظهر أكثر كلما زادت الطبقات التي يعرفها.' },
       ],
     },
     related: ['erp', 'automation', 'web'],
@@ -127,6 +178,54 @@ export const cloud: Record<Lang, ServicePage> = {
         },
       ],
     },
+    guide: {
+      h2: { text: 'What to know about your IT infrastructure', acc: 'IT infrastructure' },
+      lead: 'Detailed answers to the questions companies ask before they rework their network, servers and cloud.',
+      items: [
+        {
+          title: 'What are the signs your network or servers put your business at risk?',
+          text: [
+            'The clearest sign of infrastructure risk is that nobody in the company can answer quickly where the server is, when the last backup was taken, or who holds the firewall password. Other signs are office internet that keeps dropping for no known reason, an old server with no updates, and network equipment still running on the default password it came with from the factory.',
+            'More signs: one Wi-Fi network shared by staff, visitors and cameras, software on the server that has not been updated since it was installed, and no record of what was installed or by whom. None of these may cause a problem today, but each makes any fault or breach harder to find and slower to fix. That is why our work starts with a review of your current setup before we suggest any new equipment.',
+          ],
+        },
+        {
+          title: 'Cloud or an office server: which suits a small or mid-size company?',
+          text: [
+            'A server in the office suits systems that need high speed on the local network, such as camera recordings and large design files, or data the company prefers to keep on its own premises. It needs a suitable room, cooling and backup power, someone to look after its updates and backups, and most of its cost is paid upfront when the hardware is bought.',
+            'Cloud platforms such as Azure, AWS and Google Cloud suit systems reached by a spread-out team or by customers outside the office, such as your ERP, website and email. The cost is paid monthly by usage and grows without buying hardware, but it needs ongoing cost control so the bill does not swell. Many companies end up with a hybrid setup that combines both. We choose where the data lives with you based on its nature, with PDPL requirements in mind.',
+          ],
+        },
+        {
+          title: 'How do you know your backups actually work?',
+          text: [
+            'A backup that has never been restored is a backup nobody knows works. The common rule in the industry is 3-2-1: three copies of the data, on two different types of storage, with one of them away from the office. At least one copy should also be impossible to change or delete, because ransomware looks for backups connected to the network and encrypts them too.',
+            'The step many companies skip is the restore test: recovering a file or a database from the backup on a regular schedule and timing how long it takes. That time is how long your work will stop when you really need the backup. As part of our services we set up scheduled backups in hosting and cloud, and disaster recovery plans that set what gets restored first.',
+          ],
+        },
+        {
+          title: 'What happens to passwords and access when an employee leaves?',
+          text: [
+            'In many companies the passwords for the firewall, the server, the hosting panel and the domain sit with one employee or a former contractor. When that person leaves, the company finds it cannot get into its own systems, or that their account is still active after they have gone. The fix is to hold every admin account in the company’s name and email rather than a person’s, and to keep them in a shared password manager with clear permissions.',
+            'Every departing employee needs a shutdown checklist: disable their email and system accounts, change the shared passwords they knew, collect their devices and remove their VPN access. With two-step verification on important accounts, a leaked password is worth much less. When we hand infrastructure over, we hand it over documented, so you know where each service runs.',
+          ],
+        },
+        {
+          title: 'Why one team for the network, the systems and the website?',
+          text: [
+            'When one contractor installs the network, a second company runs the hosting and a third builds the system, each stops at its own boundary. The ERP goes down, the hosting provider says the server is up, the network contractor says the connection is fine, and the problem sits between them. One team sees the whole path, from the employee’s device to the network, the server and the application, so it knows where to look.',
+            'At LUBB the same team builds and runs the website, the ERP and the automation, and designs the network and sets up the hosting and cloud they run on. That means one set of documentation, one party to ask when something breaks, and infrastructure decisions made knowing the systems that will run on it. You can still ask for a single layer only, such as the network or the cameras.',
+          ],
+        },
+        {
+          title: 'What should you decide before installing CCTV?',
+          text: [
+            'Designing a CCTV system starts with its purpose, not the number of cameras: protecting entrances and the warehouse, watching points of sale, or counting visitors in a showroom. The purpose decides where each camera goes, its resolution, and whether it needs night vision or analytics. It also decides where recordings are stored, how many days they are kept, and who may watch them live or from a phone.',
+            'CCTV cameras capture images of people, so privacy matters: no cameras in private areas, clear notice that filming is in place, limited viewing permissions, and recordings kept for a period that fits the regulations that apply to your business. It also helps to run cameras on a network separate from staff devices. We design surveillance systems with NCA controls and PDPL in mind, and connect them to access control where needed.',
+          ],
+        },
+      ],
+    },
     faq: {
       h2: { text: 'Questions about infrastructure and cloud', acc: 'infrastructure and cloud' },
       items: [
@@ -137,6 +236,9 @@ export const cloud: Record<Lang, ServicePage> = {
         { q: 'Do your surveillance systems meet regulatory requirements?', a: 'We design surveillance systems with NCA controls and PDPL in mind. Approval of the facility itself rests with its owner, and we prepare the technical documentation you need.' },
         { q: 'How is infrastructure work priced?', a: 'We do not publish prices. We price after a site visit or a review of your current setup, and send the cost in a written proposal.' },
         { q: 'Where do we start?', a: 'Tell us on WhatsApp what you run today and where it breaks. We reply within 4 business hours to set up a planning session, then visit your site or review your current setup before we send the cost in a written proposal.' },
+        { q: 'Can our systems move to the cloud without stopping work?', a: 'We plan the migration so systems move in stages, test each one in the cloud before users switch over, and pick a switch-over time with you when work is quiet. If a system needs a short stop, we tell you in advance.' },
+        { q: 'Do you review our current cloud bill?', a: 'Yes. We review your Azure, AWS or Google Cloud bill and look for unused resources, servers larger than needed and old snapshots whose cost keeps adding up, then suggest what can be cut.' },
+        { q: 'Do we have to take every layer at once?', a: 'No. You can start with one layer, such as the network, cameras or cloud, and add others later. The benefit of one team shows more as it comes to know more of your layers.' },
       ],
     },
     related: ['erp', 'automation', 'web'],

@@ -68,6 +68,54 @@ export const marketing: Record<Lang, ServicePage> = {
         },
       ],
     },
+    guide: {
+      h2: { text: 'ما تحتاج معرفته قبل اختيار جهة تسويق', acc: 'جهة تسويق' },
+      lead: 'إجابات مفصّلة عن الأسئلة التي يطرحها أصحاب المنشآت قبل أن يسلّموا حساباتهم وميزانيتهم الإعلانية لأحد.',
+      items: [
+        {
+          title: 'ماذا تشمل باقة إدارة الحسابات، وكيف تختار الباقة المناسبة؟',
+          text: [
+            'باقة إدارة حسابات التواصل تشمل عادة كتابة المحتوى وتصميمه، وجدول النشر الشهري، والتقويم التحريري، والتقرير الدوري. الفرق بين باقة وأخرى في عدد المنصات، وعدد المنشورات والريلز، ولغة المحتوى، وتكرار التقرير. في لُبّ تبدأ باقة STARTER بمنصة واحدة و١٢ منشوراً شهرياً بمحتوى عربي، وتصل باقة ELITE إلى ثلاث منصات و٣٠ منشوراً و١٠ ريلز مع مدير حساب مخصص.',
+            'اختيار الباقة يبدأ من سؤالين: أين يقضي عميلك وقته، وكم محتوى تستطيع منشأتك أن تقدّم مادته بجودة ثابتة. منشأة تبيع للشركات قد تكفيها منصة واحدة بمحتوى متقن، ومتجر يبيع للأفراد يحتاج غالباً ريلز ونشراً أكثر تكراراً. ومنصة واحدة تُدار جيداً أنفع من ثلاث منصات بمحتوى مكرر.',
+          ],
+        },
+        {
+          title: 'ما الفرق بين ميزانية الإعلانات ورسوم إدارتها؟',
+          text: [
+            'ميزانية الإعلانات هي المبلغ الذي يُدفع للمنصة الإعلانية نفسها، مثل Meta أو Google أو سناب شات أو تيك توك، مقابل عرض الإعلان على جمهورها. أما رسوم إدارة الإعلانات فهي مقابل عمل الفريق: بناء الحملات، وكتابة الإعلانات وتصميمها، والاستهداف، والاختبار، والتحسين، والتقرير. الخلط بين الرقمين يجعل المقارنة بين عروض جهات التسويق مضللة.',
+            'عند مقارنة العروض اسأل عن كل رقم على حدة: كم يذهب للمنصة، وكم يذهب للعمل، وما الذي يشمله العمل بالضبط. في لُبّ نتفق معك على ميزانية الإعلان التي تُدفع للمنصات في جلسة التخطيط، ونحدد سعر الإدارة حسب عدد المنصات وحجم المحتوى في العرض المكتوب.',
+          ],
+        },
+        {
+          title: 'أي منصة تناسب منشأتك في السعودية: سناب شات أم تيك توك أم X أم لينكدإن أم Google؟',
+          text: [
+            'لكل منصة إعلانية طبيعة مختلفة. سناب شات وتيك توك وإنستقرام تناسب غالباً المنتجات الاستهلاكية والمطاعم والتجزئة، لأن قرار الشراء فيها أسرع والمحتوى المرئي القصير هو ما يوقف المستخدم. منصة X تفيد في المتابعة والنقاش والأخبار، ولينكدإن أقرب لاستهداف صناع القرار في الشركات حسب المسمى الوظيفي والقطاع. أما إعلانات Google فتصل إلى من يبحث عن خدمتك في تلك اللحظة.',
+            'تسويق B2B في السعودية يمر بدورة أطول: محتوى يبني الثقة والخبرة، وحالات عملية، ومتابعة من فريق المبيعات. وتسويق B2C يعتمد على التكرار والعروض والمحتوى المرئي. المنصة تُختار بحسب الجمهور ونوع قرار الشراء لا بحسب شهرتها، والبدء بمنصة أو منصتين ثم التوسع على ما تُظهره النتائج أوضح من توزيع الميزانية على كل المنصات منذ اليوم الأول.',
+          ],
+        },
+        {
+          title: 'ماذا يجب أن يظهر في تقرير التسويق الشهري؟',
+          text: [
+            'تقرير التسويق المفيد يجيب عن سؤال واحد: ماذا جلب الإنفاق؟ لذلك يبدأ بالنتائج التي تهم المبيعات، مثل عدد العملاء المحتملين، وتكلفة العميل المحتمل، والطلبات أو المبيعات المرتبطة بالحملات، والعائد على الإنفاق الإعلاني حين يمكن قياسه. المشاهدات والإعجابات والوصول أرقام مساعدة تشرح ما حدث، لكنها لا تكفي وحدها للحكم على حملة.',
+            'التقرير الجيد لا يكتفي بالأرقام، بل يقول ما الذي نجح، وما الذي سيتغير في الفترة القادمة، ولماذا. تكرار التقرير في باقات لُبّ يختلف حسب الباقة: شهري في STARTER، وكل أسبوعين في GROWTH، وأسبوعي في ELITE، مع لوحة متابعة مباشرة في باقة الإعلانات DOMINATE.',
+          ],
+        },
+        {
+          title: 'كيف تُربط الإعلانات بالموقع ونظام المبيعات؟',
+          text: [
+            'ربط الإعلانات بالمبيعات يعني أن كل عميل يصل من إعلان يُسجَّل مصدره، ثم يُتابَع حتى يشتري أو يتوقف. يتم ذلك عادة بأدوات القياس الخاصة بكل منصة على الموقع، وروابط تحمل اسم الحملة، ونماذج طلب أو أزرار واتساب تمرر المصدر، ونظام لإدارة العملاء يحفظ هذه البيانات. دون هذا الربط تعرف عدد النقرات، لكنك لا تعرف أي حملة جاءت بعميل دفع فعلاً.',
+            'والربط لا يفيد إذا كان الموقع بطيئاً أو صفحة الهبوط لا تشرح العرض، فأقوى حملة تخسر عند هذه النقطة. لذلك يُراجَع المسار كاملاً قبل زيادة الميزانية: الإعلان، ثم الصفحة، ثم طريقة التواصل، ثم المتابعة. في لُبّ يبني الفريق نفسه المواقع في خدمة المنصات الرقمية، ويربط الأنظمة في خدمة الأتمتة، فلا يتوقف الربط عند حدود مورد واحد.',
+          ],
+        },
+        {
+          title: 'لماذا يُكتب المحتوى العربي ولا يُترجم؟',
+          text: [
+            'المحتوى العربي المترجم يُعرف من أول سطر: جمل طويلة بترتيب إنجليزي، ومصطلحات لا يستخدمها السوق، ونبرة لا تشبه طريقة كلام العميل السعودي. الإعلان المترجم قد يكون صحيحاً لغوياً، لكنه لا يوقف المستخدم ولا يقنعه، لأن العميل يشعر أنه موجّه لغيره.',
+            'الكتابة بالعربية من البداية تنطلق من الجمهور: كيف يصف مشكلته، وما الكلمات التي يبحث بها، وما النبرة المناسبة لكل منصة. وحين يحتاج المحتوى نسخة إنجليزية، كما في باقتي GROWTH وELITE، تُكتب كل نسخة لجمهورها بدل أن تكون إحداهما ترجمة حرفية للأخرى.',
+          ],
+        },
+      ],
+    },
     faq: {
       h2: { text: 'أسئلة شائعة عن التسويق', acc: 'التسويق' },
       items: [
@@ -106,6 +154,18 @@ export const marketing: Record<Lang, ServicePage> = {
         {
           q: 'هل تعملون مع منشآت خارج الرياض؟',
           a: 'نعم. مقرنا الرياض ونعمل مع منشآت في أنحاء المملكة، وتُعقد جلسة التخطيط عن بُعد.',
+        },
+        {
+          q: 'هل يمكن طلب محتوى منفرد دون اشتراك؟',
+          a: 'نعم. منشور ثابت، أو كاروسيل حتى ٥ شرائح، أو ريل من لقطاتك أو بتصوير ومونتاج كامل من فريقنا، أو مجموعة ستوريز، أو جدول محتوى شهري مستقل. تطلب ما تحتاجه دون التزام بباقة.',
+        },
+        {
+          q: 'ما الذي تحتاجونه منا لبدء إدارة الحسابات؟',
+          a: 'نحتاج عادة صلاحية الوصول إلى حساباتك ومدير الإعلانات، وملفات هويتك، ومعلومات عن منتجاتك وعروضك وجمهورك. وإن لم تكن لديك هوية واضحة بعد، يمكن البدء بها في خدمة الهوية والتصميم.',
+        },
+        {
+          q: 'ما الفرق بين الباقة المدمجة وطلب الخدمتين منفصلتين؟',
+          a: 'الباقة المدمجة تجمع إدارة الحسابات والإعلانات في اشتراك واحد يديره فريق واحد، فيُكتب المحتوى وتُبنى الحملات على الخطة نفسها، دون تنسيق بين جهتين لكل منهما أهدافها.',
         },
       ],
     },
@@ -181,6 +241,54 @@ export const marketing: Record<Lang, ServicePage> = {
         },
       ],
     },
+    guide: {
+      h2: { text: 'What to know before you choose a marketing team', acc: 'marketing team' },
+      lead: 'Detailed answers to the questions business owners ask before they hand over their accounts and ad budget.',
+      items: [
+        {
+          title: 'What does a social media package include, and how do you choose one?',
+          text: [
+            'A social media management package usually covers writing and designing the content, a monthly publishing schedule, an editorial calendar and a regular report. Packages differ in the number of platforms, the number of posts and reels, the language of the content and how often you get a report. At LUBB the STARTER package covers one platform and 12 posts a month in Arabic, and ELITE covers three platforms, 30 posts and 10 reels with a dedicated account manager.',
+            'Choosing a package starts with two questions: where do your customers spend their time, and how much material can your business supply at a steady quality. A company selling to other businesses may need only one platform with careful content, while a store selling to consumers usually needs reels and more frequent posting. One platform run well is worth more than three platforms with repetitive content.',
+          ],
+        },
+        {
+          title: 'What is the difference between the ad budget and the management fee?',
+          text: [
+            'The ad budget is the amount paid to the ad platform itself, such as Meta, Google, Snapchat or TikTok, to show your ads to its users. The ads management fee pays for the team’s work: building campaigns, writing and designing ads, targeting, testing, optimisation and reporting. Mixing the two numbers makes proposals from different marketing teams hard to compare.',
+            'When comparing proposals, ask about each number separately: how much goes to the platform, how much goes to the work, and what exactly the work includes. At LUBB we agree the ad budget paid to the platforms with you in the planning session, and set the management price by the number of platforms and the content volume in the written proposal.',
+          ],
+        },
+        {
+          title: 'Which platform suits a Saudi business: Snapchat, TikTok, X, LinkedIn or Google?',
+          text: [
+            'Each ad platform works differently. Snapchat, TikTok and Instagram usually suit consumer products, restaurants and retail, because buying decisions are faster there and short visual content is what stops the scroll. X is useful for following news and conversation, and LinkedIn is closer to reaching decision makers in companies by job title and sector. Google Ads reach people who are searching for your service at that moment.',
+            'B2B marketing in Saudi Arabia runs on a longer cycle: content that builds trust and expertise, practical case examples and follow-up by the sales team. B2C marketing relies on repetition, offers and visual content. The platform should be chosen by audience and type of buying decision rather than popularity, and starting with one or two platforms, then expanding on what the results show, is clearer than spreading the budget across every platform from day one.',
+          ],
+        },
+        {
+          title: 'What should a monthly marketing report show?',
+          text: [
+            'A useful marketing report answers one question: what did the spend bring in? It starts with the results that matter to sales, such as the number of leads, cost per lead, orders or sales linked to campaigns, and return on ad spend where it can be measured. Views, likes and reach are supporting numbers that explain what happened, but they are not enough on their own to judge a campaign.',
+            'A good report does not stop at numbers. It says what worked, what will change in the next period and why. How often you get a report at LUBB depends on the package: monthly on STARTER, every two weeks on GROWTH and weekly on ELITE, with a live dashboard on the DOMINATE ads package.',
+          ],
+        },
+        {
+          title: 'How are ads connected to the website and the sales system?',
+          text: [
+            'Connecting ads to sales means every customer who arrives from an ad has their source recorded, and is then followed until they buy or drop off. This is usually done with each platform’s tracking tools on the website, links tagged with the campaign name, enquiry forms or WhatsApp buttons that pass the source along, and a CRM that keeps the data. Without this connection you know how many clicks you got, but not which campaign brought a paying customer.',
+            'The connection does not help if the website is slow or the landing page does not explain the offer, because even a strong campaign loses at that point. So the whole path should be reviewed before the budget goes up: the ad, then the page, then the way to get in touch, then the follow-up. At LUBB the same team builds websites in our web platforms service and connects systems in our automation service, so the tracking does not stop at one supplier’s boundary.',
+          ],
+        },
+        {
+          title: 'Why should Arabic content be written, not translated?',
+          text: [
+            'Translated Arabic content shows itself in the first line: long sentences in English word order, terms the market does not use, and a tone that does not sound like a Saudi customer talks. A translated ad may be grammatically correct, but it neither stops the user nor persuades them, because the customer senses it was written for someone else.',
+            'Writing in Arabic from the start begins with the audience: how they describe their problem, which words they search with, and which tone suits each platform. When the content needs an English version, as in the GROWTH and ELITE packages, each version is written for its own readers instead of one being a literal translation of the other.',
+          ],
+        },
+      ],
+    },
     faq: {
       h2: { text: 'Common questions about marketing', acc: 'marketing' },
       items: [
@@ -219,6 +327,18 @@ export const marketing: Record<Lang, ServicePage> = {
         {
           q: 'Do you work with companies outside Riyadh?',
           a: 'Yes. We are based in Riyadh and work with businesses across Saudi Arabia, and the planning session is held remotely.',
+        },
+        {
+          q: 'Can we order single pieces of content without a subscription?',
+          a: 'Yes. A static post, a carousel of up to 5 slides, a reel from your own footage or with a full shoot and edit by our team, a story set, or a standalone monthly content schedule. You order what you need without committing to a package.',
+        },
+        {
+          q: 'What do you need from us to start managing our accounts?',
+          a: 'Usually access to your social accounts and ads manager, your brand files, and information about your products, offers and audience. If you do not have a clear identity yet, you can start with it in our brand and design service.',
+        },
+        {
+          q: 'What is the difference between a combo package and ordering both services separately?',
+          a: 'A combo package puts social media management and ads in one subscription run by one team, so the content and the campaigns are built on the same plan, without coordinating two vendors who each have their own goals.',
         },
       ],
     },
