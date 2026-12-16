@@ -1,3 +1,4 @@
+import { JsonLd, siteGraph } from '@/lib/site/schema';
 import type { Metadata, Viewport } from 'next';
 import { thmanyahSans, thmanyahSerif } from '@/app/fonts/fonts';
 import { SITE_CONFIG } from '@/lib/site/config';
@@ -36,20 +37,10 @@ export const homeViewport: Viewport = {
 
 export function HomeDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const c = HOME_COPY[lang];
-  const orgJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: lang === 'ar' ? 'لُبّ المتكاملة' : 'LUBB Integrated',
-    alternateName: lang === 'ar' ? 'LUBB Integrated' : 'لُبّ المتكاملة',
-    url: SITE_CONFIG.url,
-    description: c.meta.description,
-    areaServed: ['SA', 'NL'],
-    address: { '@type': 'PostalAddress', addressLocality: 'Riyadh', addressCountry: 'SA' },
-  };
   return (
     <html lang={lang} dir={c.dir} className={`${thmanyahSans.variable} ${thmanyahSerif.variable}`} suppressHydrationWarning>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <JsonLd data={siteGraph(lang)} />
         {children}
       </body>
     </html>

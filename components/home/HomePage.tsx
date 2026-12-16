@@ -8,12 +8,19 @@ import { LubbLogo } from '@/components/site/LubbLogo';
 import { Pointer } from '@/components/site/Pointer';
 import { Acc, pad } from '@/components/site/Acc';
 import { CLIENTS, WORK } from './clients';
+import { HOME_STORY } from './story';
+import { FaqBlock, H } from '@/components/pages/blocks';
+import { SOLUTION_NAMES } from '@/lib/site/names';
+import { SOLUTIONS } from '@/lib/site/content';
+import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
 
 
 export function HomePage({ lang }: { lang: Lang }) {
   const c = HOME_COPY[lang];
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
   const [v1, v2, v3] = [c.process.v1, c.process.v2, c.process.v3];
+  const st = HOME_STORY[lang];
+  const to = (path: string) => href(lang, path);
 
   return (
     <>
@@ -110,6 +117,32 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* What LUBB is: a direct, self-contained answer for search and answer engines */}
+        <section className="sec what" id="what" aria-labelledby="what-h">
+          <div className="wrap what__grid">
+            <div>
+              <H h={st.about.h2} id="what-h" />
+              {st.about.answer.map((para, i) => (
+                <p key={i} className={i === 0 ? 'what__lead' : 'lead'}>
+                  {para}
+                </p>
+              ))}
+              <a className="btn btn--quiet" href={to(ROUTES.about)}>
+                {c.lang === 'ar' ? 'تعرّف على لُبّ' : 'About LUBB'}
+                <Arrow aria-hidden="true" />
+              </a>
+            </div>
+            <dl className="panel what__facts" data-spot="">
+              {st.about.facts.map((f) => (
+                <div key={f.k}>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* Services */}
         <section className="sec svc" id="services" aria-labelledby="services-h">
           <div className="wrap">
@@ -122,13 +155,41 @@ export function HomePage({ lang }: { lang: Lang }) {
             <ol className="ix svc__list">
               {c.services.items.map((s, i) => (
                 <li key={s.id}>
-                  <a className="ix__row svc__row" data-spot="" id={`svc-${s.id}`} href="#booking" data-service={s.id} aria-label={`${s.title}. ${s.text} ${c.services.rowAction}`}>
+                  <a className="ix__row svc__row" data-spot="" id={`svc-${s.id}`} href={to(servicePath(s.id))} aria-label={`${s.title}. ${s.text} ${c.services.rowAction}`}>
                     <span className="ix__n svc__n" aria-hidden="true">
                       {pad(i + 1, lang)}
                     </span>
                     <h3 className="ix__t svc__t">{s.title}</h3>
                     <p className="svc__d">{s.text}</p>
                     <span className="ix__go svc__go" aria-hidden="true">
+                      <Arrow />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a className="more" href={to(ROUTES.services)}>
+              {st.allServices}
+              <Arrow aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        {/* Solutions by type of business */}
+        <section className="sec sol" id="solutions" aria-labelledby="solutions-h">
+          <div className="wrap">
+            <div className="sec__head">
+              <H h={st.solutions.h2} id="solutions-h" />
+              <p className="lead">{st.solutions.lead}</p>
+            </div>
+            <ol className="sol__grid">
+              {SOLUTION_IDS.map((id, i) => (
+                <li key={id}>
+                  <a className="panel sol__card" data-spot="" href={to(solutionPath(id))}>
+                    <span className="sol__n num">{pad(i + 1, lang)}</span>
+                    <h3>{SOLUTION_NAMES[lang][id]}</h3>
+                    <p>{SOLUTIONS[id][lang].hero.lead}</p>
+                    <span className="sol__go" aria-hidden="true">
                       <Arrow />
                     </span>
                   </a>
@@ -146,10 +207,16 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Acc text={c.assistant.h2} word={c.acc.assistant} />
               </h2>
               <p className="lead">{c.assistant.lead}</p>
-              <a className="btn btn--quiet" href="#booking" data-service="automation">
-                {c.assistant.cta}
-                <Arrow aria-hidden="true" />
-              </a>
+              <div className="ai__acts">
+                <a className="btn btn--quiet" href="#booking" data-service="automation">
+                  {c.assistant.cta}
+                  <Arrow aria-hidden="true" />
+                </a>
+                <a className="more" href={to(servicePath('erp'))}>
+                  {st.assistantMore}
+                  <Arrow aria-hidden="true" />
+                </a>
+              </div>
             </div>
             <div className="panel ai__stage" data-spot="">
               <div className="chat">
@@ -197,12 +264,12 @@ export function HomePage({ lang }: { lang: Lang }) {
               <h2 id="work-h" className="sec__h2">
                 <Acc text={c.work.h2} word={c.acc.work} />
               </h2>
-              <p className="lead">{c.work.lead}</p>
+              <p className="lead">{st.workLead}</p>
             </div>
             <ol className="ix wk">
               {WORK.map((w, i) => (
                 <li key={w.slug}>
-                  <div className="ix__row wk__row" data-spot="" data-img={w.image}>
+                  <a className="ix__row wk__row" data-spot="" data-img={w.image} href={to(casePath(w.slug))}>
                     <span className="ix__n wk__n num">{pad(i + 1, lang)}</span>
                     <h3 className="ix__t wk__t">{w.client}</h3>
                     <span className="wk__k">{w.kind[lang]}</span>
@@ -210,10 +277,14 @@ export function HomePage({ lang }: { lang: Lang }) {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={w.image} alt={`${w.client}: ${w.kind[lang]}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
                     </span>
-                  </div>
+                  </a>
                 </li>
               ))}
             </ol>
+            <a className="more" href={to(ROUTES.cases)}>
+              {st.allWork}
+              <Arrow aria-hidden="true" />
+            </a>
             <div className="wk__lens" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={WORK[0].image} alt="" width={WORK[0].w} height={WORK[0].h} />
@@ -302,6 +373,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="mo-pc__visuals frame" />
           </div>
         </section>
+
+        <FaqBlock h={st.faq.h2} items={st.faq.items} id="faq" className="hp-faq" />
 
         <Booking c={c} />
       </main>

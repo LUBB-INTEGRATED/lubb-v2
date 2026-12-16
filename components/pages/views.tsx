@@ -1,4 +1,5 @@
 // One view per page type. Route files under app/(ar) and app/(en)/en only pick the content and call these.
+import { JsonLd, serviceSchema } from '@/lib/site/schema';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
 import { CLIENTS, WORK } from '@/components/home/clients';
@@ -93,6 +94,7 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
   const path = servicePath(id);
   return (
     <Shell lang={lang} path={path}>
+      <JsonLd data={serviceSchema(lang, { name: p.name, description: p.meta.description, path })} />
       <PageHero
         lang={lang}
         hero={p.hero}

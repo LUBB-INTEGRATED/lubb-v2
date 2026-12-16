@@ -1,5 +1,6 @@
 // Building blocks for every inner page. Each block is one section on one screen (or two) and composes the
 // shared components.css parts: .sec, .sec__head, .ix rows, .panel, .btn. Page-type styles live in app/styles/pages.css.
+import { JsonLd, breadcrumbSchema, faqSchema } from '@/lib/site/schema';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
 import { Header } from '@/components/site/Header';
@@ -45,6 +46,7 @@ export type Crumb = { label: string; path?: string };
 function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   return (
     <nav className="crumbs" aria-label={CHROME[lang].crumbs}>
+      <JsonLd data={breadcrumbSchema(lang, items)} />
       <ol>
         {items.map((it, i) => (
           <li key={i}>{it.path ? <a href={href(lang, it.path)}>{it.label}</a> : <span aria-current="page">{it.label}</span>}</li>
@@ -223,9 +225,10 @@ export function Stack({ h, items, groups, id }: { h: Heading; items?: string[]; 
 }
 
 /** Questions as native disclosure rows. */
-export function FaqBlock({ h, items, id = 'faq' }: { h: Heading; items: FaqT[]; id?: string }) {
+export function FaqBlock({ h, items, id = 'faq', className }: { h: Heading; items: FaqT[]; id?: string; className?: string }) {
   return (
-    <section className="sec" id={id} aria-labelledby={`${id}-h`}>
+    <section className={className ? `sec ${className}` : 'sec'} id={id} aria-labelledby={`${id}-h`}>
+      <JsonLd data={faqSchema(items)} />
       <div className="wrap faq">
         <H h={h} id={`${id}-h`} />
         <div className="faq__list">
