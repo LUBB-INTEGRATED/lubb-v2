@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { thmanyahSans, thmanyahSerif } from '@/app/fonts/fonts';
-import { SITE_CONFIG } from '@/lib/site-data';
+import { SITE_CONFIG } from '@/lib/site/config';
 import { HOME_COPY, type Lang } from './copy';
 
 export function homeMetadata(lang: Lang): Metadata {

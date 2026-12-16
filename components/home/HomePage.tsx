@@ -1,42 +1,18 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { HOME_COPY, type Lang } from './copy';
-import { Header } from './Header';
 import { GridPulse, KitMoments } from './KitMount';
-import { BookingForm } from './BookingForm';
-import { LubbLogo } from './LubbLogo';
-import { WhatsAppIcon } from './WhatsAppIcon';
-import { Pointer } from './Pointer';
+import { Header } from '@/components/site/Header';
+import { Booking } from '@/components/site/Booking';
+import { Footer } from '@/components/site/Footer';
+import { LubbLogo } from '@/components/site/LubbLogo';
+import { Pointer } from '@/components/site/Pointer';
+import { Acc, pad } from '@/components/site/Acc';
 import { CLIENTS, WORK } from './clients';
 
-const SOCIALS = [
-  { name: 'Instagram', href: 'https://www.instagram.com/lubbintegrated' },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@lubbintegrated' },
-  { name: 'Facebook', href: 'https://www.facebook.com/lubbintegrated' },
-];
-
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const pad = (n: number, lang: Lang) => {
-  const s = String(n).padStart(2, '0');
-  return lang === 'ar' ? s.replace(/\d/g, (d) => AR_DIGITS[Number(d)]) : s;
-};
-
-// Sets one word of a heading in the accent face (gradient); the rest stays as written.
-function Acc({ text, word }: { text: string; word: string }) {
-  const i = text.indexOf(word);
-  if (!word || i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <span className="acc">{word}</span>
-      {text.slice(i + word.length)}
-    </>
-  );
-}
 
 export function HomePage({ lang }: { lang: Lang }) {
   const c = HOME_COPY[lang];
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
-  const year = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-arab' : 'en-GB', { useGrouping: false }).format(new Date().getFullYear());
   const [v1, v2, v3] = [c.process.v1, c.process.v2, c.process.v3];
 
   return (
@@ -75,7 +51,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   {c.hero.secondary}
                 </a>
               </div>
-              <span className="hero__note">
+              <span className="note">
                 <span className="pulse" aria-hidden="true" />
                 {c.replyNote}
               </span>
@@ -98,7 +74,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* Clients: the trust bar, as a wall of real client logos on Soft Cream */}
         <section className="sec clients" id="clients" aria-labelledby="clients-h">
           <div className="wrap">
-            <div className="clients__head">
+            <div className="sec__head clients__head">
               <h2 id="clients-h" className="sec__h2">
                 <Acc text={c.clients.h2} word={c.acc.clients} />
               </h2>
@@ -137,22 +113,22 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* Services */}
         <section className="sec svc" id="services" aria-labelledby="services-h">
           <div className="wrap">
-            <div className="svc__head">
+            <div className="sec__head sec__head--xl svc__head">
               <h2 id="services-h">
                 <Acc text={c.services.h2} word={c.acc.services} />
               </h2>
               <p className="lead">{c.services.lead}</p>
             </div>
-            <ol className="svc__list">
+            <ol className="ix svc__list">
               {c.services.items.map((s, i) => (
                 <li key={s.id}>
-                  <a className="svc__row" data-spot="" id={`svc-${s.id}`} href="#booking" data-service={s.id} aria-label={`${s.title}. ${s.text} ${c.services.rowAction}`}>
-                    <span className="svc__n" aria-hidden="true">
+                  <a className="ix__row svc__row" data-spot="" id={`svc-${s.id}`} href="#booking" data-service={s.id} aria-label={`${s.title}. ${s.text} ${c.services.rowAction}`}>
+                    <span className="ix__n svc__n" aria-hidden="true">
                       {pad(i + 1, lang)}
                     </span>
-                    <h3 className="svc__t">{s.title}</h3>
+                    <h3 className="ix__t svc__t">{s.title}</h3>
                     <p className="svc__d">{s.text}</p>
-                    <span className="svc__go" aria-hidden="true">
+                    <span className="ix__go svc__go" aria-hidden="true">
                       <Arrow />
                     </span>
                   </a>
@@ -175,7 +151,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Arrow aria-hidden="true" />
               </a>
             </div>
-            <div className="ai__stage" data-spot="">
+            <div className="panel ai__stage" data-spot="">
               <div className="chat">
                 <div className="chat__bar">
                   <span className="chat__av" aria-hidden="true">
@@ -217,18 +193,18 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* Selected work: real screens, the client's name and what we built */}
         <section className="sec work" id="work" aria-labelledby="work-h">
           <div className="wrap">
-            <div className="work__head">
+            <div className="sec__head work__head">
               <h2 id="work-h" className="sec__h2">
                 <Acc text={c.work.h2} word={c.acc.work} />
               </h2>
               <p className="lead">{c.work.lead}</p>
             </div>
-            <ol className="wk">
+            <ol className="ix wk">
               {WORK.map((w, i) => (
                 <li key={w.slug}>
-                  <div className="wk__row" data-spot="" data-img={w.image}>
-                    <span className="wk__n num">{pad(i + 1, lang)}</span>
-                    <h3 className="wk__t">{w.client}</h3>
+                  <div className="ix__row wk__row" data-spot="" data-img={w.image}>
+                    <span className="ix__n wk__n num">{pad(i + 1, lang)}</span>
+                    <h3 className="ix__t wk__t">{w.client}</h3>
                     <span className="wk__k">{w.kind[lang]}</span>
                     <span className="wk__shot">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -327,92 +303,10 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* Booking */}
-        <section className="sec book" id="booking" aria-labelledby="booking-h">
-          <div className="wrap book__grid">
-            <div className="book__intro">
-              <h2 id="booking-h" className="book__h2">
-                <Acc text={c.booking.h2} word={c.acc.booking} />
-              </h2>
-              <p className="lead">{c.booking.lead}</p>
-              <div className="book__alt">
-                <a className="btn btn--quiet btn--wa" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
-                  {c.whatsapp.label}
-                </a>
-                <span className="hero__note">
-                  <span className="pulse" aria-hidden="true" />
-                  {c.replyNote}
-                </span>
-              </div>
-            </div>
-            <div className="book__card" data-spot="">
-              <BookingForm c={c} />
-            </div>
-          </div>
-        </section>
+        <Booking c={c} />
       </main>
 
-      <footer className="ft">
-        <div className="ft__close">
-          <p className="ft__say">
-            <Acc text={c.footer.tag} word={c.acc.tag} />
-          </p>
-          <a className="btn" href="#booking">
-            {c.book}
-            <Arrow aria-hidden="true" />
-          </a>
-        </div>
-        <div className="ft__top">
-          <div className="ft__brand">
-            <LubbLogo variant="full" className="ft__logo" title={lang === 'ar' ? 'لُبّ المتكاملة' : 'LUBB Integrated'} />
-            <p>{c.footer.tag}</p>
-          </div>
-          <nav className="ft__col" aria-label={c.footer.company}>
-            <h2>{c.footer.company}</h2>
-            <a className="ul" href="#services">{c.nav.services}</a>
-            <a className="ul" href="#assistant">{c.nav.assistant}</a>
-            <a className="ul" href="#work">{c.nav.work}</a>
-            <a className="ul" href="#process">{c.nav.process}</a>
-          </nav>
-          <div className="ft__col">
-            <h2>{c.footer.contact}</h2>
-            <a className="ul" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-              {c.whatsapp.short}
-            </a>
-            <a className="ul" href="#booking">{c.bookShort}</a>
-            <span>{c.city}</span>
-          </div>
-          <div className="ft__col">
-            <h2>{c.footer.follow}</h2>
-            {SOCIALS.map((so) => (
-              <a key={so.name} className="ul" href={so.href} target="_blank" rel="noopener noreferrer" lang="en">
-                {so.name}
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="ft__in">
-          <span>{c.footer.line}</span>
-          <nav className="ft__links" aria-label={c.footer.rights}>
-            <a className="ul" href="/privacy-policy">
-              {c.footer.privacy}
-            </a>
-            <a className="ul" href="/terms-and-conditions">
-              {c.footer.terms}
-            </a>
-            <a className="ul" href={c.nav.switchHref} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
-              {c.nav.switchLabel}
-            </a>
-          </nav>
-          <span className="num">
-            © {year} {c.footer.rights}
-          </span>
-        </div>
-        <div className="ft__giantwrap" aria-hidden="true">
-          <LubbLogo className="ft__giant" />
-        </div>
-      </footer>
+      <Footer c={c} />
 
       <KitMoments />
       <Pointer />

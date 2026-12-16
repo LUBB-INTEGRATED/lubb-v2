@@ -63,7 +63,7 @@ The name: لُبّ means the core, the essence, the kernel. The founder is an ar
 
 **Headquarters**: Riyadh, Saudi Arabia. The Netherlands is represented by a person, not an office.
 
-**Codebase**: Next.js 15 App Router, Tailwind v4, motion/react. Copy and data live in `lib/site-data.ts`.
+**Codebase**: Next.js 15 App Router, plain CSS layers in `app/styles/` (tokens, base, components, one file per page type), shared parts in `components/site/`. The visual system is in `DESIGN.md`. Every IA v2 page exists in Arabic (root) and English (`/en`) on this system; the old English-only `app/(site)` pages were removed and their URLs redirect (2026-12-16). The knowledge hub waits for real articles.
 
 **Open decisions (do not invent)**:
 
@@ -78,8 +78,8 @@ The name: لُبّ means the core, the essence, the kernel. The founder is an ar
 ## Brand Commitments
 
 - **Name**: LUBB Integrated / لُبّ المتكاملة; short form LUBB / لُبّ.
-- **Logo**: use the official logo, the square-Kufic «لب» mark with the «لُبّ LUBB» wordmark (`Documents/LUBB/Design/Lubb logo.ai`, `.png`, `.jpeg`). An SVG export is still needed.
-- **Palette**: keep the incumbent website palette as defined in `app/globals.css` on 2026-12-15, rather than the teal/gold palette in older docs (user decision 2026-12-15).
+- **Logo**: the official square-Kufic «لب» mark with the «لُبّ LUBB» wordmark, from `Documents/LUBB/Design/lubb_logo-01.svg` (petrol #1b4c58 + gold #c5a061), inlined as `components/site/LubbLogo.tsx`.
+- **Palette**: the five brand colours (charcoal, cream, petrol teal, burgundy, gold) in version A "petrol", with a rose→apricot gradient for action and accents (user decisions 2026-12-16). Tokens and rules live in `DESIGN.md` and `app/styles/tokens.css`.
 - **Personality** (brand doc): inevitable, calm, infinite, architectural transparency. LUBB_IDENTITY adds: modern, technical, trusted, Saudi-first, practical, outcome-oriented.
 - **Voice**:
   - Professional, direct, engineered, local.

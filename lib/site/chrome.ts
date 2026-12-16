@@ -1,0 +1,61 @@
+// Labels for the site chrome (header, menu, footer, breadcrumbs) that the homepage copy does not carry.
+import type { Lang } from './types';
+
+export const CHROME: Record<Lang, {
+  home: string; solutions: string; services: string; cases: string; knowledge: string; partners: string; about: string; contact: string;
+  company: string; legal: string; allServices: string; allSolutions: string; allCases: string; crumbs: string;
+  related: string; faq: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
+}> = {
+  ar: {
+    home: 'الرئيسية',
+    solutions: 'الحلول',
+    services: 'الخدمات',
+    cases: 'دراسات الحالة',
+    knowledge: 'المقالات',
+    partners: 'التقنيات',
+    about: 'عن لُبّ',
+    contact: 'تواصل معنا',
+    company: 'الشركة',
+    legal: 'القانوني',
+    allServices: 'كل الخدمات',
+    allSolutions: 'كل الحلول',
+    allCases: 'كل الأعمال',
+    crumbs: 'مسار الصفحة',
+    related: 'خدمات مرتبطة',
+    faq: 'أسئلة شائعة',
+    servicesFor: 'الخدمات',
+    delivered: 'ما سلّمناه',
+    visit: 'زيارة الموقع',
+    nextCase: 'العمل التالي',
+    updated: 'آخر تحديث',
+    compareUs: 'لُبّ',
+    sector: 'القطاع',
+    market: 'السوق',
+  },
+  en: {
+    home: 'Home',
+    solutions: 'Solutions',
+    services: 'Services',
+    cases: 'Case studies',
+    knowledge: 'Insights',
+    partners: 'Technologies',
+    about: 'About',
+    contact: 'Contact',
+    company: 'Company',
+    legal: 'Legal',
+    allServices: 'All services',
+    allSolutions: 'All solutions',
+    allCases: 'All work',
+    crumbs: 'Breadcrumb',
+    related: 'Related services',
+    faq: 'Common questions',
+    servicesFor: 'Services',
+    delivered: 'What we delivered',
+    visit: 'Visit the site',
+    nextCase: 'Next project',
+    updated: 'Last updated',
+    compareUs: 'LUBB',
+    sector: 'Sector',
+    market: 'Market',
+  },
+};

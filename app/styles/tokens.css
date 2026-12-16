@@ -1,0 +1,82 @@
+/* LUBB design tokens — "The Lit Core". DESIGN.md at the project root explains every role.
+   Primitives first (never used directly in page CSS where a role exists), then roles. */
+
+:root {
+  /* ---------- primitives ---------- */
+  /* charcoal: the ground. 1000 is the page, 950 the section ground, the rest are raised layers and lines */
+  --n-1000: #0f0f10; --n-950: #111112; --n-900: #18171a; --n-850: #201e21; --n-800: #2a282b; --n-700: #3a3639;
+  /* petrol teal: depth, glow, system state */
+  --c-950: #0d1d22; --c-900: #12303a; --c-800: #1b4c58; --c-act: #4fb0c0; --c-soft: #9fd5de;
+  /* burgundy: warm depth in grounds */
+  --w-950: #1c0f13; --w-900: #2e1419; --w-800: #4e242d; --w-700: #713b46;
+  /* gold: small marks and numbers */
+  --gold-500: #c9a466; --gold-300: #e3b36d;
+  /* cream: reading ink */
+  --cream-50: #faf7f1; --cream-100: #f4efe8;
+  /* warm light: burgundy's rose and gold's apricot, only ever as the gradient pair */
+  --warm-a: #e07b8f; --warm-b: #e8a76a;
+
+  /* ---------- roles ---------- */
+  --page: var(--n-1000);          /* body and most section grounds */
+  --bg: var(--n-950);             /* grounds that fade into petrol or burgundy */
+  --surface: var(--n-900);        /* raised: chat bars, inner panels */
+  --elevated: var(--n-850);       /* windows, bubbles from the other side */
+  --line: var(--n-800);           /* hairlines, row rules */
+  --line-strong: var(--n-700);    /* control outlines at rest */
+  --ink: var(--cream-100);        /* text */
+  --ink-soft: #d9d2ca;            /* secondary text lifted on hover */
+  --muted: #a9a29b;               /* secondary text on charcoal (7.6:1 on --page) */
+  --muted-cool: #b3b9b8;          /* secondary text on petrol grounds */
+  --num: var(--gold-500);         /* small numbers and column heads */
+  --emph: var(--warm-a);
+  --g-warm: linear-gradient(90deg, var(--warm-a), var(--warm-b));
+  --on-warm: var(--n-950);        /* text on the warm gradient (6.65:1 on rose) */
+  --glass: color-mix(in srgb, var(--n-900) 82%, transparent);
+  --focus: var(--c-act);
+  --err: #ff7a6e;
+  --field-bg: #141315; --field-line: #7a736d; --field-line-hover: #a9a29b; --placeholder: #8c857e;
+
+  /* ---------- type ---------- */
+  --font-text: var(--font-t-sans), system-ui, sans-serif;     /* Thmanyah Sans: everything but accents */
+  --font-display: var(--font-t-serif), Georgia, serif;        /* Thmanyah Serif Display: the accent word, numbers */
+  --t-display: clamp(58px, 7.4vw, 132px);   /* the one page headline */
+  --t-h2: clamp(34px, 4.6vw, 76px);         /* section headings */
+  --t-h2-xl: clamp(64px, 9vw, 168px);       /* a one-word section title */
+  --t-row: clamp(26px, 2.7vw, 46px);        /* titles in index rows */
+  --t-lead: clamp(19px, 1.5vw, 23px);       /* the paragraph under a heading */
+  --t-body: 18px;
+  --t-small: 16px;
+  --t-label: 15px;
+  --t-micro: 13px;
+
+  /* ---------- space and layout ---------- */
+  --gut: clamp(20px, 4.4vw, 72px);          /* page side margin */
+  --gutter: 24px;                           /* grid column gap; plain px per breakpoint (below) */
+  --nav-h: 76px;
+  --sec-pad: clamp(96px, 13vh, 150px);
+  --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* ---------- shape ---------- */
+  --r-xs: 6px;      /* tags inside a mock, bar ends */
+  --r-sm: 10px;     /* controls: buttons, fields, thumbnails */
+  --r-md: 14px;     /* rows, bubbles */
+  --r-lg: 20px;     /* panels, cards, windows */
+  --r-pill: 999px;
+
+  /* ---------- motion ---------- */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --t-fast: .2s; --t-med: .35s; --t-slow: .6s;
+
+  /* ---------- kit bridge: names the taste-skill moments read (public/assets); never use these in page CSS ---------- */
+  --ground-bg: var(--n-850);
+  --display-weight: 900;
+  --display-tracking: 0;
+}
+
+html[dir="rtl"] { --fwd: -1; --g-warm: linear-gradient(270deg, var(--warm-a), var(--warm-b)); }
+html[dir="ltr"] { --fwd: 1; }
+
+@media (min-width: 768px) { :root { --gutter: 32px; } }
+@media (min-width: 1200px) { :root { --gutter: 48px; } }
+@media (max-width: 900px) { :root { --nav-h: 68px; } }
+@media (max-width: 640px) { :root { --t-body: 17px; --sec-pad: 64px; } }

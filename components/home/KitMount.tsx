@@ -18,9 +18,6 @@ export function GridPulse() {
     let cancelled = false;
     (async () => {
       try {
-        // Palette compare: ?palette=emerald switches the cool lead (B); anything else keeps petrol (A).
-        const pick = new URLSearchParams(window.location.search).get('palette');
-        if (pick === 'emerald') document.documentElement.dataset.palette = 'emerald';
         const css = getComputedStyle(document.documentElement);
         const tok = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
         const mod = (await import(/* webpackIgnore: true */ FX_URL)) as FxModule;
