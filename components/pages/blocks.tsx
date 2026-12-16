@@ -11,7 +11,7 @@ import { CHROME } from '@/lib/site/chrome';
 import { href } from '@/lib/site/routes';
 import { waHref } from '@/lib/site/contact';
 import { WaButton } from '@/components/site/WhatsAppIcon';
-import type { Faq as FaqT, Group, Heading, Hero as HeroT, Item, Lang } from '@/lib/site/types';
+import type { Faq as FaqT, Group, Guide as GuideT, Heading, Hero as HeroT, Item, Lang } from '@/lib/site/types';
 
 /** The forward arrow for the page's reading direction. */
 export function Fwd({ lang }: { lang: Lang }) {
@@ -232,6 +232,30 @@ export function Stack({ h, items, groups, id }: { h: Heading; items?: string[]; 
                 ))}
               </ul>
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Long-form answers: a question-like title and its paragraphs, two columns on wide screens. */
+export function GuideBlock({ g, id = 'guide' }: { g: GuideT; id?: string }) {
+  return (
+    <section className="sec" id={id} aria-labelledby={`${id}-h`}>
+      <div className="wrap">
+        <div className="sec__head">
+          <H h={g.h2} id={`${id}-h`} />
+          {g.lead ? <p className="lead">{g.lead}</p> : null}
+        </div>
+        <div className="guide">
+          {g.items.map((it, i) => (
+            <article key={i} className="guide__a">
+              <h3>{it.title}</h3>
+              {it.text.map((t, j) => (
+                <p key={j}>{t}</p>
+              ))}
+            </article>
           ))}
         </div>
       </div>

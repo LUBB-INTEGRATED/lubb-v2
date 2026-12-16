@@ -23,7 +23,7 @@ import {
   SOLUTIONS_HUB,
 } from '@/lib/site/content';
 import type { Heading, Lang, LegalPage, ServiceId, SolutionId } from '@/lib/site/types';
-import { Cards, Crumbs, FaqBlock, Groups, H, LinkRows, PageHero, Rows, Shell, Stack, Statement, Fwd, type LinkRow } from './blocks';
+import { Cards, Crumbs, FaqBlock, GuideBlock, Groups, H, LinkRows, PageHero, Rows, Shell, Stack, Statement, Fwd, type LinkRow } from './blocks';
 
 const svcTitle = (lang: Lang, id: ServiceId) => HOME_COPY[lang].services.items.find((s) => s.id === id)!;
 
@@ -49,6 +49,8 @@ export function ServicesHubView({ lang }: { lang: Lang }) {
       <LinkRows lang={lang} id="list" items={serviceRows(lang, HOME_COPY[lang].services.items.map((s) => s.id))} />
       <Rows lang={lang} id="method" h={p.method.h2} items={p.method.steps} />
       {p.compare ? <Compare lang={lang} h={p.compare.h2} cols={p.compare.cols} rows={p.compare.rows} /> : null}
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
+      {p.faq ? <FaqBlock h={p.faq.h2} items={p.faq.items} /> : null}
       <Close lang={lang} close={p.close} />
     </Shell>
   );
@@ -117,6 +119,7 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
         <Groups id="groups" h={p.groups.h2} items={p.groups.items} stack={p.stack ? { title: p.stack.h2.text, items: p.stack.items } : undefined} />
       ) : null}
       {p.stack && !p.groups ? <Stack id="stack" h={p.stack.h2} items={p.stack.items} /> : null}
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
       {work.length ? <LinkRows lang={lang} id="work" h={{ text: t.workIn }} items={work} /> : null}
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
       <LinkRows lang={lang} id="related" h={{ text: t.related }} items={serviceRows(lang, p.related)} />
@@ -221,6 +224,8 @@ export function SolutionsHubView({ lang }: { lang: Lang }) {
       <LinkRows lang={lang} id="list" items={rows} />
       <Rows lang={lang} id="method" h={p.method.h2} items={p.method.steps} />
       {p.compare ? <Compare lang={lang} h={p.compare.h2} cols={p.compare.cols} rows={p.compare.rows} /> : null}
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
+      {p.faq ? <FaqBlock h={p.faq.h2} items={p.faq.items} /> : null}
       <Close lang={lang} close={p.close} />
     </Shell>
   );
@@ -243,6 +248,7 @@ export function SolutionView({ lang, id }: { lang: Lang; id: SolutionId }) {
       <LinkRows lang={lang} id="services" h={p.services.h2} items={serviceRows(lang, p.services.items.map((s) => s.id), why)} />
       <Rows lang={lang} id="path" h={p.path.h2} items={p.path.steps} />
       {p.stack ? <Stack id="stack" h={p.stack.h2} groups={p.stack.groups} /> : null}
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
       <Close lang={lang} close={p.close} topic={p.name} />
     </Shell>
@@ -292,6 +298,8 @@ export function CaseHubView({ lang }: { lang: Lang }) {
           </ol>
         </div>
       </section>
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
+      {p.faq ? <FaqBlock h={p.faq.h2} items={p.faq.items} /> : null}
       <Close lang={lang} close={p.close} />
     </Shell>
   );
@@ -412,6 +420,8 @@ export function AboutView({ lang }: { lang: Lang }) {
       <Cards lang={lang} id="values" h={p.values.h2} items={p.values.items} cols={p.values.items.length === 4 ? 2 : 3} />
       <Statement id="model" h={p.model.h2} text={p.model.text} tone="petrol" />
       <Cards lang={lang} id="markets" h={p.markets.h2} items={p.markets.items} cols={2} />
+      {p.guide ? <GuideBlock g={p.guide} /> : null}
+      {p.faq ? <FaqBlock h={p.faq.h2} items={p.faq.items} /> : null}
       <Close lang={lang} close={p.close} />
     </Shell>
   );
@@ -426,6 +436,7 @@ export function PartnersView({ lang }: { lang: Lang }) {
       <Statement id="why" h={p.why.h2} text={p.why.text} tone="petrol" />
       <Stack id="groups" h={p.groups.h2} groups={p.groups.items} />
       <Cards lang={lang} id="benefit" h={p.benefit.h2} items={p.benefit.items} cols={p.benefit.items.length === 4 ? 2 : 3} />
+      {p.faq ? <FaqBlock h={p.faq.h2} items={p.faq.items} /> : null}
       <Close lang={lang} close={p.close} />
     </Shell>
   );

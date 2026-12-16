@@ -17,6 +17,10 @@ export type Group = { title: string; text?: string; items: string[] };
 
 export type Meta = { title: string; description: string };
 
+/** Long-form answers to the questions buyers research before they call: each item is a question-like title and
+ * one or two paragraphs. Read by people, Google and AI search, so each paragraph must stand on its own. */
+export type Guide = { h2: Heading; lead?: string; items: { title: string; text: string[] }[] };
+
 export type Hero = {
   h1: Heading;
   lead: string;
@@ -41,6 +45,7 @@ export type ServicePage = {
   groups?: { h2: Heading; items: Group[] };
   /** optional tools / stack names, plain text */
   stack?: { h2: Heading; items: string[] };
+  guide?: Guide;
   faq: { h2: Heading; items: Faq[] };
   /** related service ids, 2–3 */
   related: ServiceId[];
@@ -61,6 +66,7 @@ export type SolutionPage = {
   path: { h2: Heading; steps: Item[] };
   /** optional plain-text platform / integration names */
   stack?: { h2: Heading; groups: Group[] };
+  guide?: Guide;
   faq: { h2: Heading; items: Faq[] };
   close: { h2: Heading; text: string };
 };
@@ -72,6 +78,8 @@ export type HubPage = {
   method: { h2: Heading; steps: Item[] };
   /** optional comparison: LUBB vs the usual setup */
   compare?: { h2: Heading; cols: [string, string]; rows: [string, string, string][] };
+  guide?: Guide;
+  faq?: { h2: Heading; items: Faq[] };
   close: { h2: Heading; text: string };
 };
 
@@ -96,6 +104,8 @@ export type AboutPage = {
   values: { h2: Heading; items: Item[] };
   model: { h2: Heading; text: string };
   markets: { h2: Heading; items: Item[] };
+  guide?: Guide;
+  faq?: { h2: Heading; items: Faq[] };
   close: { h2: Heading; text: string };
 };
 
@@ -113,6 +123,7 @@ export type PartnersPage = {
   why: { h2: Heading; text: string };
   groups: { h2: Heading; items: Group[] };
   benefit: { h2: Heading; items: Item[] };
+  faq?: { h2: Heading; items: Faq[] };
   close: { h2: Heading; text: string };
 };
 
@@ -124,4 +135,4 @@ export type LegalPage = {
   sections: { h2: string; body: string[] }[];
 };
 
-export type CaseHub = { meta: Meta; hero: Hero; close: { h2: Heading; text: string } };
+export type CaseHub = { meta: Meta; hero: Hero; guide?: Guide; faq?: { h2: Heading; items: Faq[] }; close: { h2: Heading; text: string } };

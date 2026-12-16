@@ -236,3 +236,12 @@ html[lang="en"] .legal__h1 { letter-spacing: -0.03em; line-height: 1.05; }
 .pk__plans .groups__g h4 { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.4; font-weight: 700; margin-bottom: 8px; }
 @media (max-width: 900px) { .rows--pk .rows__row { grid-template-columns: 1fr; gap: 8px; } .pk__ask { justify-self: start; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Guide: long-form answers in two columns, each a question-like heading and its paragraphs */
+.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vh, 44px) var(--gutter); }
+.guide__a { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.guide__a h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 700; line-height: 1.45; margin-bottom: 10px; text-wrap: balance; }
+html[lang="en"] .guide__a h3 { line-height: 1.25; }
+.guide__a p { font-size: var(--t-small); line-height: 1.85; color: var(--muted); max-width: 40em; text-wrap: pretty; }
+.guide__a p + p { margin-top: 10px; }
+@media (max-width: 800px) { .guide { grid-template-columns: 1fr; } }
