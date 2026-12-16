@@ -129,11 +129,11 @@ const ar: HomeCopy = {
     h2: 'من أول رسالة إلى عرض مكتوب',
     steps: [
       { title: 'رد خلال ٤ ساعات عمل', text: 'تكتب لنا على واتساب أو من النموذج ما الذي يعطّل عملك، ونرد خلال ٤ ساعات عمل لنحدد موعد الجلسة.' },
-      { title: 'جلسة معمارية خلال ٤٨ ساعة', text: 'نجلس معك لنفهم أنظمتك الحالية وما يربط بينها، ونرسم معك المنظومة التي تحتاجها.' },
+      { title: 'جلسة تخطيط خلال ٤٨ ساعة', text: 'نجلس معك لنفهم أنظمتك الحالية وما يربط بينها، ونرسم معك المنظومة التي تحتاجها.' },
       { title: 'عرض مكتوب خلال ٥ أيام', text: 'تستلم خطة المنظومة بأجزائها ومراحلها وتكلفتها، ثم تقرر.' },
     ],
     v1: { title: 'طلب جلسة جديد', msg: 'وصلنا طلبك. سنرد عليك خلال ٤ ساعات عمل لنحدد موعد الجلسة.', time: '١٠:١٢ ص', status: 'تم الاستلام' },
-    v2: { title: 'الجلسة المعمارية', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'], slots: ['١٠:٠٠ ص', '١١:٣٠ ص', '٢:٠٠ م'], picked: 'موعدك' },
+    v2: { title: 'جلسة التخطيط', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'], slots: ['١٠:٠٠ ص', '١١:٣٠ ص', '٢:٠٠ م'], picked: 'موعدك' },
     v3: { title: 'خطة المنظومة', parts: ['الموقع والمنصات', 'نظام ERP', 'الأتمتة والربط', 'المراحل والجدول الزمني', 'التكلفة'] },
   },
   assistant: {
@@ -251,11 +251,11 @@ const en: HomeCopy = {
     h2: 'From first message to a written proposal',
     steps: [
       { title: 'A reply within 4 business hours', text: 'Tell us on WhatsApp or through the form what is slowing your business down, and we reply within 4 business hours to set the session.' },
-      { title: 'An architecture session within 48 hours', text: 'We sit with you to understand your current systems and what connects them, and map the system you need.' },
+      { title: 'A planning session within 48 hours', text: 'We sit with you to understand your current systems and what connects them, and map the system you need.' },
       { title: 'A written proposal within 5 days', text: 'You receive the plan for your system, its parts, phases and cost, and then you decide.' },
     ],
     v1: { title: 'New session request', msg: 'We have your request. We will reply within 4 business hours to set the session.', time: '10:12 AM', status: 'Received' },
-    v2: { title: 'Architecture session', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], slots: ['10:00 AM', '11:30 AM', '2:00 PM'], picked: 'Your slot' },
+    v2: { title: 'Planning session', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], slots: ['10:00 AM', '11:30 AM', '2:00 PM'], picked: 'Your slot' },
     v3: { title: 'System plan', parts: ['Website and platforms', 'ERP system', 'Automation and integration', 'Phases and timeline', 'Cost'] },
   },
   assistant: {

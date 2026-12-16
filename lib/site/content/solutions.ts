@@ -11,49 +11,49 @@ const scaleUpsAr: SolutionPage = {
   id: 'scale-ups',
   slug: 'scale-ups',
   meta: {
-    title: 'حلول الشركات الناهضة | لُبّ المتكاملة',
+    title: 'نظام ERP وأتمتة للشركات النامية | لُبّ المتكاملة',
     description:
-      'لشركات من ١٠–٥٠ موظفاً تدير عملياتها على الإكسيل والواتساب: فريق واحد يبني نظامك الأساسي وأتمتتك وموقعك وهويتك، ويشغّلها معك بعد الإطلاق بمسؤولية واحدة.',
+      'فريقك يلاحق الطلبات في واتساب وينسخ الأرقام بين ملفات Excel؟ نبني لشركتك نظام ERP والأتمتة والموقع والهوية بفريق واحد في الرياض، ونشغّلها معك بعد الإطلاق.',
   },
   name: 'الشركات الناهضة',
-  who: 'شركات من ١٠–٥٠ موظفاً تدير عملياتها على الإكسيل والواتساب.',
+  who: 'شركات من ١٠–٥٠ موظفاً تدير عملياتها بين Excel وواتساب.',
   hero: {
-    h1: { text: 'شركتك تنمو. أنظمتها يجب أن تنمو معها', acc: 'أنظمتها' },
-    lead: 'حين يتجاوز فريقك عشرة موظفين، لا يعود الإكسيل والواتساب كافيين. نبني لك النظام والموقع والهوية التي تحتاجها المرحلة القادمة، بفريق واحد ومسؤولية واحدة.',
+    h1: { text: 'نظام واحد يكبر مع شركتك', acc: 'يكبر مع شركتك' },
+    lead: 'الطلبات في محادثات واتساب، والأرقام في ملفات Excel، وكل فاتورة تأخذ من وقت فريقك. لُبّ فريق واحد في الرياض يبني نظامك وأتمتتك وموقعك وهويتك، ويربطها ببعض، ويشغّلها معك بعد الإطلاق.',
     secondary: { label: 'التحديات التي نحلها', href: '#challenges' },
   },
   challenges: {
-    h2: { text: 'تحديات الشركة في مرحلة النمو', acc: 'مرحلة النمو' },
+    h2: { text: 'أين يتعطّل النمو في شركتك', acc: 'يتعطّل النمو' },
     items: [
-      { title: 'العمليات على الإكسيل والواتساب', text: 'الطلبات في المحادثات، والأرقام في ملفات متفرقة، ولا أحد يرى الصورة كاملة.' },
-      { title: 'فواتير تُصدر يدوياً', text: 'كل فاتورة تأخذ وقتاً، والفوترة الإلكترونية من زاتكا تحتاج نظاماً مبنياً لها.' },
-      { title: 'تسويق بلا خطة', text: 'منشورات متقطعة وحملات لا تعرف أي منها جلب عميلاً فعلاً.' },
-      { title: 'هوية أصغر من الشركة', text: 'شعار وموقع من أيام البداية لا يقنعان عميلاً أكبر منك.' },
+      { title: 'الطلب ضاع في محادثة واتساب', text: 'عميل يسأل عن طلبه، وفريقك يقلّب المحادثات والملفات ليعرف أين وصل. الأرقام متفرقة، ولا أحد يرى الصورة كاملة.' },
+      { title: 'كل فاتورة تُكتب يدوياً', text: 'إصدار الفاتورة يأخذ وقتاً كل مرة، والفوترة الإلكترونية من زاتكا تحتاج نظاماً مبنياً لها، لا قالب Excel.' },
+      { title: 'تصرف على التسويق ولا تعرف ما الذي نجح', text: 'منشورات متقطعة وحملات لا تعرف أيها جلب عميلاً فعلاً.' },
+      { title: 'هوية أصغر من الشركة', text: 'شعار وموقع من أيام البداية، لا يقنعان عميلاً أكبر منك حين يبحث عنك.' },
       { title: 'كل طلب جديد يعني عملاً يدوياً أكثر', text: 'العمل اليدوي يكبر مع المبيعات، فتزيد التكلفة قبل أن يزيد الربح.' },
     ],
   },
   answer: {
     h2: { text: 'منظومة واحدة بدل حلول متفرقة', acc: 'منظومة واحدة' },
-    text: 'نبدأ من عملياتك لا من الشاشات. نرسم كيف تتحرك الطلبات والفواتير والمخزون اليوم، ثم نبني نظاماً أساسياً يجمعها، ونربطه بموقعك وقنواتك، ونعطي الشركة هوية وتسويقاً بحجم طموحها. كل ذلك بفريق واحد يعرف كيف تتصل الأجزاء ببعض.',
+    text: 'نبدأ من طريقة عملك لا من الشاشات. نرسم معك كيف تتحرك الطلبات والفواتير والمخزون اليوم، ثم نبني نظاماً أساسياً يجمعها، ونربطه بموقعك وواتساب، ونعطي الشركة هوية وتسويقاً بحجم طموحها. بدل مبرمج ومصمم ووكالة لا يعرف أحدهم ما يفعله الآخر، فريق واحد يبني الأجزاء ويربطها ويتحمّل مسؤوليتها.',
   },
   services: {
     h2: { text: 'الخدمات التي تحتاجها هذه المرحلة', acc: 'الخدمات' },
     items: [
       { id: 'erp', why: 'نظام ERP أساسي يجمع المبيعات والمخزون والفواتير في مكان واحد، مع مراعاة متطلبات الفوترة الإلكترونية.' },
-      { id: 'automation', why: 'نربط الواتساب والنماذج والنظام ببعض، فتتحرك الطلبات والموافقات دون نسخ ولصق.' },
-      { id: 'web', why: 'موقع يشرح ما تقدمه بوضوح، ويحوّل الزائر إلى محادثة على الواتساب أو طلب عرض سعر.' },
+      { id: 'automation', why: 'نربط واتساب والنماذج والنظام ببعض، فتتحرك الطلبات والموافقات دون نسخ ولصق.' },
+      { id: 'web', why: 'موقع يشرح ما تقدمه بوضوح، ويحوّل الزائر إلى محادثة على واتساب أو طلب عرض سعر.' },
       { id: 'brand', why: 'هوية بصرية متماسكة تُظهر الشركة بحجمها الحقيقي أمام العملاء الكبار.' },
       { id: 'marketing', why: 'خطة محتوى وحملات قابلة للقياس، تعرف منها أي قناة تجلب عملاء فعلاً.' },
     ],
   },
   path: {
-    h2: { text: 'مسار النضج الرقمي لشركتك', acc: 'النضج الرقمي' },
+    h2: { text: 'من أول محادثة إلى نظام يعمل', acc: 'نظام يعمل' },
     steps: [
-      { title: 'تشخيص العمليات', text: 'جلسة معمارية نفهم فيها كيف تعمل الشركة اليوم، وأين يضيع الوقت والبيانات.' },
-      { title: 'الأساس التشغيلي', text: 'نظام أساسي للمبيعات والمخزون والفواتير يحل محل ملفات الإكسيل.' },
-      { title: 'الربط والأتمتة', text: 'نربط النظام بالموقع والواتساب، ونؤتمت المهام التي تتكرر كل يوم.' },
+      { title: 'تشخيص العمليات', text: 'تكتب لنا على واتساب ما الذي يعطّلك، ثم نعقد جلسة تخطيط نفهم فيها كيف تعمل الشركة اليوم وأين يضيع الوقت والبيانات. بعدها تستلم عرضاً مكتوباً خلال ٥ أيام عمل.' },
+      { title: 'الأساس التشغيلي', text: 'نظام واحد للمبيعات والمخزون والفواتير يحل محل ملفات Excel، وننقل إليه بياناتك بعد ترتيبها ومراجعتها معك.' },
+      { title: 'الربط والأتمتة', text: 'نربط النظام بالموقع وواتساب، ونؤتمت المهام التي تتكرر كل يوم.' },
       { title: 'الهوية والحضور الرقمي', text: 'هوية وموقع يعكسان حجم الشركة الحقيقي ويقنعان عملاء أكبر.' },
-      { title: 'التشغيل والنمو', text: 'نشغّل المنظومة معك بعد الإطلاق، ونضيف التسويق حين يكون الأساس جاهزاً.' },
+      { title: 'التشغيل والنمو', text: 'يبقى الفريق نفسه معك بعد الإطلاق، يشغّل المنظومة ويطوّرها، ونضيف التسويق حين يكون الأساس جاهزاً.' },
     ],
   },
   faq: {
@@ -61,7 +61,7 @@ const scaleUpsAr: SolutionPage = {
     items: [
       {
         q: 'هل شركتنا صغيرة على نظام ERP؟',
-        a: 'ليس بالضرورة. إذا كان فريقك يدخل البيانات نفسها في أكثر من ملف، أو يبحث عن الطلبات في محادثات الواتساب، فأنت تحتاج نظاماً أساسياً. نبدأ بما تحتاجه الآن ونترك المجال للتوسع.',
+        a: 'ليس بالضرورة. إذا كان فريقك يدخل البيانات نفسها في أكثر من ملف، أو يبحث عن الطلبات في محادثات واتساب، فأنت تحتاج نظاماً أساسياً. نبدأ بما تحتاجه الآن ونترك المجال للتوسع.',
       },
       {
         q: 'هل يجب أن ننفذ كل الخدمات معاً؟',
@@ -69,25 +69,29 @@ const scaleUpsAr: SolutionPage = {
       },
       {
         q: 'كم تستغرق المرحلة الأولى؟',
-        a: 'يتحدد ذلك بعد الجلسة المعمارية. تستلم خلال ٥ أيام عمل عرضاً مكتوباً فيه المراحل والجدول الزمني لكل مرحلة.',
+        a: 'يتحدد ذلك بعد جلسة التخطيط. تستلم خلال ٥ أيام عمل عرضاً مكتوباً فيه المراحل والجدول الزمني لكل مرحلة.',
       },
       {
         q: 'ماذا عن الفوترة الإلكترونية وزاتكا؟',
         a: 'نبني نظام الفواتير مع مراعاة متطلبات الفوترة الإلكترونية من هيئة الزكاة والضريبة والجمارك، ونراجع معك ما ينطبق على منشأتك.',
       },
       {
-        q: 'ماذا يحدث لبياناتنا الحالية في الإكسيل؟',
+        q: 'ماذا يحدث لبياناتنا الحالية في Excel؟',
         a: 'ننقلها إلى النظام الجديد بعد تنظيفها وترتيبها، ونراجعها معك قبل أن يبدأ فريقك العمل عليه.',
       },
       {
         q: 'من نتواصل معه بعد الإطلاق؟',
         a: 'الفريق نفسه الذي بنى المنظومة. جهة واحدة مسؤولة عن الموقع والنظام والأتمتة، فلا تحتاج أن تبحث عن المورد المسؤول عن كل مشكلة.',
       },
+      {
+        q: 'كيف نبدأ؟ وهل تسألون عن الميزانية أولاً؟',
+        a: 'اكتب لنا على واتساب ما الذي يعطّل عملك، ونرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط خلال ٤٨ ساعة. لا نسأل عن الميزانية قبل الجلسة، وتستلم بعدها عرضاً مكتوباً بالمراحل والتكلفة خلال ٥ أيام عمل.',
+      },
     ],
   },
   close: {
-    h2: { text: 'ابدأ بجلسة معمارية لشركتك', acc: 'جلسة معمارية' },
-    text: 'نجلس معك لنفهم عملياتك الحالية، ونرسم المنظومة التي تحتاجها المرحلة القادمة. نرد خلال ٤ ساعات عمل.',
+    h2: { text: 'أخبرنا على واتساب ما الذي يبطئ شركتك', acc: 'واتساب' },
+    text: 'اكتب لنا ما الذي يأخذ وقت فريقك اليوم. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نفهم فيها عملياتك، ونرسم معك المنظومة التي تحتاجها المرحلة القادمة.',
   },
 };
 
@@ -95,30 +99,30 @@ const scaleUpsEn: SolutionPage = {
   id: 'scale-ups',
   slug: 'scale-ups',
   meta: {
-    title: 'Solutions for scale-ups | LUBB Integrated',
+    title: 'ERP and automation for growing companies | LUBB Integrated',
     description:
-      'For companies of 10–50 staff running on Excel and WhatsApp: one team builds your core system, automation, website and brand, then runs them with you.',
+      'Chasing orders in WhatsApp and copying figures between Excel files? One team in Riyadh builds your ERP, automation, website and brand, and runs them with you.',
   },
   name: 'Scale-ups',
   who: 'Companies of 10–50 staff that run operations on Excel and WhatsApp.',
   hero: {
-    h1: { text: 'Your company is growing. Its systems should grow too.', acc: 'systems' },
-    lead: 'Past ten people, Excel and WhatsApp stop being enough. We build the system, website and brand your next stage needs, with one team and one point of accountability.',
+    h1: { text: 'One system that grows with your company', acc: 'grows with your company' },
+    lead: 'Orders sit in WhatsApp chats, figures sit in Excel files, and every invoice eats into your team’s day. LUBB is one team in Riyadh that builds your system, automation, website and brand, connects them, and runs them with you after launch.',
     secondary: { label: 'The problems we solve', href: '#challenges' },
   },
   challenges: {
-    h2: { text: 'What gets in the way of growth', acc: 'growth' },
+    h2: { text: 'Where growth gets stuck', acc: 'stuck' },
     items: [
-      { title: 'Operations on Excel and WhatsApp', text: 'Orders live in chats, figures live in scattered files, and nobody sees the whole picture.' },
-      { title: 'Invoices issued by hand', text: 'Every invoice takes time, and ZATCA e-invoicing needs a system built for it.' },
-      { title: 'Marketing without a plan', text: 'Posts come and go, and no one can say which campaign brought in a customer.' },
-      { title: 'A brand smaller than the company', text: 'A logo and website from the early days do not convince a larger client.' },
+      { title: 'The order got lost in a WhatsApp chat', text: 'A customer asks where their order is, and your team scrolls through chats and files to find out. The figures are scattered and nobody sees the whole picture.' },
+      { title: 'Every invoice is typed by hand', text: 'Each invoice takes time, and ZATCA e-invoicing needs a system built for it, not an Excel template.' },
+      { title: 'Spending on marketing without knowing what works', text: 'Posts come and go, and no one can say which campaign actually brought in a customer.' },
+      { title: 'A brand smaller than the company', text: 'A logo and website from the early days do not convince a larger client who looks you up.' },
       { title: 'More orders, more manual work', text: 'Manual work grows with sales, so costs rise before profit does.' },
     ],
   },
   answer: {
     h2: { text: 'One system instead of scattered fixes', acc: 'One system' },
-    text: 'We start with how you operate, not with screens. We map how orders, invoices and stock move today, build a core system that holds them, connect it to your website and channels, and give the company a brand and marketing that match its ambition. One team that knows how every part connects.',
+    text: 'We start with how you operate, not with screens. We map how orders, invoices and stock move today, build a core system that holds them, connect it to your website and WhatsApp, and give the company a brand and marketing that match its ambition. Instead of a developer, a designer and an agency who never talk to each other, one team builds the parts, connects them and answers for them.',
   },
   services: {
     h2: { text: 'The services this stage needs', acc: 'services' },
@@ -131,13 +135,13 @@ const scaleUpsEn: SolutionPage = {
     ],
   },
   path: {
-    h2: { text: 'Your path to a digital operation', acc: 'digital operation' },
+    h2: { text: 'From first chat to a running system', acc: 'running system' },
     steps: [
-      { title: 'Diagnose operations', text: 'An architecture session to understand how the company works today and where time and data get lost.' },
-      { title: 'Core system', text: 'One system for sales, stock and invoices that replaces the spreadsheets.' },
+      { title: 'Diagnose operations', text: 'You tell us on WhatsApp what is slowing you down, then we hold a planning session to understand how the company works today and where time and data get lost. You receive a written proposal within 5 working days.' },
+      { title: 'Core system', text: 'One system for sales, stock and invoices that replaces the spreadsheets, with your data cleaned up, moved across and checked with you.' },
       { title: 'Connect and automate', text: 'We connect the system to your website and WhatsApp and automate the tasks that repeat every day.' },
       { title: 'Brand and presence', text: 'A brand and website that reflect the company’s real size and convince larger clients.' },
-      { title: 'Run and grow', text: 'We run the system with you after launch and add marketing once the foundation is ready.' },
+      { title: 'Run and grow', text: 'The same team stays with you after launch to run and develop the system, and we add marketing once the foundation is ready.' },
     ],
   },
   faq: {
@@ -153,7 +157,7 @@ const scaleUpsEn: SolutionPage = {
       },
       {
         q: 'How long does the first phase take?',
-        a: 'That is set after the architecture session. Within 5 working days you receive a written proposal with the phases and a timeline for each.',
+        a: 'That is set after the planning session. Within 5 working days you receive a written proposal with the phases and a timeline for each.',
       },
       {
         q: 'What about ZATCA e-invoicing?',
@@ -167,11 +171,15 @@ const scaleUpsEn: SolutionPage = {
         q: 'Who do we call after launch?',
         a: 'The same team that built the system. One party is responsible for the website, the system and the automation, so you never have to work out which vendor owns a problem.',
       },
+      {
+        q: 'How do we start? Do you need a budget first?',
+        a: 'Message us on WhatsApp with what is slowing your business down. We reply within 4 business hours to set a planning session within 48 hours. We do not ask for a budget before the session, and within 5 working days you receive a written proposal with the phases and cost.',
+      },
     ],
   },
   close: {
-    h2: { text: 'Start with an architecture session for your company', acc: 'architecture session' },
-    text: 'We sit with you to understand how you operate today and map the system your next stage needs. We reply within 4 business hours.',
+    h2: { text: 'Tell us on WhatsApp what is slowing your company down', acc: 'WhatsApp' },
+    text: 'Tell us what takes up your team’s time today. We reply within 4 business hours to set a planning session, where we look at how you operate and map the system your next stage needs.',
   },
 };
 
@@ -181,49 +189,49 @@ const ecommerceAr: SolutionPage = {
   id: 'ecommerce',
   slug: 'ecommerce',
   meta: {
-    title: 'حلول التجارة الإلكترونية | لُبّ المتكاملة',
+    title: 'ربط متجر سلة وزد بالمخزون والمحاسبة | لُبّ المتكاملة',
     description:
-      'لمتاجر سلة وزد التي وصلت إلى سقف المنصة: نربط المتجر بالمخزون والمحاسبة والدفع والشحن والفوترة الإلكترونية، وندير الإعلانات على بيانات المتجر الفعلية.',
+      'متجرك على سلة أو زد وفريقك ينقل الطلبات يدوياً إلى المحاسبة والشحن؟ نربط المتجر بالمخزون والمحاسبة والدفع والشحن والفوترة الإلكترونية بفريق واحد في الرياض.',
   },
   name: 'التجارة الإلكترونية',
   who: 'متاجر على سلة وزد وصلت إلى سقف لا تتجاوزه المنصة وحدها.',
   hero: {
-    h1: { text: 'متجرك يحتاج منظومة كاملة، لا منصة فقط', acc: 'منظومة كاملة' },
-    lead: 'المتجر واجهة، وخلفه مخزون وطلبات وشحن وفواتير وإعلانات. نربطها كلها في منظومة واحدة، فيبيع المتجر أكثر دون أن يكبر العمل اليدوي معه.',
+    h1: { text: 'متجر مربوط بالمخزون والمحاسبة والشحن', acc: 'مربوط' },
+    lead: 'الطلب يصل من المتجر، ثم ينسخه فريقك إلى ملف المخزون والمحاسبة وبوابة الشحن، طلباً بعد طلب. نربط المتجر بكل ما خلفه في منظومة واحدة، فيبيع أكثر دون أن يكبر العمل اليدوي معه.',
     secondary: { label: 'التحديات التي نحلها', href: '#challenges' },
   },
   challenges: {
     h2: { text: 'أين يتوقف نمو المتجر', acc: 'نمو المتجر' },
     items: [
-      { title: 'متجر بطيء', text: 'كل ثانية تأخير في التحميل تعني زواراً يغادرون قبل أن يروا المنتج.' },
-      { title: 'أنظمة لا تتحدث مع بعضها', text: 'المتجر في مكان، والمحاسبة في مكان، والشحن في مكان ثالث، وفريقك ينقل البيانات بينها يدوياً.' },
-      { title: 'فواتير وزاتكا', text: 'الفاتورة الإلكترونية يجب أن تخرج مع كل طلب، لا أن تُجهّز في آخر الشهر.' },
-      { title: 'إعلانات لا تتحول إلى طلبات', text: 'ميزانية تُصرف على النقرات، دون ربط واضح بالمبيعات الفعلية في المتجر.' },
-      { title: 'فوضى المخزون والطلبات', text: 'منتجات تُباع وهي نافدة، وطلبات تتأخر لأن أحداً لم يعرف أنها وصلت.' },
+      { title: 'متجر بطيء', text: 'دفعت ثمن وصول الزائر من الإعلان، ثم غادر قبل أن تُحمَّل صفحة المنتج.' },
+      { title: 'أنظمة لا تتحدث مع بعضها', text: 'المتجر في منصة، والمحاسبة في برنامج، والشحن في بوابة ثالثة، وفريقك ينقل كل طلب بينها يدوياً.' },
+      { title: 'فواتير وزاتكا', text: 'الفاتورة الإلكترونية يجب أن تخرج مع كل طلب، لا أن يجهّزها أحد في آخر الشهر.' },
+      { title: 'إعلانات لا تتحول إلى طلبات', text: 'تدفع على النقرات، ولا تعرف أي حملة جلبت طلباً فعلياً في المتجر.' },
+      { title: 'فوضى المخزون والطلبات', text: 'منتج يُباع وهو نافد، وعميل يسأل على واتساب عن طلب لم يعرف أحد أنه وصل.' },
     ],
   },
   answer: {
     h2: { text: 'المتجر والمخزون والمحاسبة في نظام واحد', acc: 'نظام واحد' },
-    text: 'نطوّر متجرك الحالي على سلة أو زد، أو نبني متجراً مخصصاً حين تحتاجه فعلاً. نربطه بنظام للمخزون والمحاسبة، ونصل الدفع والشحن والفوترة الإلكترونية ببعض. ثم ندير الإعلانات والمحتوى على بيانات المتجر نفسه، لا على التخمين.',
+    text: 'نطوّر متجرك الحالي على سلة أو زد، أو نبني متجراً مخصصاً حين تحتاجه فعلاً. نربطه بنظام للمخزون والمحاسبة، ونصل الدفع والشحن والفوترة الإلكترونية ببعض. ثم ندير الإعلانات والمحتوى على بيانات المتجر نفسه، لا على التخمين. فريق واحد يبني المتجر ويربطه ويسوّق له، فلا يرمي أحد المشكلة على غيره.',
   },
   services: {
     h2: { text: 'الخدمات التي يحتاجها متجرك', acc: 'متجرك' },
     items: [
       { id: 'web', why: 'متجر سريع على سلة أو زد أو Shopify، أو متجر مخصص على Next.js حين تتجاوز احتياجاتك قوالب المنصة.' },
       { id: 'erp', why: 'نظام يربط المخزون والطلبات بالمحاسبة، فيعرف فريقك المتوفر والمباع دون جرد يدوي.' },
-      { id: 'automation', why: 'الطلب ينتقل من المتجر إلى شركة الشحن والفاتورة ورسالة العميل على الواتساب تلقائياً.' },
+      { id: 'automation', why: 'الطلب ينتقل من المتجر إلى شركة الشحن والفاتورة ورسالة العميل على واتساب تلقائياً.' },
       { id: 'marketing', why: 'حملات أداء مدفوعة تُقاس بالطلبات الفعلية في المتجر، لا بعدد النقرات.' },
       { id: 'photo', why: 'تصوير منتجات في استوديو داخلي، بصور متسقة تخدم المتجر والإعلانات معاً.' },
     ],
   },
   path: {
-    h2: { text: 'خطوات بناء منظومة المتجر', acc: 'منظومة المتجر' },
+    h2: { text: 'من أول محادثة إلى متجر مربوط بالكامل', acc: 'مربوط بالكامل' },
     steps: [
-      { title: 'مراجعة المتجر', text: 'نراجع السرعة ومسار الشراء والأنظمة المرتبطة، ونحدد أين يتوقف النمو.' },
-      { title: 'قرار المنصة', text: 'نبقى على سلة أو زد ونطوّر المتجر، أو ننتقل إلى متجر مخصص. نشرح السبب في الحالتين.' },
+      { title: 'مراجعة المتجر', text: 'تبدأ برسالة على واتساب، ثم جلسة تخطيط نراجع فيها السرعة ومسار الشراء والأنظمة المرتبطة، ونحدد أين يتوقف النمو.' },
+      { title: 'قرار المنصة', text: 'نبقى على سلة أو زد ونطوّر المتجر، أو ننتقل إلى متجر مخصص. نشرح السبب في الحالتين في العرض المكتوب.' },
       { title: 'الربط', text: 'نصل المتجر بالمخزون والمحاسبة والدفع والشحن والفوترة الإلكترونية.' },
       { title: 'المحتوى والإعلانات', text: 'صور منتجات وحملات أداء مبنية على بيانات المتجر الفعلية.' },
-      { title: 'التشغيل والتحسين', text: 'نتابع الأرقام معك بعد الإطلاق، ونحسّن ما يبطئ البيع.' },
+      { title: 'التشغيل والتحسين', text: 'يتابع الفريق نفسه الأرقام معك بعد الإطلاق، ويحسّن ما يبطئ البيع.' },
     ],
   },
   stack: {
@@ -264,13 +272,17 @@ const ecommerceAr: SolutionPage = {
       },
       {
         q: 'من أين نبدأ؟',
-        a: 'من جلسة معمارية نراجع فيها متجرك وأنظمته الحالية. بعدها تستلم خلال ٥ أيام عمل عرضاً مكتوباً بالخطوات والأولويات.',
+        a: 'برسالة على واتساب تخبرنا فيها عن متجرك وما يعطّله. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها المتجر وأنظمته، وبعدها تستلم خلال ٥ أيام عمل عرضاً مكتوباً بالخطوات والأولويات.',
+      },
+      {
+        q: 'من نتواصل معه بعد الإطلاق؟',
+        a: 'الفريق نفسه الذي بنى المتجر وربطه. جهة واحدة مسؤولة عن المتجر والربط والإعلانات، فلا تتنقل بين مطوّر المتجر ومزوّد النظام ووكالة الإعلانات لتعرف أين المشكلة.',
       },
     ],
   },
   close: {
-    h2: { text: 'ابدأ بمراجعة متجرك', acc: 'متجرك' },
-    text: 'في الجلسة المعمارية نراجع متجرك وطلباتك وأنظمتك، ونحدد أين يتوقف النمو. نرد خلال ٤ ساعات عمل.',
+    h2: { text: 'أخبرنا على واتساب أين يتعثر متجرك', acc: 'واتساب' },
+    text: 'اكتب لنا ما الذي يبطئ متجرك أو يأخذ وقت فريقك. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها متجرك وطلباتك وأنظمتك، ونحدد أين يتوقف النمو.',
   },
 };
 
@@ -278,30 +290,30 @@ const ecommerceEn: SolutionPage = {
   id: 'ecommerce',
   slug: 'ecommerce',
   meta: {
-    title: 'E-commerce solutions | LUBB Integrated',
+    title: 'Salla and Zid store integration | LUBB Integrated',
     description:
-      'For Salla and Zid stores at the platform’s ceiling: we connect the store to stock, accounting, payments, shipping and e-invoicing, and run ads on store data.',
+      'Copying Salla or Zid orders into accounting and shipping by hand? One team in Riyadh connects your store to stock, accounting, payments, shipping and e-invoicing.',
   },
   name: 'E-commerce',
   who: 'Stores on Salla and Zid that have hit a ceiling the platform alone cannot lift.',
   hero: {
-    h1: { text: 'Your store needs a whole system, not just a platform', acc: 'whole system' },
-    lead: 'The store is the front. Behind it sit stock, orders, shipping, invoices and ads. We connect them into one system, so the store sells more without the manual work growing with it.',
+    h1: { text: 'A store connected to stock, accounting and shipping', acc: 'connected' },
+    lead: 'An order comes in, and your team copies it into the stock file, the accounting software and the courier portal, one order at a time. We connect the store to everything behind it as one system, so it sells more without the manual work growing with it.',
     secondary: { label: 'The problems we solve', href: '#challenges' },
   },
   challenges: {
     h2: { text: 'Where store growth stalls', acc: 'store growth' },
     items: [
-      { title: 'A slow store', text: 'Every second of loading time sends visitors away before they see the product.' },
-      { title: 'Systems that do not talk', text: 'The store, the accounting and the shipping each sit apart, and your team moves data between them by hand.' },
-      { title: 'Invoices and ZATCA', text: 'An e-invoice should go out with every order, not be prepared at the end of the month.' },
-      { title: 'Ads that do not turn into orders', text: 'Budget spent on clicks, with no clear link to the sales the store actually makes.' },
-      { title: 'Stock and order chaos', text: 'Products sold while out of stock, and orders delayed because nobody knew they arrived.' },
+      { title: 'A slow store', text: 'You paid to bring the visitor in from an ad, and they left before the product page loaded.' },
+      { title: 'Systems that do not talk', text: 'The store sits on one platform, accounting in another tool and shipping in a third portal, and your team moves every order between them by hand.' },
+      { title: 'Invoices and ZATCA', text: 'An e-invoice should go out with every order, not be put together by someone at the end of the month.' },
+      { title: 'Ads that do not turn into orders', text: 'You pay for clicks, and cannot tell which campaign brought a real order into the store.' },
+      { title: 'Stock and order chaos', text: 'A product sold while out of stock, and a customer asking on WhatsApp about an order nobody knew had arrived.' },
     ],
   },
   answer: {
     h2: { text: 'Store, stock and accounting in one system', acc: 'one system' },
-    text: 'We improve your current Salla or Zid store, or build a custom store when you truly need one. We connect it to a system for stock and accounting, and link payments, shipping and e-invoicing. Then we run ads and content on the store’s own data, not on guesswork.',
+    text: 'We improve your current Salla or Zid store, or build a custom store when you truly need one. We connect it to a system for stock and accounting, and link payments, shipping and e-invoicing. Then we run ads and content on the store’s own data, not on guesswork. One team builds, connects and markets the store, so no one can pass the problem to someone else.',
   },
   services: {
     h2: { text: 'The services your store needs', acc: 'services' },
@@ -314,13 +326,13 @@ const ecommerceEn: SolutionPage = {
     ],
   },
   path: {
-    h2: { text: 'How we build your store system', acc: 'store system' },
+    h2: { text: 'From first chat to a fully connected store', acc: 'fully connected store' },
     steps: [
-      { title: 'Store review', text: 'We review speed, the checkout path and the connected systems, and find where growth stops.' },
-      { title: 'Platform decision', text: 'Stay on Salla or Zid and improve the store, or move to a custom build. We explain the reason either way.' },
+      { title: 'Store review', text: 'It starts with a WhatsApp message, then a planning session where we review speed, the checkout path and the connected systems, and find where growth stops.' },
+      { title: 'Platform decision', text: 'Stay on Salla or Zid and improve the store, or move to a custom build. We explain the reason either way in the written proposal.' },
       { title: 'Integration', text: 'We connect the store to stock, accounting, payments, shipping and e-invoicing.' },
       { title: 'Content and ads', text: 'Product photography and performance campaigns built on the store’s real data.' },
-      { title: 'Run and improve', text: 'We follow the numbers with you after launch and fix what slows down sales.' },
+      { title: 'Run and improve', text: 'The same team follows the numbers with you after launch and fixes what slows down sales.' },
     ],
   },
   stack: {
@@ -361,13 +373,17 @@ const ecommerceEn: SolutionPage = {
       },
       {
         q: 'Where do we start?',
-        a: 'With an architecture session where we review your store and its current systems. Within 5 working days you receive a written proposal with the steps and priorities.',
+        a: 'With a WhatsApp message about your store and what is holding it back. We reply within 4 business hours to set a planning session where we review the store and its systems, and within 5 working days you receive a written proposal with the steps and priorities.',
+      },
+      {
+        q: 'Who do we call after launch?',
+        a: 'The same team that built and connected the store. One party is responsible for the store, the integrations and the ads, so you do not have to chase a store developer, a system vendor and an ad agency to find the problem.',
       },
     ],
   },
   close: {
-    h2: { text: 'Start with a review of your store', acc: 'review' },
-    text: 'In the architecture session we review your store, orders and systems, and find where growth stops. We reply within 4 business hours.',
+    h2: { text: 'Tell us on WhatsApp where your store gets stuck', acc: 'WhatsApp' },
+    text: 'Tell us what is slowing your store down or taking up your team’s time. We reply within 4 business hours to set a planning session where we review your store, orders and systems, and find where growth stops.',
   },
 };
 
@@ -377,30 +393,30 @@ const enterpriseAr: SolutionPage = {
   id: 'enterprise',
   slug: 'enterprise',
   meta: {
-    title: 'حلول الشركات والمنشآت | لُبّ المتكاملة',
+    title: 'تحديث الأنظمة وERP للمنشآت الكبيرة | لُبّ المتكاملة',
     description:
-      'للمنشآت من ٥٠ موظفاً فأكثر: نحدّث الأنظمة القديمة والبنية التحتية على مراحل، مع مراعاة متطلبات زاتكا وPDPL، بخطة مكتوبة تفهمها لجنة القرار كاملة.',
+      'أنظمة قديمة لا تتكامل وتقارير تُجمع يدوياً؟ نحدّث أنظمة منشأتك وبنيتها التحتية على مراحل دون إيقاف العمل، مع مراعاة متطلبات زاتكا وPDPL، بفريق واحد في الرياض.',
   },
   name: 'الشركات والمنشآت',
   who: 'منشآت من ٥٠ موظفاً فأكثر، بأنظمة قديمة وقرارات تمر عبر لجنة.',
   hero: {
     h1: { text: 'تحديث أنظمة منشأتك دون إيقاف أعمالها', acc: 'دون إيقاف' },
-    lead: 'أنظمة قديمة لا تتحدث مع بعضها، وبنية تحتية تقادمت، ومتطلبات تنظيمية تزيد. نحدّث ذلك على مراحل، بخطة مكتوبة تفهمها الإدارة التقنية والمالية والمشتريات معاً.',
+    lead: 'المالية في نظام والمبيعات في آخر، والتقرير الشهري يُجمع يدوياً من ملفات متفرقة، ولكل نظام مورد مختلف. نحدّث ذلك على مراحل دون إيقاف العمل، بفريق واحد وخطة مكتوبة تفهمها الإدارة التقنية والمالية والمشتريات معاً.',
     secondary: { label: 'تحديات المنشآت', href: '#challenges' },
   },
   challenges: {
     h2: { text: 'تحديات المنشآت القائمة', acc: 'المنشآت' },
     items: [
-      { title: 'أنظمة قديمة', text: 'أنظمة بُنيت لمرحلة سابقة، يصعب تطويرها ويعتمد تشغيلها على أشخاص بعينهم.' },
-      { title: 'بنية تحتية مبعثرة', text: 'خوادم وشبكات وتراخيص أُضيفت على مر السنين دون خطة واحدة تجمعها.' },
-      { title: 'أقسام لا تتكامل', text: 'المالية والمبيعات والمخزون والموارد البشرية في أنظمة منفصلة، والأرقام تُطابق يدوياً.' },
+      { title: 'أنظمة قديمة يعرفها شخص واحد', text: 'أنظمة بُنيت لمرحلة سابقة، يصعب تطويرها، ويتعطّل تشغيلها إذا غاب من يعرفها.' },
+      { title: 'بنية تحتية مبعثرة', text: 'خوادم وشبكات وتراخيص أُضيفت على مر السنين، لكل منها مورد، ولا خطة واحدة تجمعها.' },
+      { title: 'أقسام لا تتكامل', text: 'المالية والمبيعات والمخزون والموارد البشرية في أنظمة منفصلة، وفريقك يطابق الأرقام بينها يدوياً.' },
       { title: 'متطلبات تنظيمية متزايدة', text: 'زاتكا ونظام حماية البيانات الشخصية وضوابط الهيئة الوطنية للأمن السيبراني، وكلها تمس الأنظمة نفسها.' },
       { title: 'تقارير تنفيذية متأخرة', text: 'الإدارة تنتظر أياماً لتقرير يُجمع من عدة ملفات، فيصل القرار متأخراً.' },
     ],
   },
   answer: {
     h2: { text: 'تحديث على مراحل بمسؤولية واحدة', acc: 'مسؤولية واحدة' },
-    text: 'لا نطلب منك استبدال كل شيء دفعة واحدة. نحلل الأنظمة القائمة، ونحدد ما يبقى وما يُستبدل وما يُربط، ثم ننفذ على مراحل تحافظ على استمرار العمل. البنية التحتية والسحابة ونظام ERP والتكامل بين الأقسام يتولاها فريق واحد، بخطة واحدة وجهة مسؤولة واحدة.',
+    text: 'لا نطلب منك استبدال كل شيء دفعة واحدة. نحلل الأنظمة القائمة، ونحدد ما يبقى وما يُستبدل وما يُربط، ثم ننفذ على مراحل تحافظ على استمرار العمل. البنية التحتية والسحابة ونظام ERP والتكامل بين الأقسام يتولاها فريق واحد، بخطة واحدة وجهة مسؤولة واحدة، بدل موردين يحيل كل منهم المشكلة إلى الآخر.',
   },
   services: {
     h2: { text: 'الخدمات التي تحتاجها المنشأة', acc: 'المنشأة' },
@@ -412,9 +428,9 @@ const enterpriseAr: SolutionPage = {
     ],
   },
   path: {
-    h2: { text: 'منهجية التطبيق المؤسسي', acc: 'التطبيق المؤسسي' },
+    h2: { text: 'من أول محادثة إلى أنظمة تعمل', acc: 'أنظمة تعمل' },
     steps: [
-      { title: 'الاكتشاف', text: 'نجلس مع الأقسام ونوثق الأنظمة القائمة وكيف تتحرك البيانات بينها.' },
+      { title: 'الاكتشاف', text: 'بعد جلسة التخطيط الأولى، نجلس مع الأقسام ونوثق الأنظمة القائمة وكيف تتحرك البيانات بينها.' },
       { title: 'تحليل الفجوات', text: 'نحدد ما يبقى وما يُستبدل وما يُربط، والمخاطر في كل قرار.' },
       { title: 'خارطة الطريق', text: 'خطة مكتوبة بالمراحل والتكلفة والأولويات، تصلح لعرضها على لجنة القرار.' },
       { title: 'التطبيق المرحلي', text: 'ننفذ مرحلة بعد مرحلة، ولا ننقل قسماً قبل اختبار بياناته مع فريقه.' },
@@ -461,11 +477,15 @@ const enterpriseAr: SolutionPage = {
         q: 'ماذا بعد الإطلاق؟',
         a: 'يبقى الفريق نفسه مسؤولاً عن تشغيل ما بناه ودعمه وتطويره. لا ننتقل بكم إلى جهة دعم لا تعرف المشروع.',
       },
+      {
+        q: 'كيف نبدأ؟',
+        a: 'تكتب لنا على واتساب أو من النموذج، ونرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط خلال ٤٨ ساعة، ويمكن عقدها عن بُعد. لا نسأل عن الميزانية قبل الجلسة، وتستلم بعدها عرضاً مكتوباً خلال ٥ أيام عمل.',
+      },
     ],
   },
   close: {
-    h2: { text: 'ابدأ بجلسة معمارية مع فريقنا', acc: 'جلسة معمارية' },
-    text: 'نراجع مع فريقكم الأنظمة القائمة والأولويات، ثم نرسل عرضاً مكتوباً يصلح لعرضه على لجنة القرار. نرد خلال ٤ ساعات عمل.',
+    h2: { text: 'أخبرنا على واتساب ما الذي يبطئ منشأتك', acc: 'واتساب' },
+    text: 'اكتب لنا أي نظام أو قسم يعطّل العمل اليوم. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها مع فريقكم الأنظمة القائمة والأولويات، ثم نرسل عرضاً مكتوباً يصلح لعرضه على لجنة القرار.',
   },
 };
 
@@ -473,30 +493,30 @@ const enterpriseEn: SolutionPage = {
   id: 'enterprise',
   slug: 'enterprise',
   meta: {
-    title: 'Enterprise solutions | LUBB Integrated',
+    title: 'Enterprise ERP and system modernisation | LUBB Integrated',
     description:
-      'For organisations of 50+ staff: we modernise legacy systems and infrastructure in phases, with ZATCA and PDPL in mind, and a written plan for the committee.',
+      'Legacy systems that do not connect and reports built by hand? We modernise systems and infrastructure in phases without stopping work, with ZATCA and PDPL in mind.',
   },
   name: 'Enterprise',
   who: 'Organisations of 50+ staff with legacy systems and committee decisions.',
   hero: {
     h1: { text: 'Modernise your systems without stopping the business', acc: 'without stopping' },
-    lead: 'Legacy systems that do not talk to each other, ageing infrastructure, growing regulation. We modernise in phases, with a written plan that IT, finance and procurement can all read.',
+    lead: 'Finance sits in one system and sales in another, the monthly report is pieced together by hand from scattered files, and every system has a different vendor. We modernise in phases without stopping work, with one team and a written plan that IT, finance and procurement can all read.',
     secondary: { label: 'Enterprise challenges', href: '#challenges' },
   },
   challenges: {
     h2: { text: 'The challenges of an established organisation', acc: 'established organisation' },
     items: [
-      { title: 'Legacy systems', text: 'Systems built for an earlier stage, hard to change, and dependent on a few people to keep running.' },
-      { title: 'Scattered infrastructure', text: 'Servers, networks and licences added over the years without one plan holding them together.' },
-      { title: 'Departments that do not connect', text: 'Finance, sales, stock and HR sit in separate systems, and the figures are reconciled by hand.' },
+      { title: 'Legacy systems only one person understands', text: 'Systems built for an earlier stage, hard to change, and stuck whenever the person who knows them is away.' },
+      { title: 'Scattered infrastructure', text: 'Servers, networks and licences added over the years, each with its own vendor, and no one plan holding them together.' },
+      { title: 'Departments that do not connect', text: 'Finance, sales, stock and HR sit in separate systems, and your team reconciles the figures between them by hand.' },
       { title: 'Growing regulation', text: 'ZATCA, the Personal Data Protection Law and NCA controls all reach into the same systems.' },
       { title: 'Late executive reporting', text: 'Management waits days for a report pulled together from several files, so decisions arrive late.' },
     ],
   },
   answer: {
     h2: { text: 'Phased modernisation, one point of accountability', acc: 'one point of accountability' },
-    text: 'We do not ask you to replace everything at once. We analyse the current systems, decide what stays, what is replaced and what is connected, then deliver in phases that keep the business running. Infrastructure, cloud, ERP and cross-department integration sit with one team, one plan and one accountable party.',
+    text: 'We do not ask you to replace everything at once. We analyse the current systems, decide what stays, what is replaced and what is connected, then deliver in phases that keep the business running. Infrastructure, cloud, ERP and cross-department integration sit with one team, one plan and one accountable party, instead of vendors who each point at the other.',
   },
   services: {
     h2: { text: 'The services an organisation needs', acc: 'services' },
@@ -508,9 +528,9 @@ const enterpriseEn: SolutionPage = {
     ],
   },
   path: {
-    h2: { text: 'Our enterprise delivery method', acc: 'delivery method' },
+    h2: { text: 'From first conversation to systems in operation', acc: 'systems in operation' },
     steps: [
-      { title: 'Discovery', text: 'We sit with each department and document the current systems and how data moves between them.' },
+      { title: 'Discovery', text: 'After the first planning session, we sit with each department and document the current systems and how data moves between them.' },
       { title: 'Gap analysis', text: 'We decide what stays, what is replaced and what is connected, and the risks of each choice.' },
       { title: 'Roadmap', text: 'A written plan with phases, cost and priorities, ready to put in front of the decision committee.' },
       { title: 'Phased delivery', text: 'One phase at a time. No department moves before its data is tested with its own team.' },
@@ -557,11 +577,15 @@ const enterpriseEn: SolutionPage = {
         q: 'What happens after launch?',
         a: 'The same team stays responsible for running, supporting and developing what it built. You are not handed to a support desk that does not know the project.',
       },
+      {
+        q: 'How do we start?',
+        a: 'Message us on WhatsApp or through the form. We reply within 4 business hours to set a planning session within 48 hours, which can be held remotely. We do not ask for a budget before the session, and within 5 working days you receive a written proposal.',
+      },
     ],
   },
   close: {
-    h2: { text: 'Start with an architecture session with our team', acc: 'architecture session' },
-    text: 'We review your current systems and priorities with your team, then send a written proposal ready for the decision committee. We reply within 4 business hours.',
+    h2: { text: 'Tell us on WhatsApp what is slowing your organisation down', acc: 'WhatsApp' },
+    text: 'Tell us which system or department is holding the work back today. We reply within 4 business hours to set a planning session where we review your current systems and priorities with your team, then send a written proposal ready for the decision committee.',
   },
 };
 

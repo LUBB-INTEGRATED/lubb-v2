@@ -8,17 +8,17 @@ export const marketing: Record<Lang, ServicePage> = {
     meta: {
       title: 'إدارة سوشيال ميديا وإعلانات في الرياض | لُبّ المتكاملة',
       description:
-        'إدارة سوشيال ميديا في الرياض وإعلانات مدفوعة على Meta وGoogle، بمحتوى عربي مكتوب لجمهورك ومربوط بموقعك ومبيعاتك. باقات واضحة، والرد خلال ٤ ساعات عمل.',
+        'تصرف على الإعلانات ولا تعرف ما الذي يجلب العملاء؟ ندير حساباتك وإعلاناتك على Meta وGoogle من الرياض، بمحتوى عربي مربوط بموقعك ومبيعاتك لتعرف أين يذهب كل ريال.',
     },
     name: 'التسويق والمحتوى',
     hero: {
       h1: { text: 'محتوى عربي يبيع، وإعلانات مربوطة بمبيعاتك', acc: 'يبيع' },
-      lead: 'ندير حساباتك وحملاتك المدفوعة بمحتوى عربي مكتوب لجمهورك، ونربط كل حملة بموقعك ونظام مبيعاتك، لتعرف ما الذي جاء بالعميل وما الذي استهلك الميزانية.',
+      lead: 'تدفع للإعلانات كل شهر ولا أحد يقول لك أي حملة جاءت بعميل، ومنشوراتك تشبه ما ينشره منافسوك. ندير حساباتك وحملاتك بمحتوى عربي مكتوب لجمهورك، ونربط كل حملة بموقعك ونظام مبيعاتك، لتعرف ما الذي جاء بالعميل وما الذي استهلك الميزانية.',
       secondary: { label: 'تصفح الباقات', href: '#offer' },
     },
     pain: {
       h2: { text: 'التسويق المنفصل عن المبيعات يستهلك الميزانية', acc: 'المنفصل' },
-      text: 'منشورات مكررة لا تبني علامة، وإعلانات لا ترتبط بنظام مبيعاتك فلا تعرف أين ذهب الريال. وأفضل حملة تخسر إذا وصلت إلى موقع بطيء. نصلح المسار أولاً، ثم نطلق المحتوى والحملات على أهداف واضحة.',
+      text: 'جهة تنشر منشورات مكررة لا تبني علامة، وأخرى تدير الإعلانات، وتقرير شهري مليء بالمشاهدات لا يقول لك من اشترى. الإعلانات التي لا ترتبط بنظام مبيعاتك تتركك تخمّن أين ذهب الريال، وأقوى حملة تخسر إذا وصلت إلى موقع بطيء. نصلح المسار أولاً، ثم نطلق المحتوى والحملات على أهداف واضحة.',
     },
     offer: {
       h2: { text: 'خدمات التسويق والمحتوى', acc: 'المحتوى' },
@@ -27,13 +27,13 @@ export const marketing: Record<Lang, ServicePage> = {
         { title: 'إدارة الإعلانات المدفوعة', text: 'حملات على منصات التواصل وGoogle باستهداف دقيق، وتحسين دوري يركز على تكلفة اكتساب العميل والعائد على الإنفاق.' },
         { title: 'موكأب المنتجات بالذكاء الاصطناعي', text: 'مشاهد واقعية لمنتجاتك تُستخدم في الإعلانات مباشرة. تناسب الأطعمة ومستحضرات التجميل والتجزئة والتغليف.' },
         { title: 'محتوى عند الطلب', text: 'منشور أو كاروسيل أو ريل أو مجموعة ستوريز، تطلبه منفرداً دون اشتراك.' },
-        { title: 'ربط التسويق بأنظمتك', text: 'نربط الحملات بموقعك ونظام إدارة العملاء لديك، لتتابع العميل من الإعلان حتى الشراء.' },
+        { title: 'ربط التسويق بأنظمتك', text: 'نربط الحملات بموقعك ونظام إدارة العملاء لديك، لتتابع العميل من الإعلان حتى الشراء بدل التخمين.' },
       ],
     },
     tiers: {
       h2: { text: 'باقات إدارة الحسابات والإعلانات', acc: 'باقات' },
-      lead: 'كل باقات إدارة الحسابات تشمل الإعداد الأولي وجدول المحتوى الشهري والتقويم التحريري. ونعدّل التفاصيل على منصاتك وحجم المحتوى بعد الجلسة.',
-      note: 'لا نعرض الأسعار هنا. تستلم عرضاً مكتوباً حسب المنصات وحجم المحتوى بعد الجلسة.',
+      lead: 'كل باقات إدارة الحسابات تشمل الإعداد الأولي وجدول المحتوى الشهري والتقويم التحريري. ونعدّل التفاصيل على منصاتك وحجم المحتوى بعد جلسة التخطيط.',
+      note: 'لا نعرض الأسعار هنا. تستلم عرضاً مكتوباً حسب المنصات وحجم المحتوى بعد جلسة التخطيط.',
       items: [
         { code: 'STARTER', title: 'إدارة الحسابات: البداية', text: 'منصة واحدة، ١٢ منشوراً شهرياً، محتوى عربي، وتقرير شهري.' },
         { code: 'GROWTH', title: 'إدارة الحسابات: النمو', text: 'منصتان، ٢٠ منشوراً و٤ ريلز شهرياً، محتوى بالعربية والإنجليزية، وتقرير كل أسبوعين، مع موكأب المنتجات بالذكاء الاصطناعي.' },
@@ -77,7 +77,7 @@ export const marketing: Record<Lang, ServicePage> = {
         },
         {
           q: 'كم تكلفة إدارة الحسابات والإعلانات؟',
-          a: 'نحدد السعر بعد الجلسة حسب عدد المنصات وحجم المحتوى. وميزانية الإعلان التي تُدفع للمنصات نتفق عليها معك في الجلسة نفسها.',
+          a: 'نحدد السعر بعد جلسة التخطيط حسب عدد المنصات وحجم المحتوى. وميزانية الإعلان التي تُدفع للمنصات نتفق عليها معك في الجلسة نفسها.',
         },
         {
           q: 'هل يختلف تسويق B2B عن B2C؟',
@@ -99,31 +99,39 @@ export const marketing: Record<Lang, ServicePage> = {
           q: 'متى نرى النتائج؟',
           a: 'يعتمد على المنصة والقطاع والميزانية. تصلك تقارير دورية حسب باقتك، تعرف منها ما الذي يعمل وما الذي سنغيّره.',
         },
+        {
+          q: 'كيف نبدأ؟',
+          a: 'اكتب لنا على واتساب على أي منصات تعلن اليوم وما الذي لا يتضح لك في النتائج. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط خلال ٤٨ ساعة، ثم تستلم عرضاً مكتوباً حسب منصاتك وحجم المحتوى خلال ٥ أيام.',
+        },
+        {
+          q: 'هل تعملون مع منشآت خارج الرياض؟',
+          a: 'نعم. مقرنا الرياض ونعمل مع منشآت في أنحاء المملكة، وتُعقد جلسة التخطيط عن بُعد.',
+        },
       ],
     },
     related: ['web', 'video', 'photo'],
     close: {
-      h2: { text: 'ابدأ بمراجعة حملاتك الحالية', acc: 'حملاتك' },
-      text: 'في الجلسة نراجع حساباتك وحملاتك السابقة، ونحدد أين تتسرب الميزانية دون عائد. نرد على طلبك خلال ٤ ساعات عمل.',
+      h2: { text: 'أخبرنا أين تذهب ميزانيتك', acc: 'ميزانيتك' },
+      text: 'اكتب لنا على واتساب على أي منصات تعلن وما الذي لا يتضح لك في النتائج. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها حساباتك وحملاتك السابقة، ونحدد أين تتسرب الميزانية دون عائد.',
     },
   },
   en: {
     id: 'marketing',
     slug: 'marketing-content',
     meta: {
-      title: 'Social media and ads management | LUBB Integrated',
+      title: 'Social media and ads management in Riyadh | LUBB Integrated',
       description:
-        'Social media management in Riyadh and paid ads on Meta and Google, with content written for your audience and tied to your website and sales. Clear packages.',
+        'Spending on ads without knowing what brings customers? We run your social media and Meta and Google ads from Riyadh, tied to your website and sales system.',
     },
     name: 'Marketing and content',
     hero: {
       h1: { text: 'Content that sells, and ads tied to your sales', acc: 'sells' },
-      lead: 'We run your social accounts and paid campaigns with content written for your audience, and connect every campaign to your website and sales system, so you know what brought the customer and what spent the budget.',
+      lead: 'You pay for ads every month and nobody can tell you which campaign brought a customer, while your posts look like everyone else’s. We run your social accounts and paid campaigns with content written for your audience, and connect every campaign to your website and sales system, so you know what brought the customer and what spent the budget.',
       secondary: { label: 'See the packages', href: '#offer' },
     },
     pain: {
       h2: { text: 'Marketing cut off from sales burns the budget', acc: 'cut off' },
-      text: 'Repetitive posts do not build a brand, and ads that are not tied to your sales system leave you guessing where the money went. Even a strong campaign loses if it lands on a slow website. We fix the path first, then launch content and campaigns against clear goals.',
+      text: 'One vendor posts repetitive content that builds no brand, another runs the ads, and the monthly report is full of views but never says who bought. Ads that are not tied to your sales system leave you guessing where the money went, and even a strong campaign loses if it lands on a slow website. We fix the path first, then launch content and campaigns against clear goals.',
     },
     offer: {
       h2: { text: 'Marketing and content services', acc: 'content' },
@@ -132,13 +140,13 @@ export const marketing: Record<Lang, ServicePage> = {
         { title: 'Paid ads management', text: 'Campaigns on social platforms and Google with precise targeting, and regular optimisation focused on acquisition cost and return on ad spend.' },
         { title: 'AI product mockups', text: 'Realistic scenes for your products, ready to use in ads. A good fit for food, cosmetics, retail and packaging.' },
         { title: 'Content on demand', text: 'A single post, carousel, reel or story set, ordered on its own without a subscription.' },
-        { title: 'Marketing tied to your systems', text: 'We connect campaigns to your website and CRM, so you can follow a customer from the ad to the purchase.' },
+        { title: 'Marketing tied to your systems', text: 'We connect campaigns to your website and CRM, so you can follow a customer from the ad to the purchase instead of guessing.' },
       ],
     },
     tiers: {
       h2: { text: 'Social and ads packages', acc: 'packages' },
-      lead: 'Every social package includes the initial setup, a monthly content schedule and the editorial calendar. We adjust the details to your platforms and content volume after the session.',
-      note: 'Prices are not listed here. You receive a written proposal based on your platforms and content volume after the session.',
+      lead: 'Every social package includes the initial setup, a monthly content schedule and the editorial calendar. We adjust the details to your platforms and content volume after the planning session.',
+      note: 'Prices are not listed here. You receive a written proposal based on your platforms and content volume after the planning session.',
       items: [
         { code: 'STARTER', title: 'Social: Starter', text: 'One platform, 12 posts a month, Arabic copy and a monthly report.' },
         { code: 'GROWTH', title: 'Social: Growth', text: 'Two platforms, 20 posts and 4 reels a month, Arabic and English copy, a report every two weeks, and AI product mockups.' },
@@ -182,7 +190,7 @@ export const marketing: Record<Lang, ServicePage> = {
         },
         {
           q: 'How much does social and ads management cost?',
-          a: 'We set the price after the session, based on the number of platforms and the content volume. The ad budget paid to the platforms is agreed with you in the same session.',
+          a: 'We set the price after the planning session, based on the number of platforms and the content volume. The ad budget paid to the platforms is agreed with you in the same session.',
         },
         {
           q: 'Is B2B marketing different from B2C?',
@@ -204,12 +212,20 @@ export const marketing: Record<Lang, ServicePage> = {
           q: 'When will we see results?',
           a: 'It depends on the platform, the sector and the budget. You receive regular reports according to your package, showing what works and what we will change.',
         },
+        {
+          q: 'How do we start?',
+          a: 'Message us on WhatsApp with the platforms you advertise on today and what is unclear in your results. We reply within 4 business hours to set a planning session within 48 hours, and you receive a written proposal based on your platforms and content volume within 5 days.',
+        },
+        {
+          q: 'Do you work with companies outside Riyadh?',
+          a: 'Yes. We are based in Riyadh and work with businesses across Saudi Arabia, and the planning session is held remotely.',
+        },
       ],
     },
     related: ['web', 'video', 'photo'],
     close: {
-      h2: { text: 'Start with a review of your current campaigns', acc: 'current campaigns' },
-      text: 'In the session we review your accounts and past campaigns, and find where the budget leaks without return. We reply to your request within 4 business hours.',
+      h2: { text: 'Tell us where your budget goes', acc: 'your budget' },
+      text: 'Message us on WhatsApp with the platforms you advertise on and what is unclear in your results. We reply within 4 business hours to set a planning session where we review your accounts and past campaigns, and find where the budget leaks without return.',
     },
   },
 };

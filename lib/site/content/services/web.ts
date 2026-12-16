@@ -7,19 +7,19 @@ export const web: Record<Lang, ServicePage> = {
     id: 'web',
     slug: 'web-platforms',
     meta: {
-      title: 'تطوير المواقع والمتاجر الإلكترونية | لُبّ المتكاملة',
+      title: 'تصميم وتطوير المواقع والمتاجر الإلكترونية | لُبّ المتكاملة',
       description:
-        'تطوير مواقع ومتاجر إلكترونية في الرياض: مواقع شركات ومنصات B2B ومتاجر سلة وزد ومتاجر مستقلة، عربية أولاً وسريعة، ومربوطة بأنظمة المبيعات والمخزون والفوترة لديك.',
+        'موقعك لا يجلب طلبات، أو متجرك على سلة وزد منفصل عن المخزون والحسابات؟ نبني في الرياض مواقع ومتاجر عربية أولاً، مربوطة بالمبيعات والمخزون والفوترة لديك.',
     },
     name: 'المنصات الرقمية',
     hero: {
-      h1: { text: 'مواقع ومتاجر تعمل مع أنظمتك، لا بمعزل عنها', acc: 'أنظمتك' },
-      lead: 'نبني مواقع الشركات ومنصات B2B والمتاجر الإلكترونية بالعربية أولاً، ونربطها بالمبيعات والمخزون والفوترة. موقعك يصبح جزءاً من منظومة تشغيلك، لا واجهة معزولة عنها.',
+      h1: { text: 'مواقع ومتاجر تعمل مع أنظمتك', acc: 'أنظمتك' },
+      lead: 'الطلب يصل من الموقع فيُنسخ يدوياً إلى جدول، والمتجر لا يعرف ما في المخزون، وبيانات العملاء موزعة بين البريد وواتساب. نبني موقعك أو متجرك بالعربية أولاً، ونربطه بالمبيعات والمخزون والفوترة، ونبقى معك بعد الإطلاق.',
       secondary: { label: 'ماذا نبني', href: '#offer' },
     },
     pain: {
-      h2: { text: 'القالب الجاهز يحدّ من نمو موقعك', acc: 'القالب الجاهز' },
-      text: 'القوالب المكررة تشبه مواقع غيرك، وتبطئ مع زيادة الزيارات، ولا تقبل الربط بأنظمتك. فيبقى الموقع واجهة معزولة: الطلبات تُنقل يدوياً، وبيانات العملاء تتوزع بين البريد وواتساب. نبني واجهة مخصصة تعبّر عن منشأتك، ونربطها بما يجري خلفها.',
+      h2: { text: 'موقع جميل، لكنه معزول عن عملك', acc: 'معزول' },
+      text: 'قالب جاهز يشبه مواقع منافسيك، يبطئ كلما زادت الزيارات، ولا يقبل الربط بأنظمتك. فيصل الطلب من الموقع ليُنسخ يدوياً إلى جدول، ويُسأل العميل على واتساب عن بيانات أرسلها من قبل، ولا أحد يعرف كم طلباً ضاع في الطريق. نبني واجهة مخصصة تعبّر عن منشأتك، ونربطها بما يجري خلفها.',
     },
     offer: {
       h2: { text: 'منصات تُبنى على تفاصيل عملك', acc: 'منصات' },
@@ -35,7 +35,7 @@ export const web: Record<Lang, ServicePage> = {
     tiers: {
       h2: { text: 'أربع باقات بناء بمدد تسليم واضحة', acc: 'أربع باقات' },
       lead: 'كل باقة مشروع يُبنى مرة واحدة ويُسلَّم لك. نحدد الباقة المناسبة معك في الجلسة.',
-      note: 'لا نعرض الأسعار على الموقع. تصلك التكلفة في عرض مكتوب بعد الجلسة المعمارية.',
+      note: 'لا نعرض الأسعار على الموقع. تصلك التكلفة في عرض مكتوب بعد جلسة التخطيط.',
       items: [
         { code: 'WAJIHA', title: 'واجهة', text: 'صفحة هبوط احترافية لإطلاق حملة أو اختبار منتج. التسليم خلال ٥–٧ أيام.' },
         { code: 'HAWIYYA', title: 'هويّة', text: 'موقع تعريفي حتى ٥ صفحات. التسليم خلال ١٠–١٤ يوماً.' },
@@ -61,7 +61,8 @@ export const web: Record<Lang, ServicePage> = {
     faq: {
       h2: { text: 'أسئلة عن تطوير المواقع', acc: 'تطوير المواقع' },
       items: [
-        { q: 'هل تعرضون أسعار الباقات؟', a: 'لا. كل مشروع يختلف في نطاقه وعدد صفحاته وما يرتبط به من أنظمة. نحدد التكلفة بعد الجلسة المعمارية، وتصلك في عرض مكتوب خلال ٥ أيام.' },
+        { q: 'من أين أبدأ؟', a: 'اكتب لنا على واتساب ما الذي لا يعمل في موقعك أو متجرك الحالي. نرد خلال ٤ ساعات عمل، ونعقد معك جلسة تخطيط خلال ٤٨ ساعة، وتصلك خطة مكتوبة بالنطاق والمدة والتكلفة خلال ٥ أيام.' },
+        { q: 'هل تعرضون أسعار الباقات؟', a: 'لا. كل مشروع يختلف في نطاقه وعدد صفحاته وما يرتبط به من أنظمة. نحدد التكلفة بعد جلسة التخطيط، وتصلك في عرض مكتوب خلال ٥ أيام.' },
         { q: 'هل أبقى على سلة أم أبني متجراً مستقلاً؟', a: 'سلة وزد مناسبتان للبداية السريعة، ونعمل عليهما. عندما تحتاج تحكماً كاملاً في تجربة الشراء أو ربطاً أعمق بأنظمتك، يصبح المتجر المستقل خياراً يستحق النقاش. نعرض لك الخيارين في الجلسة.' },
         { q: 'كم يستغرق بناء الموقع؟', a: 'حسب الباقة: من ٥–٧ أيام لصفحة الهبوط إلى ٣٥–٥٠ يوماً للمتجر الإلكتروني. نثبّت الجدول الزمني في العرض المكتوب.' },
         { q: 'هل تراعي المواقع نظام حماية البيانات الشخصية؟', a: 'نبني سياسة الخصوصية وإدارة موافقات ملفات الارتباط وتشفير الاتصال من البداية، مع مراعاة متطلبات النظام. الالتزام يشمل أيضاً إجراءات داخل منشأتك، ونوضح لك ما يخصها.' },
@@ -71,8 +72,8 @@ export const web: Record<Lang, ServicePage> = {
     },
     related: ['erp', 'automation', 'brand'],
     close: {
-      h2: { text: 'منصتك القادمة تبدأ بجلسة واحدة', acc: 'منصتك القادمة' },
-      text: 'احكِ لنا عن موقعك الحالي وما تريده منه. نرد خلال ٤ ساعات عمل لنحدد موعد الجلسة المعمارية.',
+      h2: { text: 'ما الذي يعطّل موقعك اليوم؟', acc: 'موقعك' },
+      text: 'اكتب لنا على واتساب ما الذي لا يعمل في موقعك أو متجرك الحالي، وما تريده منه. نرد خلال ٤ ساعات عمل لنحدد موعد جلسة التخطيط.',
     },
   },
   en: {
@@ -81,17 +82,17 @@ export const web: Record<Lang, ServicePage> = {
     meta: {
       title: 'Website and E-commerce Development | LUBB Integrated',
       description:
-        'Website development in Riyadh: company sites, B2B platforms, Salla and Zid stores and custom e-commerce, Arabic-first, fast and wired into your sales and stock.',
+        'Website not bringing in orders, or a Salla or Zid store cut off from stock and accounts? We build Arabic-first sites and stores in Riyadh that connect to both.',
     },
     name: 'Web platforms',
     hero: {
       h1: { text: 'Websites and stores that work with your systems', acc: 'your systems' },
-      lead: 'We build company websites, B2B platforms and online stores, Arabic-first, and connect them to sales, stock and invoicing. Your website becomes part of how you operate, not a brochure on the side.',
+      lead: 'An order comes in through the website and someone copies it into a spreadsheet; the store has no idea what is in stock; customer details are scattered across email and WhatsApp. We build your website or store Arabic-first, connect it to sales, stock and invoicing, and stay with you after launch.',
       secondary: { label: 'What we build', href: '#offer' },
     },
     pain: {
-      h2: { text: 'A template site caps your growth', acc: 'template site' },
-      text: 'Off-the-shelf templates look like everyone else, slow down as traffic grows and refuse to connect to your systems. The site stays an island: orders are copied by hand and customer data scatters across email and WhatsApp. We build a custom front end that fits your business and connect it to what runs behind it.',
+      h2: { text: 'A good-looking site, cut off from your business', acc: 'cut off' },
+      text: 'A template that looks like your competitors’ sites, slows down as traffic grows and will not connect to your systems. So an order arrives on the site and gets copied into a spreadsheet by hand, customers are asked on WhatsApp for details they already sent, and nobody knows how many orders were lost along the way. We build a custom front end that fits your business and connect it to what runs behind it.',
     },
     offer: {
       h2: { text: 'Platforms built around how you work', acc: 'Platforms' },
@@ -107,7 +108,7 @@ export const web: Record<Lang, ServicePage> = {
     tiers: {
       h2: { text: 'Four build packages with clear delivery windows', acc: 'Four build packages' },
       lead: 'Each package is a one-time project, built and handed over. We pick the right one with you in the session.',
-      note: 'We do not publish prices. You receive the cost in a written proposal after the architecture session.',
+      note: 'We do not publish prices. You receive the cost in a written proposal after the planning session.',
       items: [
         { code: 'WAJIHA', title: 'Wajiha (front)', text: 'A professional landing page to launch a campaign or test a product. Delivered in 5–7 days.' },
         { code: 'HAWIYYA', title: 'Hawiyya (identity)', text: 'A company website of up to 5 pages. Delivered in 10–14 days.' },
@@ -133,7 +134,8 @@ export const web: Record<Lang, ServicePage> = {
     faq: {
       h2: { text: 'Questions about website development', acc: 'website development' },
       items: [
-        { q: 'Do you publish package prices?', a: 'No. Every project differs in scope, page count and the systems it connects to. We price after the architecture session and send the cost in a written proposal within 5 days.' },
+        { q: 'Where do I start?', a: 'Send us a WhatsApp message about what is not working on your current site or store. We reply within 4 business hours, hold a planning session with you within 48 hours, and send a written plan with scope, timeline and cost within 5 days.' },
+        { q: 'Do you publish package prices?', a: 'No. Every project differs in scope, page count and the systems it connects to. We price after the planning session and send the cost in a written proposal within 5 days.' },
         { q: 'Should I stay on Salla or build a custom store?', a: 'Salla and Zid are good for a fast start, and we work on both. When you need full control of the buying experience or a deeper link to your systems, a custom store is worth discussing. We lay out both options in the session.' },
         { q: 'How long does a website take?', a: 'It depends on the package: from 5–7 days for a landing page to 35–50 days for an online store. The timeline is fixed in the written proposal.' },
         { q: 'Are your sites built with PDPL in mind?', a: 'We build the privacy policy, cookie consent and encrypted connections in from the start, with PDPL requirements in mind. Compliance also depends on processes inside your company, and we tell you which ones.' },
@@ -143,8 +145,8 @@ export const web: Record<Lang, ServicePage> = {
     },
     related: ['erp', 'automation', 'brand'],
     close: {
-      h2: { text: 'Your next platform starts with one session', acc: 'next platform' },
-      text: 'Tell us about your current site and what you need from it. We reply within 4 business hours to set the architecture session.',
+      h2: { text: 'What is holding your website back?', acc: 'your website' },
+      text: 'Tell us on WhatsApp what is not working on your current site or store, and what you need from it. We reply within 4 business hours to set up a planning session.',
     },
   },
 };

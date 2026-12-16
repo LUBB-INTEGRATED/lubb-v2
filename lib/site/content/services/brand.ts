@@ -6,19 +6,19 @@ export const brand: Record<Lang, ServicePage> = {
     id: 'brand',
     slug: 'brand-creative',
     meta: {
-      title: 'تصميم الشعار والهوية البصرية | لُبّ المتكاملة',
+      title: 'تصميم شعار وهوية بصرية في الرياض | لُبّ المتكاملة',
       description:
-        'تصميم شعار شركة سعودية وهوية بصرية ودليل استخدام كامل، من فريق في الرياض يطبّق الهوية على موقعك ومنصاتك ومطبوعاتك. احجز جلسة ونرد عليك خلال ٤ ساعات عمل.',
+        'شعارك يتغيّر بين الموقع والمنشورات والمطبوعات؟ نصمم في الرياض شعاراً وهوية بصرية ودليل استخدام، ونطبّقها على موقعك ومنصاتك لتظهر منشأتك بصورة واحدة.',
     },
     name: 'الهوية والتصميم',
     hero: {
-      h1: { text: 'هوية بصرية واحدة في كل ما يراه عميلك', acc: 'هوية بصرية' },
-      lead: 'نصمم شعارك وهويتك ودليل استخدامها، ثم نطبّقها على موقعك ومنصاتك ومطبوعاتك. الفريق الذي يصمم الهوية هو نفسه الذي يبني ما تعيش عليه.',
+      h1: { text: 'شعار وهوية بصرية تُظهر منشأتك بصورة واحدة', acc: 'هوية بصرية' },
+      lead: 'الشعار بلون في الموقع وبلون آخر في العرض التقديمي، وكل مصمم أو مطبعة يعمل بنسخته، فتبدو منشأتك أصغر من حجمها. نصمم شعارك وهويتك ودليل استخدامها، ثم يطبّقها الفريق نفسه على موقعك ومنصاتك ومطبوعاتك.',
       secondary: { label: 'تصفح خدمات الهوية', href: '#offer' },
     },
     pain: {
       h2: { text: 'الهوية المتفرقة تُضعف ثقة المشتري', acc: 'المتفرقة' },
-      text: 'ألوان الموقع غير ألوان العرض التقديمي، والشعار يتغير من منشور لآخر. هذا التباين يربك العميل ويجعل منشأتك تبدو أصغر من حجمها. نجمع كل عنصر بصري في دليل واحد يضبط الاستخدام في كل القنوات، لفريقك ولمورديك.',
+      text: 'ألوان الموقع غير ألوان العرض التقديمي، والشعار يتغيّر من منشور لآخر، لأن كل جهة تعمل بملف مختلف ولا أحد يملك الصورة كاملة. عميلك يلاحظ هذا التباين قبل أن يقرأ عرضك، فتبدو منشأتك أصغر من حجمها. نجمع كل عنصر بصري في دليل واحد يضبط الاستخدام في كل القنوات، لفريقك ولمورديك.',
     },
     offer: {
       h2: { text: 'ما نصممه لعلامتك', acc: 'علامتك' },
@@ -28,7 +28,7 @@ export const brand: Record<Lang, ServicePage> = {
         { title: 'دليل الهوية البصرية', text: 'الألوان والخطوط وقواعد الاستخدام في دليل كامل، أو دليل مختصر من صفحتين لمن يبدأ.' },
         { title: 'التصميم الجرافيكي', text: 'منشورات وكاروسيلات وإنفوغرافيك وبانرات ومطبوعات، كلها على النظام البصري نفسه.' },
         { title: 'التغليف وقوائم الطعام', text: 'ملصقات وصناديق وأغلفة لمنتجاتك، وقوائم طعام للمطاعم.' },
-        { title: 'الهوية على الشاشة', text: 'ننقل الهوية إلى واجهات موقعك ونظامك، لأن فريقنا نفسه يبنيها.' },
+        { title: 'الهوية على الشاشة', text: 'ننقل الهوية إلى واجهات موقعك ونظامك، لأن فريقنا نفسه يبنيها، فلا تضيع بين المصمم والمبرمج.' },
       ],
     },
     groups: {
@@ -66,8 +66,8 @@ export const brand: Record<Lang, ServicePage> = {
     },
     tiers: {
       h2: { text: 'باقات الهوية المجمّعة', acc: 'المجمّعة' },
-      lead: 'لمن يريد البدء بحزمة واضحة. نعدّل كل باقة على نطاقك بعد الجلسة.',
-      note: 'لا نعرض الأسعار هنا. تستلم عرضاً مكتوباً بالأجزاء والتكلفة بعد الجلسة.',
+      lead: 'لمن يريد البدء بحزمة واضحة. نعدّل كل باقة على نطاقك بعد جلسة التخطيط.',
+      note: 'لا نعرض الأسعار هنا. تستلم عرضاً مكتوباً بالأجزاء والتكلفة بعد جلسة التخطيط.',
       items: [
         { code: 'BRAND LAUNCH', title: 'باقة إطلاق الهوية', text: 'شعار ودليل هوية وحزمة السوشيال ميديا، لتبدأ بهوية مكتملة من اليوم الأول.' },
         { code: 'CONTENT STARTER', title: 'باقة محتوى البداية', text: 'مجموعة أولى من تصاميم المنشورات والكاروسيلات على هويتك، لتبدأ النشر بنظام بصري ثابت.' },
@@ -79,7 +79,7 @@ export const brand: Record<Lang, ServicePage> = {
       items: [
         {
           q: 'كم تكلفة تصميم الهوية؟',
-          a: 'نحدد السعر بعد الجلسة، لأنه يعتمد على النطاق: شعار فقط، أو هوية كاملة بدليلها، أو هوية مع موقع. تستلم عرضاً مكتوباً بالأجزاء والتكلفة خلال ٥ أيام من الجلسة.',
+          a: 'نحدد السعر بعد جلسة التخطيط، لأنه يعتمد على النطاق: شعار فقط، أو هوية كاملة بدليلها، أو هوية مع موقع. تستلم عرضاً مكتوباً بالأجزاء والتكلفة خلال ٥ أيام من الجلسة.',
         },
         {
           q: 'كم يستغرق تصميم الشعار والهوية؟',
@@ -87,7 +87,7 @@ export const brand: Record<Lang, ServicePage> = {
         },
         {
           q: 'لدينا شعار قائم، هل يجب أن نغيّره؟',
-          a: 'ليس بالضرورة. نقيّم شعارك الحالي في الجلسة، وأحياناً يكفي تحديثه وضبط استخدامه في دليل بدل تغييره بالكامل.',
+          a: 'ليس بالضرورة. نقيّم شعارك الحالي في جلسة التخطيط، وأحياناً يكفي تحديثه وضبط استخدامه في دليل بدل تغييره بالكامل.',
         },
         {
           q: 'هل تصممون الهوية بالعربية والإنجليزية؟',
@@ -101,31 +101,39 @@ export const brand: Record<Lang, ServicePage> = {
           q: 'هل يمكن طلب تصاميم منفردة دون هوية كاملة؟',
           a: 'نعم. تصاميم السوشيال والبانرات والمطبوعات والتغليف متاحة كطلبات منفردة، ونبنيها على هويتك الحالية.',
         },
+        {
+          q: 'كيف نبدأ؟',
+          a: 'اكتب لنا على واتساب ما الذي لا يعجبك في هويتك اليوم. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط خلال ٤٨ ساعة، ثم تستلم عرضاً مكتوباً بالأجزاء والجدول الزمني والتكلفة خلال ٥ أيام.',
+        },
+        {
+          q: 'هل تعملون مع منشآت خارج الرياض؟',
+          a: 'نعم. مقرنا الرياض ونعمل مع منشآت في أنحاء المملكة، وتُعقد جلسة التخطيط عن بُعد.',
+        },
       ],
     },
     related: ['web', 'marketing', 'photo'],
     close: {
-      h2: { text: 'ابدأ بتقييم هويتك الحالية', acc: 'هويتك' },
-      text: 'في الجلسة نراجع هويتك الحالية، ونحدد ما نحتفظ به وما نبنيه من جديد. نرد على طلبك خلال ٤ ساعات عمل.',
+      h2: { text: 'أخبرنا أين تتشتت هويتك', acc: 'هويتك' },
+      text: 'اكتب لنا على واتساب أين تبدو هويتك مختلفة اليوم: الموقع، أو الحسابات، أو المطبوعات. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها هويتك الحالية، ونقرر معك ما نحتفظ به وما نبنيه من جديد.',
     },
   },
   en: {
     id: 'brand',
     slug: 'brand-creative',
     meta: {
-      title: 'Logo and brand identity design | LUBB Integrated',
+      title: 'Logo and brand identity design in Riyadh | LUBB Integrated',
       description:
-        'Branding agency in Saudi Arabia: logo, visual identity and brand guide, applied by one Riyadh team to your website, platforms and print, and kept consistent.',
+        'Logo looks different on your website, posts and print? We design a logo, visual identity and brand guide in Riyadh, then apply them to your website and platforms.',
     },
     name: 'Brand and design',
     hero: {
-      h1: { text: 'One visual identity in everything your customer sees', acc: 'visual identity' },
-      lead: 'We design your logo, your identity and the guide for using it, then apply it to your website, platforms and print. The team that designs the brand also builds what it lives on.',
+      h1: { text: 'A logo and visual identity that make you look like one company', acc: 'visual identity' },
+      lead: 'One colour on the website, another in the sales deck, and every designer or printer working from their own file, so your company looks smaller than it is. We design your logo, identity and brand guide, then the same team applies them to your website, platforms and print.',
       secondary: { label: 'See brand services', href: '#offer' },
     },
     pain: {
       h2: { text: 'A scattered identity costs you the buyer’s trust', acc: 'scattered' },
-      text: 'The website uses one set of colours, the sales deck another, and the logo shifts from post to post. That inconsistency confuses customers and makes your company look smaller than it is. We bring every visual element into one guide that sets the rules across every channel, for your team and your suppliers.',
+      text: 'The website uses one set of colours, the sales deck another, and the logo shifts from post to post, because every supplier works from a different file and nobody owns the whole picture. Customers notice before they read your offer, and your company looks smaller than it is. We bring every visual element into one guide that sets the rules across every channel, for your team and your suppliers.',
     },
     offer: {
       h2: { text: 'What we design for your brand', acc: 'your brand' },
@@ -135,7 +143,7 @@ export const brand: Record<Lang, ServicePage> = {
         { title: 'Brand guidelines', text: 'Colours, type and usage rules in a full guide, or a two-page short guide for companies just starting out.' },
         { title: 'Graphic design', text: 'Posts, carousels, infographics, banners and print, all on the same visual system.' },
         { title: 'Packaging and menus', text: 'Labels, boxes and sleeves for your products, and menus for restaurants.' },
-        { title: 'The brand on screen', text: 'We carry the identity into the interfaces of your website and systems, because our own team builds them.' },
+        { title: 'The brand on screen', text: 'We carry the identity into the interfaces of your website and systems, because our own team builds them, so nothing gets lost between designer and developer.' },
       ],
     },
     groups: {
@@ -173,8 +181,8 @@ export const brand: Record<Lang, ServicePage> = {
     },
     tiers: {
       h2: { text: 'Brand bundles', acc: 'bundles' },
-      lead: 'For companies that want to start with a clear package. We adjust each bundle to your scope after the session.',
-      note: 'Prices are not listed here. You receive a written proposal with the parts and cost after the session.',
+      lead: 'For companies that want to start with a clear package. We adjust each bundle to your scope after the planning session.',
+      note: 'Prices are not listed here. You receive a written proposal with the parts and cost after the planning session.',
       items: [
         { code: 'BRAND LAUNCH', title: 'Brand launch bundle', text: 'Logo, brand guide and social media kit, so you start with a complete identity from day one.' },
         { code: 'CONTENT STARTER', title: 'Content starter bundle', text: 'A first set of post and carousel designs on your identity, so you start publishing on a steady visual system.' },
@@ -186,7 +194,7 @@ export const brand: Record<Lang, ServicePage> = {
       items: [
         {
           q: 'How much does a brand identity cost?',
-          a: 'We set the price after the session, because it depends on scope: a logo only, a full identity with its guide, or an identity with a website. You receive a written proposal with the parts and cost within 5 days of the session.',
+          a: 'We set the price after the planning session, because it depends on scope: a logo only, a full identity with its guide, or an identity with a website. You receive a written proposal with the parts and cost within 5 days of the session.',
         },
         {
           q: 'How long does a logo and identity take?',
@@ -194,7 +202,7 @@ export const brand: Record<Lang, ServicePage> = {
         },
         {
           q: 'We already have a logo. Do we need a new one?',
-          a: 'Not necessarily. We assess your current logo in the session. Often a refresh and clear usage rules in a guide are enough, rather than a full redesign.',
+          a: 'Not necessarily. We assess your current logo in the planning session. Often a refresh and clear usage rules in a guide are enough, rather than a full redesign.',
         },
         {
           q: 'Do you design identities in Arabic and English?',
@@ -208,12 +216,20 @@ export const brand: Record<Lang, ServicePage> = {
           q: 'Can we order single designs without a full identity?',
           a: 'Yes. Social designs, banners, print and packaging are available as single orders, built on your current identity.',
         },
+        {
+          q: 'How do we start?',
+          a: 'Message us on WhatsApp with what bothers you about your brand today. We reply within 4 business hours to set a planning session within 48 hours, and you receive a written proposal with the parts, timeline and cost within 5 days.',
+        },
+        {
+          q: 'Do you work with companies outside Riyadh?',
+          a: 'Yes. We are based in Riyadh and work with businesses across Saudi Arabia, and the planning session is held remotely.',
+        },
       ],
     },
     related: ['web', 'marketing', 'photo'],
     close: {
-      h2: { text: 'Start with a review of your current brand', acc: 'current brand' },
-      text: 'In the session we review your current identity and decide what to keep and what to build new. We reply to your request within 4 business hours.',
+      h2: { text: 'Tell us where your brand falls apart', acc: 'your brand' },
+      text: 'Message us on WhatsApp with where your brand looks different today: the website, the social accounts or the print. We reply within 4 business hours to set a planning session where we review your current identity and decide with you what to keep and what to build new.',
     },
   },
 };

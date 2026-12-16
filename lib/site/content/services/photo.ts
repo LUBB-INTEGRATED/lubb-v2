@@ -9,17 +9,17 @@ export const photo: Record<Lang, ServicePage> = {
     meta: {
       title: 'استوديو تصوير احترافي في الرياض | لُبّ المتكاملة',
       description:
-        'استوديو تصوير في الرياض بفريق ومعدات داخلية: تصوير منتجات احترافي، وتصوير شركات للسوشيال ميديا، وتغطية فعاليات، وتصوير جوي وإنتاج فيديو لمنشأتك.',
+        'صور جاهزة لا تشبه منتجك ولا مكانك؟ استوديو تصوير في الرياض بفريق ومعدات داخلية: منتجات وشركات وفعاليات وتصوير جوي، تدخل صوره مباشرة في موقعك وحملاتك.',
     },
     name: 'استوديو التصوير',
     hero: {
       h1: { text: 'استوديو تصوير داخلي، بفريقنا ومعداتنا', acc: 'استوديو تصوير' },
-      lead: 'نصوّر منتجاتك وفريقك ومكانك وفعالياتك بفريق تصوير داخلي ومعدات نملكها، فتحصل على صور حقيقية تدخل مباشرة في موقعك وحملاتك وهويتك.',
+      lead: 'صور من الإنترنت يستخدمها منافسوك أيضاً، أو لقطات جوال لا تليق بمنتجك، ومصور مستقل يسلّم ملفات لا يعرف أين ستُستخدم. نصوّر منتجاتك وفريقك ومكانك وفعالياتك بفريق تصوير داخلي ومعدات نملكها، فتدخل الصور مباشرة في موقعك ومتجرك وحملاتك وهويتك.',
       secondary: { label: 'تصفح خدمات التصوير', href: '#offer' },
     },
     pain: {
       h2: { text: 'الصور الجاهزة تُفقد علامتك مصداقيتها', acc: 'الصور الجاهزة' },
-      text: 'المشتري السعودي يثق بما يراه. حين تستخدم صور الإنترنت نفسها التي يستخدمها منافسوك، تبدو منشأتك بلا كيان حقيقي. نوثّق بيئة عملك ومنتجاتك كما هي، بصور حصرية لك.',
+      text: 'المشتري السعودي يثق بما يراه. حين تعرض منتجك بصور الإنترنت نفسها التي يستخدمها منافسوك، أو بلقطات لا تُظهر تفاصيله، تبدو منشأتك بلا كيان حقيقي. نوثّق بيئة عملك ومنتجاتك كما هي، بصور حصرية لك جاهزة لكل قناة.',
     },
     offer: {
       h2: { text: 'خدمات التصوير والإنتاج', acc: 'التصوير' },
@@ -84,7 +84,7 @@ export const photo: Record<Lang, ServicePage> = {
         },
         {
           q: 'كم تكلفة جلسة التصوير؟',
-          a: 'تعتمد على نوع التصوير وعدد اللقطات والمواقع والمدة. نحدد السعر بعد الجلسة المعمارية في عرض مكتوب.',
+          a: 'تعتمد على نوع التصوير وعدد اللقطات والمواقع والمدة. نحدد السعر بعد جلسة التخطيط في عرض مكتوب.',
         },
         {
           q: 'متى نستلم الصور؟',
@@ -98,12 +98,16 @@ export const photo: Record<Lang, ServicePage> = {
           q: 'هل يمكن ربط التصوير بالتسويق والهوية؟',
           a: 'نعم. الصور التي ننتجها تدخل مباشرة في حملاتك ودليل هويتك وموقعك، لأن الفريق نفسه يدير هذه الخدمات.',
         },
+        {
+          q: 'كيف نبدأ؟',
+          a: 'اكتب لنا على واتساب ما تحتاج تصويره ولأي قناة. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط خلال ٤٨ ساعة، ثم تستلم عرضاً مكتوباً بالتكلفة خلال ٥ أيام.',
+        },
       ],
     },
     related: ['marketing', 'brand', 'video'],
     close: {
       h2: { text: 'صوّر منشأتك كما هي فعلاً', acc: 'كما هي' },
-      text: 'في الجلسة نحدد ما تحتاج تصويره، وأين، ولأي قناة. نرد على طلبك خلال ٤ ساعات عمل.',
+      text: 'اكتب لنا على واتساب ما تحتاج تصويره: منتجات، أو فريق، أو مكان، أو فعالية. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نتفق فيها على ما نصوّره، وأين، ولأي قناة.',
     },
   },
   en: {
@@ -112,17 +116,17 @@ export const photo: Record<Lang, ServicePage> = {
     meta: {
       title: 'Photography studio in Riyadh | LUBB Integrated',
       description:
-        'Corporate photography in Riyadh from an in-house team with its own equipment: product shoots, team and leadership portraits, events, drone and video work.',
+        'Stock photos that look nothing like your product? A Riyadh photo studio with its own team and equipment: products, people, events and drone, ready for your website.',
     },
     name: 'Photo studio',
     hero: {
       h1: { text: 'An in-house photography studio, with our own team', acc: 'photography studio' },
-      lead: 'We photograph your products, team, space and events with an in-house photography team and equipment we own, so you get real images that go straight into your website, campaigns and brand.',
+      lead: 'Stock images your competitors also use, phone shots that undersell your product, and a freelancer who hands over files without knowing where they will be used. We photograph your products, team, space and events with an in-house team and equipment we own, so real images go straight into your website, store, campaigns and brand.',
       secondary: { label: 'See photography services', href: '#offer' },
     },
     pain: {
       h2: { text: 'Stock photos cost your brand its credibility', acc: 'Stock photos' },
-      text: 'Buyers trust what they can see. When you use the same stock images as your competitors, your company looks like it has no real presence. We document your workplace and products as they are, in images that belong only to you.',
+      text: 'Buyers trust what they can see. When you show your product in the same stock images your competitors use, or in shots that hide its details, your company looks like it has no real presence. We document your workplace and products as they are, in images that belong only to you and are ready for every channel.',
     },
     offer: {
       h2: { text: 'Photography and production services', acc: 'Photography' },
@@ -181,7 +185,7 @@ export const photo: Record<Lang, ServicePage> = {
         },
         {
           q: 'How much does a photo shoot cost?',
-          a: 'It depends on the type of shoot, the number of images, the locations and the duration. We set the price after the architecture session, in a written proposal.',
+          a: 'It depends on the type of shoot, the number of images, the locations and the duration. We set the price after the planning session, in a written proposal.',
         },
         {
           q: 'When do we receive the photos?',
@@ -195,12 +199,16 @@ export const photo: Record<Lang, ServicePage> = {
           q: 'Can the shoot feed our marketing and brand?',
           a: 'Yes. The images we produce go straight into your campaigns, brand guide and website, because the same team runs those services.',
         },
+        {
+          q: 'How do we start?',
+          a: 'Message us on WhatsApp with what you need photographed and for which channel. We reply within 4 business hours to set a planning session within 48 hours, and you receive a written proposal with the cost within 5 days.',
+        },
       ],
     },
     related: ['marketing', 'brand', 'video'],
     close: {
       h2: { text: 'Show your company as it really is', acc: 'as it really is' },
-      text: 'In the session we set what you need photographed, where, and for which channel. We reply to your request within 4 business hours.',
+      text: 'Message us on WhatsApp with what you need photographed: products, people, a space or an event. We reply within 4 business hours to set a planning session where we agree what to shoot, where, and for which channel.',
     },
   },
 };

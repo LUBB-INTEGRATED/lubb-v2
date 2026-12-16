@@ -7,19 +7,19 @@ export const erp: Record<Lang, ServicePage> = {
     id: 'erp',
     slug: 'erp-transformation',
     meta: {
-      title: 'نظام ERP للشركات السعودية | لُبّ المتكاملة',
+      title: 'نظام ERP للشركات في السعودية | لُبّ المتكاملة',
       description:
-        'نظام ERP للشركات السعودية يجمع المبيعات والمشاريع والعقود والمالية في مكان واحد، مبني مع مراعاة متطلبات الفوترة الإلكترونية، ومعه مساعد ذكي على تيليجرام.',
+        'المبيعات في ملف والمخزون في ملف آخر والفواتير تُكتب يدوياً؟ نبني في الرياض نظام ERP يجمع المبيعات والمشاريع والعقود والمالية، مع مراعاة متطلبات الفوترة الإلكترونية.',
     },
     name: 'أنظمة ERP',
     hero: {
-      h1: { text: 'أدر منشأتك بنظام بُني لها، لا بجداول إكسيل', acc: 'بنظام بُني لها' },
-      lead: 'نظام ERP واحد يربط مبيعاتك بمشاريعك وعقودك وفواتيرك، مبني مع مراعاة متطلبات الفوترة الإلكترونية من زاتكا. تتابعه من أي مكان، وتطلب منه بالعربية عبر تيليجرام.',
+      h1: { text: 'نظام ERP يجمع منشأتك في مكان واحد', acc: 'مكان واحد' },
+      lead: 'المبيعات في ملف، والمخزون في ملف آخر، والفواتير تُكتب يدوياً، وأرقام آخر الشهر لا تتطابق. نبني لك نظام ERP واحداً يربط مبيعاتك بمشاريعك وعقودك وفواتيرك، مع مراعاة متطلبات الفوترة الإلكترونية من زاتكا، وتطلب منه ما تريد بالعربية عبر تيليجرام.',
       secondary: { label: 'ما يشمله النظام', href: '#offer' },
     },
     pain: {
       h2: { text: 'جداول إكسيل لا تكفي لإدارة منشأة تنمو', acc: 'جداول إكسيل' },
-      text: 'عندما تنفصل المبيعات عن المالية، وتتوزع بيانات العملاء بين واتساب والملفات المتفرقة، تُبنى القرارات على التخمين. أرقام المبيعات لا تطابق المخزون، والفواتير تُصدر يدوياً، ولا أحد يرى الصورة كاملة. نظام لُبّ يجمع هذه الأطراف في شاشة واحدة.',
+      text: 'تسأل عن مبيعات الأسبوع فتنتظر حتى يجمعها أحد من ثلاثة ملفات. عرض السعر في واتساب، والعقد في البريد، والفاتورة تُكتب يدوياً، وأرقام المبيعات لا تطابق المخزون. عندما تنفصل المبيعات عن المالية تُبنى القرارات على التخمين، ولا أحد يرى الصورة كاملة. نظام لُبّ يجمع هذه الأطراف في شاشة واحدة.',
     },
     offer: {
       h2: { text: 'ما يشمله نظام لُبّ ERP', acc: 'لُبّ ERP' },
@@ -71,13 +71,14 @@ export const erp: Record<Lang, ServicePage> = {
         { q: 'هل تبنون نظاماً جديداً أم تطبقون Odoo أو Dynamics؟', a: 'حسب حالتك. أحياناً يكفي تطبيق نظام قائم، وأحياناً تحتاج نظاماً مبنياً على طريقة عملك. نوصي بأحدهما بعد الجلسة ونشرح السبب.' },
         { q: 'ماذا يفعل المساعد الذكي على تيليجرام؟', a: 'مساعد يفهم العربية، تطلب منه إصدار فاتورة أو تلخيص مبيعات اليوم فينفّذ داخل نظامك. نعرضه عليك حياً في الجلسة إن أردت.' },
         { q: 'ماذا يحدث لبياناتنا الحالية؟', a: 'ننقلها إلى النظام الجديد على مراحل، ونراجعها معك قبل الانتقال الكامل، حتى لا يتوقف العمل.' },
-        { q: 'كم تكلفة النظام؟', a: 'لا نعرض الأسعار على الموقع. التكلفة تعتمد على الوحدات وعدد المستخدمين ونطاق الربط ونقل البيانات، وتصلك في عرض مكتوب خلال ٥ أيام من الجلسة.' },
+        { q: 'من يدعمنا بعد تشغيل النظام؟', a: 'نحن. بعد التشغيل نقدم دعماً شهرياً بثلاثة مستويات: أساسي بـ٨ ساعات شهرياً، وقياسي بـ٢٠ ساعة شهرياً، وأولوية دون حد للساعات مع استجابة خلال ٤ ساعات. تختار المستوى الذي يناسب حجم استخدامك.' },
+        { q: 'كم تكلفة النظام؟', a: 'لا نعرض الأسعار على الموقع. التكلفة تعتمد على الوحدات وعدد المستخدمين ونطاق الربط ونقل البيانات، وتصلك في عرض مكتوب خلال ٥ أيام من جلسة التخطيط.' },
       ],
     },
     related: ['automation', 'web', 'cloud'],
     close: {
-      h2: { text: 'نظامك القادم يبدأ بجلسة معمارية', acc: 'جلسة معمارية' },
-      text: 'نراجع معك عملياتك الحالية وأين تتعطل، ونرسم النظام الذي تحتاجه. نرد على طلبك خلال ٤ ساعات عمل.',
+      h2: { text: 'أين تتعطل عملياتك اليوم؟', acc: 'عملياتك' },
+      text: 'اكتب لنا على واتساب أين يتعطل العمل عندك: في المبيعات، أو المخزون، أو الفواتير. نرد خلال ٤ ساعات عمل لنحدد موعد جلسة التخطيط، ونرسم معك فيها النظام الذي تحتاجه.',
     },
   },
   en: {
@@ -86,17 +87,17 @@ export const erp: Record<Lang, ServicePage> = {
     meta: {
       title: 'ERP System for Saudi Businesses | LUBB Integrated',
       description:
-        'An ERP system for Saudi businesses: sales, projects, contracts and finance in one place, built with ZATCA e-invoicing in mind, with an AI assistant on Telegram.',
+        'Sales in one file, stock in another, invoices typed by hand? We build ERP systems in Riyadh for sales, projects, contracts and finance, with ZATCA in mind.',
     },
     name: 'ERP systems',
     hero: {
-      h1: { text: 'Run your company on a system built for it', acc: 'built for it' },
-      lead: 'One ERP that connects sales, projects, contracts and invoices, built with ZATCA e-invoicing (Phase 2) requirements in mind. Check it from anywhere, and ask it for things in Arabic on Telegram.',
+      h1: { text: 'An ERP that puts your whole company in one place', acc: 'one place' },
+      lead: 'Sales in one file, stock in another, invoices typed up by hand, and the month-end figures never quite match. We build one ERP that connects sales, projects, contracts and invoices, built with ZATCA e-invoicing (Phase 2) requirements in mind, and you can ask it for things in Arabic on Telegram.',
       secondary: { label: 'What the system covers', href: '#offer' },
     },
     pain: {
       h2: { text: 'Spreadsheets cannot run a growing company', acc: 'Spreadsheets' },
-      text: 'When sales are cut off from finance and customer data sits across WhatsApp chats and loose files, decisions are made on guesswork. Sales figures do not match stock, invoices are issued by hand, and nobody sees the whole picture. The LUBB system brings these parts onto one screen.',
+      text: 'You ask for this week’s sales and wait while someone pulls them together from three files. The quotation is in WhatsApp, the contract in email, the invoice typed up by hand, and sales figures do not match stock. When sales are cut off from finance, decisions are made on guesswork and nobody sees the whole picture. The LUBB system brings these parts onto one screen.',
     },
     offer: {
       h2: { text: 'What the LUBB ERP covers', acc: 'LUBB ERP' },
@@ -148,13 +149,14 @@ export const erp: Record<Lang, ServicePage> = {
         { q: 'Do you build a new system or implement Odoo or Dynamics?', a: 'It depends on your case. Sometimes an existing system is enough; sometimes you need one built around how you work. We recommend one after the session and explain why.' },
         { q: 'What does the Telegram AI assistant do?', a: 'It understands Arabic. Ask it to issue an invoice or summarise today’s sales and it does it inside your system. We can show it to you live in the session.' },
         { q: 'What happens to our existing data?', a: 'We move it to the new system in stages and review it with you before the full switch, so work does not stop.' },
-        { q: 'How much does the system cost?', a: 'We do not publish prices. Cost depends on modules, number of users, integrations and data migration, and you receive it in a written proposal within 5 days of the session.' },
+        { q: 'Who supports us once the system is live?', a: 'We do. After go-live we offer monthly support at three levels: Basic at 8 hours a month, Standard at 20 hours a month, and Priority with no hour cap and a response within 4 hours. You pick the level that fits your use.' },
+        { q: 'How much does the system cost?', a: 'We do not publish prices. Cost depends on modules, number of users, integrations and data migration, and you receive it in a written proposal within 5 days of the planning session.' },
       ],
     },
     related: ['automation', 'web', 'cloud'],
     close: {
-      h2: { text: 'Your next system starts with an architecture session', acc: 'architecture session' },
-      text: 'We go through your current operations and where they break, and map the system you need. We reply to your request within 4 business hours.',
+      h2: { text: 'Where do your operations get stuck?', acc: 'operations' },
+      text: 'Tell us on WhatsApp where work gets stuck: sales, stock or invoicing. We reply within 4 business hours to set up a planning session, where we map the system you need with you.',
     },
   },
 };

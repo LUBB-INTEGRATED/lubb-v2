@@ -1,5 +1,6 @@
 // Homepage chapters added for search, answer engines and the story spine (IA v2 §8, §12):
 // a direct definition of LUBB, the three business types, links into the inner pages, and the homepage FAQ.
+// about.answer[0] is quoted on its own in /llms.txt, so it must stand alone as a complete answer.
 // Proof or silence: every fact below is in PRODUCT.md; nothing is invented.
 import type { Faq, Heading, Lang } from '@/lib/site/types';
 
@@ -18,23 +19,23 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
     about: {
       h2: { text: 'ما هي لُبّ المتكاملة؟', acc: 'لُبّ' },
       answer: [
-        'لُبّ المتكاملة شركة سعودية مقرها الرياض، تبني التشغيل الرقمي الكامل للمنشآت وتشغّله معها: الموقع والمتجر، ونظام ERP، والأتمتة وربط المنصات، والبنية السحابية، والهوية، والتسويق، والإنتاج المرئي والتصوير.',
-        'تعمل الخدمات الثماني كمنظومة واحدة يبنيها فريق واحد، بعقد واحد ونقطة مسؤولية واحدة، بدل خمس جهات منفصلة. نبني بالعربية والإنجليزية، ومع مراعاة متطلبات الفوترة الإلكترونية (زاتكا) ونظام حماية البيانات الشخصية.',
+        'لُبّ المتكاملة شركة سعودية مقرها الرياض، يبني فريقها الواحد للمنشآت موقعها ونظام ERP والأتمتة والبنية السحابية والهوية والتسويق والإنتاج المرئي والتصوير، ثم يشغّلها معها بعد الإطلاق. بدل أن تدير المنشأة عملها بين Excel وواتساب وعدة موردين لا يتصل أحدهم بالآخر، تتعامل مع جهة واحدة بعقد واحد ونقطة مسؤولية واحدة.',
+        'الخدمات الثماني تعمل كمنظومة واحدة: ما تبنيه في الموقع يصل إلى النظام، وما يصل إلى النظام تنقله الأتمتة دون نسخ يدوي. نبني بالعربية والإنجليزية، ومع مراعاة متطلبات الفوترة الإلكترونية (زاتكا) ونظام حماية البيانات الشخصية، ونخدم السعودية وعملاء في هولندا.',
       ],
       facts: [
         { k: 'المقر', v: 'الرياض، المملكة العربية السعودية' },
         { k: 'الأسواق', v: 'السعودية، وهولندا عبر شريك مقيم هناك' },
-        { k: 'الخدمات', v: 'ثماني خدمات بفريق واحد' },
+        { k: 'الخدمات', v: 'ثماني خدمات بفريق واحد وعقد واحد' },
         { k: 'اللغات', v: 'العربية والإنجليزية' },
-        { k: 'الرد', v: 'خلال ٤ ساعات عمل' },
+        { k: 'التواصل', v: 'واتساب، والرد خلال ٤ ساعات عمل' },
       ],
     },
     solutions: {
       h2: { text: 'حلول حسب نوع منشأتك', acc: 'منشأتك' },
-      lead: 'لكل مرحلة احتياج مختلف. اختر ما يشبه شركتك، ونريك الخدمات التي تبدأ بها.',
+      lead: 'شركة ناهضة، أو متجر إلكتروني، أو منشأة كبيرة: لكل منها ما يعطّلها. اختر الأقرب لمنشأتك، ونريك الخدمات التي تبدأ بها.',
     },
     allServices: 'كل الخدمات',
-    allWork: 'كل دراسات الحالة',
+    allWork: 'كل الأعمال',
     workLead: 'شاشات حقيقية من مشاريع سلّمناها. افتح أي مشروع لترى ما بنيناه.',
     assistantMore: 'كيف يعمل داخل نظام ERP',
     faq: {
@@ -45,8 +46,12 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
           a: 'ثماني خدمات بفريق واحد: تطوير المواقع والمتاجر، وأنظمة ERP، والأتمتة وربط المنصات، والبنية التحتية والسحابة، والهوية والتصميم، والتسويق والمحتوى، والإنتاج المرئي، والتصوير. يمكنك البدء بخدمة واحدة وإضافة الباقي حين تحتاجه.',
         },
         {
+          q: 'كيف أبدأ مع لُبّ؟',
+          a: 'راسلنا على واتساب. اكتب لنا ما الذي يعطّل عملك اليوم، ونرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط. وإن كنت تفضّل النموذج، اترك بياناتك ونتواصل معك في المدة نفسها.',
+        },
+        {
           q: 'لماذا جهة واحدة بدل عدة موردين؟',
-          a: 'لأن الفجوات بين الموقع والنظام المحاسبي والتسويق هي حيث تضيع البيانات والوقت. فريق واحد يبني الأجزاء ويربطها ببعض، ويتحمل مسؤولية النتيجة كاملة.',
+          a: 'لأن الفجوات بين الموردين هي حيث تضيع البيانات والوقت. حين يكون الموقع عند جهة، والنظام المحاسبي عند أخرى، والتسويق عند ثالثة، لا أحد يملك الصورة كاملة. فريق واحد يبني الأجزاء ويربطها ببعض، ويتحمل مسؤولية النتيجة كاملة.',
         },
         {
           q: 'هل تعملون مع متاجر سلة وزد؟',
@@ -58,11 +63,15 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
         },
         {
           q: 'هل تعرضون الأسعار على الموقع؟',
-          a: 'لا. نحدد التكلفة بعد الجلسة المعمارية، حين نفهم أنظمتك الحالية وما تحتاجه. تستلم عرضاً مكتوباً خلال ٥ أيام عمل، ولا نسألك عن الميزانية قبل ذلك.',
+          a: 'لا. نحدد التكلفة بعد جلسة التخطيط، حين نفهم أنظمتك الحالية وما تحتاجه. تستلم عرضاً مكتوباً خلال ٥ أيام عمل، ولا نسألك عن الميزانية قبل ذلك.',
         },
         {
           q: 'ماذا يحدث بعد أن أتواصل معكم؟',
-          a: 'نرد خلال ٤ ساعات عمل، ونعقد جلسة معمارية خلال ٤٨ ساعة، ثم ترسل لك خطة مكتوبة بالأجزاء والمراحل والتكلفة خلال ٥ أيام عمل.',
+          a: 'ثلاث خطوات بمواعيد واضحة: نرد خلال ٤ ساعات عمل، ونعقد جلسة تخطيط خلال ٤٨ ساعة، ثم تستلم خطة مكتوبة بالأجزاء والمراحل والتكلفة خلال ٥ أيام عمل.',
+        },
+        {
+          q: 'من يشغّل المنظومة بعد الإطلاق؟',
+          a: 'الفريق نفسه الذي بناها. نبقى مسؤولين معك عن تشغيلها وتطويرها، فلا تبحث عن مورد جديد حين تحتاج تعديلاً أو يحدث خلل.',
         },
         {
           q: 'هل تعملون مع شركات خارج الرياض؟',
@@ -75,23 +84,23 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
     about: {
       h2: { text: 'What is LUBB Integrated?', acc: 'LUBB Integrated' },
       answer: [
-        'LUBB Integrated is a Saudi company based in Riyadh that builds and runs a business’s whole digital operation: website and store, ERP system, automation and platform integration, cloud infrastructure, brand identity, marketing, video and photography.',
-        'The eight services work as one system, built by one team under one contract and one point of accountability, instead of five separate vendors. We build in Arabic and English, with ZATCA e-invoicing and PDPL requirements in mind.',
+        'LUBB Integrated is a Saudi company based in Riyadh whose single team builds a business’s website, ERP system, automation, cloud infrastructure, brand, marketing, video and photography, then runs them with the business after launch. Instead of running operations across Excel, WhatsApp and several vendors that do not talk to each other, the business deals with one team under one contract and one point of accountability.',
+        'The eight services work as one system: what comes in through the website reaches the ERP, and automation moves data between them without copy and paste. We build in Arabic and English, with ZATCA e-invoicing and PDPL requirements in mind, and serve Saudi Arabia and clients in the Netherlands.',
       ],
       facts: [
         { k: 'Headquarters', v: 'Riyadh, Saudi Arabia' },
         { k: 'Markets', v: 'Saudi Arabia, and the Netherlands through a partner based there' },
-        { k: 'Services', v: 'Eight services, one team' },
+        { k: 'Services', v: 'Eight services, one team, one contract' },
         { k: 'Languages', v: 'Arabic and English' },
-        { k: 'Reply', v: 'Within 4 business hours' },
+        { k: 'Contact', v: 'WhatsApp, with a reply within 4 business hours' },
       ],
     },
     solutions: {
       h2: { text: 'Solutions by type of business', acc: 'business' },
-      lead: 'Each stage needs something different. Pick the one that looks like your company, and see where to start.',
+      lead: 'A scale-up, an online store or an established company: each gets stuck in a different place. Pick the one that looks like yours, and see which services to start with.',
     },
     allServices: 'All services',
-    allWork: 'All case studies',
+    allWork: 'All work',
     workLead: 'Real screens from projects we delivered. Open any project to see what we built.',
     assistantMore: 'How it works inside the ERP',
     faq: {
@@ -102,8 +111,12 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
           a: 'Eight services with one team: websites and online stores, ERP systems, automation and platform integration, IT infrastructure and cloud, brand and design, marketing and content, visual production, and photography. You can start with one service and add the rest when you need them.',
         },
         {
+          q: 'How do I start with LUBB?',
+          a: 'Message us on WhatsApp. Tell us what is slowing your business down today, and we reply within 4 business hours to set a planning session. If you prefer the form, leave your details and we contact you within the same time.',
+        },
+        {
           q: 'Why one company instead of several vendors?',
-          a: 'Because the gaps between the website, the accounting system and marketing are where data and time get lost. One team builds the parts, connects them, and is accountable for the whole result.',
+          a: 'Because the gaps between vendors are where data and time get lost. When the website sits with one vendor, the accounting system with another and marketing with a third, nobody owns the whole picture. One team builds the parts, connects them, and is accountable for the whole result.',
         },
         {
           q: 'Do you work with Salla and Zid stores?',
@@ -115,11 +128,15 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
         },
         {
           q: 'Do you show prices on the website?',
-          a: 'No. We set the cost after the architecture session, once we understand your current systems and what you need. You receive a written proposal within 5 working days, and we do not ask for a budget before that.',
+          a: 'No. We set the cost after the planning session, once we understand your current systems and what you need. You receive a written proposal within 5 working days, and we do not ask for a budget before that.',
         },
         {
           q: 'What happens after I get in touch?',
-          a: 'We reply within 4 business hours, hold an architecture session within 48 hours, and send you a written plan with the parts, phases and cost within 5 working days.',
+          a: 'Three steps with clear timings: we reply within 4 business hours, hold a planning session within 48 hours, and send you a written plan with the parts, phases and cost within 5 working days.',
+        },
+        {
+          q: 'Who runs the system after launch?',
+          a: 'The same team that built it. We stay responsible with you for running and developing it, so you are not looking for a new vendor when you need a change or something breaks.',
         },
         {
           q: 'Do you work with companies outside Riyadh?',

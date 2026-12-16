@@ -9,13 +9,13 @@ import type { Lang, AboutPage, ContactPage, PartnersPage } from '@/lib/site/type
 export const ABOUT: Record<Lang, AboutPage> = {
   ar: {
     meta: {
-      title: 'من نحن | لُبّ المتكاملة',
+      title: 'من نحن: فريق رقمي واحد في الرياض | لُبّ المتكاملة',
       description:
-        'لُبّ المتكاملة شركة سعودية مقرها الرياض، تبني وتشغّل المنظومة الرقمية للشركات بفريق واحد ومسؤولية واحدة. تعرّف على معنى الاسم وقيمنا وطريقة عملنا.',
+        'لُبّ المتكاملة شركة سعودية في الرياض تبني موقعك وأنظمتك وأتمتتك وهويتك بفريق واحد وعقد واحد، وتشغّلها معك بعد الإطلاق. تعرّف على معنى الاسم وقيمنا وطريقة عملنا.',
     },
     hero: {
       h1: { text: 'لُبّ: نذهب إلى جوهر عملك', acc: 'جوهر' },
-      lead: 'شركة سعودية مقرها الرياض، تبني وتشغّل المنظومة الرقمية للشركات: الموقع والأنظمة والأتمتة والبنية التحتية والهوية والمحتوى، بفريق واحد ومسؤولية واحدة.',
+      lead: 'أغلب المنشآت توزّع عملها الرقمي على عدة جهات، فتضيع المسؤولية بينها ويدفع صاحب المنشأة ثمن كل فجوة. لُبّ شركة سعودية مقرها الرياض، فريق واحد يبني الموقع والأنظمة والأتمتة والبنية التحتية والهوية والمحتوى، ويشغّلها معك بمسؤولية واحدة.',
       secondary: { label: 'قيمنا', href: '#values' },
     },
     name: {
@@ -35,35 +35,35 @@ export const ABOUT: Record<Lang, AboutPage> = {
     },
     model: {
       h2: { text: 'فريق واحد ونقطة مسؤولية واحدة', acc: 'نقطة مسؤولية واحدة' },
-      text: 'لا نوزع مشروعك على موردين لا يعرف أحدهم الآخر. فريق واحد يصمم الهوية، ويبني الموقع والنظام والأتمتة، ويجهّز البنية التحتية، ثم يشغّل ذلك معك بعد الإطلاق. تتعامل مع جهة واحدة، بعقد واحد، تعرف كل جزء في منظومتك وكيف يتصل بالبقية.',
+      text: 'لا نوزع مشروعك على موردين لا يعرف أحدهم الآخر، ولا نترك فريقك ينسخ البيانات بينهم. فريق واحد يصمم الهوية، ويبني الموقع والنظام والأتمتة، ويجهّز البنية التحتية، ثم يشغّل ذلك معك بعد الإطلاق. تتعامل مع جهة واحدة، بعقد واحد، تعرف كل جزء في منظومتك وكيف يتصل بالبقية.',
     },
     markets: {
       h2: { text: 'من الرياض إلى هولندا', acc: 'هولندا' },
       items: [
         {
           title: 'الرياض، المملكة العربية السعودية',
-          text: 'مقرنا الرئيسي، ومنه نخدم الشركات في المملكة. نعمل بالعربية أولاً، ونبني مع مراعاة متطلبات زاتكا ونظام حماية البيانات الشخصية.',
+          text: 'مقرنا الرئيسي، ومنه نخدم الشركات في مختلف مدن المملكة. نعمل بالعربية أولاً، ونبني مع مراعاة متطلبات زاتكا ونظام حماية البيانات الشخصية.',
         },
         {
           title: 'هولندا',
-          text: 'نخدم عملاءنا في هولندا عبر شريك من لُبّ يعيش ويعمل هناك، وبالإنجليزية.',
+          text: 'نخدم عملاءنا في هولندا بالإنجليزية عبر شريك من لُبّ يعيش ويعمل هناك، لا عبر مكتب.',
         },
       ],
     },
     close: {
       h2: { text: 'تحدث مع الفريق الذي سيبني منظومتك', acc: 'الفريق' },
-      text: 'احجز جلسة معمارية لمشروعك. نرد خلال ٤ ساعات عمل، ونجلس معك خلال ٤٨ ساعة.',
+      text: 'اكتب لنا على واتساب ما الذي يعطّل عمل منشأتك اليوم. نرد خلال ٤ ساعات عمل، ونجلس معك في جلسة تخطيط خلال ٤٨ ساعة.',
     },
   },
   en: {
     meta: {
-      title: 'About us | LUBB Integrated',
+      title: 'About LUBB: one digital team in Riyadh | LUBB Integrated',
       description:
-        'LUBB Integrated is a Saudi company based in Riyadh that builds and runs a business’s whole digital operation, with one team and one point of accountability.',
+        'LUBB Integrated is a Saudi company in Riyadh that builds your website, systems, automation and brand with one team and one contract, then runs them with you.',
     },
     hero: {
       h1: { text: 'LUBB: we go to the core of your business', acc: 'core' },
-      lead: 'A Saudi company based in Riyadh that builds and runs a business’s digital operation: website, systems, automation, infrastructure, brand and content, with one team and one point of accountability.',
+      lead: 'Most businesses spread their digital work across several vendors, so accountability falls between them and the owner pays for every gap. LUBB is a Saudi company based in Riyadh: one team that builds the website, systems, automation, infrastructure, brand and content, and runs them with you under one point of accountability.',
       secondary: { label: 'Our values', href: '#values' },
     },
     name: {
@@ -83,7 +83,7 @@ export const ABOUT: Record<Lang, AboutPage> = {
     },
     model: {
       h2: { text: 'One team, one point of accountability', acc: 'one point of accountability' },
-      text: 'We do not spread your project across vendors who have never met. One team designs the brand, builds the website, the system and the automation, sets up the infrastructure, then runs it all with you after launch. You deal with one party, under one contract, that knows every part of your system and how it connects.',
+      text: 'We do not spread your project across vendors who have never met, or leave your team copying data between them. One team designs the brand, builds the website, the system and the automation, sets up the infrastructure, then runs it all with you after launch. You deal with one party, under one contract, that knows every part of your system and how it connects.',
     },
     markets: {
       h2: { text: 'From Riyadh to the Netherlands', acc: 'the Netherlands' },
@@ -94,13 +94,13 @@ export const ABOUT: Record<Lang, AboutPage> = {
         },
         {
           title: 'The Netherlands',
-          text: 'We serve clients in the Netherlands through a LUBB partner who lives and works there, in English.',
+          text: 'We serve clients in the Netherlands in English through a LUBB partner who lives and works there, not through an office.',
         },
       ],
     },
     close: {
       h2: { text: 'Talk to the team that will build your system', acc: 'team' },
-      text: 'Book an architecture session. We reply within 4 business hours and meet you within 48 hours.',
+      text: 'Tell us on WhatsApp what is slowing your business down today. We reply within 4 business hours and hold a planning session with you within 48 hours.',
     },
   },
 };
@@ -110,17 +110,17 @@ export const ABOUT: Record<Lang, AboutPage> = {
 export const CONTACT: Record<Lang, ContactPage> = {
   ar: {
     meta: {
-      title: 'تواصل معنا | لُبّ المتكاملة',
+      title: 'تواصل معنا على واتساب | لُبّ المتكاملة',
       description:
-        'أخبرنا عن منشأتك والتحدي الذي تواجهه. نرد خلال ٤ ساعات عمل، ونجلس معك في جلسة معمارية خلال ٤٨ ساعة، وتستلم عرضاً مكتوباً لمشروعك خلال ٥ أيام عمل.',
+        'اكتب لنا على واتساب ما الذي يعطّل عمل منشأتك. نرد خلال ٤ ساعات عمل، ونعقد معك جلسة تخطيط خلال ٤٨ ساعة، وتستلم عرضاً مكتوباً لمشروعك خلال ٥ أيام عمل.',
     },
-    h1: { text: 'لنبدأ المحادثة', acc: 'المحادثة' },
-    lead: 'أخبرنا عن منشأتك والتحدي الذي تواجهه. نرد خلال ٤ ساعات عمل، ويمكنك أيضاً مراسلتنا مباشرة على واتساب.',
+    h1: { text: 'أخبرنا ما الذي يعطّل عملك', acc: 'يعطّل' },
+    lead: 'واتساب أسهل طريق إلينا: اكتب لنا ما الذي يبطئ منشأتك اليوم، ونرد خلال ٤ ساعات عمل. وإن كنت تفضّل النموذج، اترك بياناتك ونتواصل معك على واتساب أو البريد في المدة نفسها.',
     next: {
       h2: { text: 'ما يحدث بعد رسالتك', acc: 'رسالتك' },
       steps: [
-        { title: 'رد خلال ٤ ساعات عمل', text: 'نقرأ طلبك ونرد عليك لنحدد موعد الجلسة.' },
-        { title: 'جلسة معمارية خلال ٤٨ ساعة', text: 'نفهم أنظمتك الحالية وما يربط بينها، ونرسم معك المنظومة التي تحتاجها.' },
+        { title: 'رد خلال ٤ ساعات عمل', text: 'نقرأ رسالتك على واتساب أو طلبك من النموذج، ونرد عليك لنحدد موعد جلسة التخطيط.' },
+        { title: 'جلسة تخطيط خلال ٤٨ ساعة', text: 'نفهم أنظمتك الحالية وأين ينقطع الربط بينها، ونرسم معك المنظومة التي تحتاجها.' },
         { title: 'عرض مكتوب خلال ٥ أيام عمل', text: 'خطة بأجزاء المنظومة ومراحلها وتكلفتها، ثم تقرر.' },
       ],
     },
@@ -128,12 +128,20 @@ export const CONTACT: Record<Lang, ContactPage> = {
       h2: { text: 'أسئلة قبل التواصل', acc: 'التواصل' },
       items: [
         {
+          q: 'كيف أبدأ التواصل معكم؟',
+          a: 'واتساب. اكتب لنا ما الذي يعطّل عملك، ونرد خلال ٤ ساعات عمل لنحدد جلسة التخطيط. وإن كنت تفضّل النموذج، نتواصل معك على واتساب أو البريد في المدة نفسها.',
+        },
+        {
+          q: 'هل يلزمني أن أعرف الخدمة التي أحتاجها قبل التواصل؟',
+          a: 'لا. صف المشكلة كما تراها، ويمكنك اختيار «لست متأكداً بعد» في النموذج. في جلسة التخطيط نحدد معك الخدمات التي تحتاجها ومن أين تبدأ.',
+        },
+        {
           q: 'هل تعرضون أسعاركم على الموقع؟',
-          a: 'لا. نبني لكل منشأة ما تحتاجه، فالتكلفة تُحسب بعد أن نفهم النطاق في الجلسة المعمارية. لهذا لا نسأل عن الميزانية في النموذج، وتجد التكلفة مفصلة في العرض المكتوب.',
+          a: 'لا. نبني لكل منشأة ما تحتاجه، فالتكلفة تُحسب بعد أن نفهم النطاق في جلسة التخطيط. لهذا لا نسأل عن الميزانية في النموذج، وتجد التكلفة مفصلة في العرض المكتوب.',
         },
         {
           q: 'في أي مدن ودول تعملون؟',
-          a: 'مقرنا الرياض، ونخدم الشركات في مختلف مدن المملكة. ونخدم عملاء في هولندا عبر شريك من لُبّ يعيش ويعمل هناك. ويمكن أن تتم الجلسة عن بُعد.',
+          a: 'مقرنا الرياض، ونخدم الشركات في مختلف مدن المملكة، ويمكن أن تتم الجلسة عن بُعد. ونخدم عملاء في هولندا عبر شريك من لُبّ يعيش ويعمل هناك.',
         },
         {
           q: 'ماذا أجهّز للجلسة؟',
@@ -141,7 +149,7 @@ export const CONTACT: Record<Lang, ContactPage> = {
         },
         {
           q: 'هل الجلسة الأولى مجانية؟',
-          a: 'الجلسة المعمارية الأولى لا تُلزمك بشيء. هدفها أن نفهم وضعك ونرسم المنظومة، ثم تقرر بعد استلام العرض المكتوب.',
+          a: 'جلسة التخطيط الأولى لا تُلزمك بشيء. هدفها أن نفهم وضعك ونرسم المنظومة، ثم تقرر بعد استلام العرض المكتوب.',
         },
         {
           q: 'هل سيلاحقني فريق مبيعات بالاتصالات؟',
@@ -152,17 +160,17 @@ export const CONTACT: Record<Lang, ContactPage> = {
   },
   en: {
     meta: {
-      title: 'Contact us | LUBB Integrated',
+      title: 'Contact us on WhatsApp | LUBB Integrated',
       description:
-        'Tell us about your business and its challenge. We reply within 4 business hours, hold an architecture session within 48 hours and send a proposal in 5 days.',
+        'Tell us on WhatsApp what is slowing your business down. We reply within 4 business hours, hold a planning session within 48 hours and send a proposal in 5 days.',
     },
-    h1: { text: 'Let’s start the conversation', acc: 'conversation' },
-    lead: 'Tell us about your business and the challenge you face. We reply within 4 business hours, and you can also message us directly on WhatsApp.',
+    h1: { text: 'Tell us what is slowing you down', acc: 'slowing you down' },
+    lead: 'WhatsApp is the easiest way to reach us: tell us what is holding your business back today, and we reply within 4 business hours. If you prefer the form, leave your details and we contact you on WhatsApp or email within the same time.',
     next: {
       h2: { text: 'What happens after your message', acc: 'your message' },
       steps: [
-        { title: 'A reply within 4 business hours', text: 'We read your request and reply to set the session.' },
-        { title: 'An architecture session within 48 hours', text: 'We learn your current systems and what connects them, and map the system you need with you.' },
+        { title: 'A reply within 4 business hours', text: 'We read your WhatsApp message or form request and reply to set the planning session.' },
+        { title: 'A planning session within 48 hours', text: 'We learn your current systems and where the links between them break, and map the system you need with you.' },
         { title: 'A written proposal within 5 working days', text: 'A plan with the parts of your system, its phases and its cost. Then you decide.' },
       ],
     },
@@ -170,12 +178,20 @@ export const CONTACT: Record<Lang, ContactPage> = {
       h2: { text: 'Questions before you get in touch', acc: 'get in touch' },
       items: [
         {
+          q: 'How do I get started?',
+          a: 'WhatsApp. Tell us what is slowing your business down and we reply within 4 business hours to set the planning session. If you prefer the form, we contact you on WhatsApp or email within the same time.',
+        },
+        {
+          q: 'Do I need to know which service I need before I get in touch?',
+          a: 'No. Describe the problem as you see it; the form even lets you choose “Not sure yet”. In the planning session we work out with you which services you need and where to start.',
+        },
+        {
           q: 'Do you publish your prices?',
-          a: 'No. We build what each business needs, so cost is set once we understand the scope in the architecture session. That is why the form does not ask for a budget, and why the written proposal spells out the cost.',
+          a: 'No. We build what each business needs, so cost is set once we understand the scope in the planning session. That is why the form does not ask for a budget, and why the written proposal spells out the cost.',
         },
         {
           q: 'Which cities and countries do you work in?',
-          a: 'We are based in Riyadh and serve companies across Saudi Arabia. We serve clients in the Netherlands through a LUBB partner who lives and works there. Sessions can take place remotely.',
+          a: 'We are based in Riyadh and serve companies across Saudi Arabia, and sessions can take place remotely. We serve clients in the Netherlands through a LUBB partner who lives and works there.',
         },
         {
           q: 'What should I prepare for the session?',
@@ -183,7 +199,7 @@ export const CONTACT: Record<Lang, ContactPage> = {
         },
         {
           q: 'Is the first session free?',
-          a: 'The first architecture session carries no commitment. Its purpose is to understand your situation and map the system; you decide after you receive the written proposal.',
+          a: 'The first planning session carries no commitment. Its purpose is to understand your situation and map the system; you decide after you receive the written proposal.',
         },
         {
           q: 'Will a sales team keep calling me?',
@@ -201,11 +217,11 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
     meta: {
       title: 'المنصات والتقنيات التي نبني عليها | لُبّ المتكاملة',
       description:
-        'منصات المتاجر والدفع والسحابة والشبكات وأنظمة ERP والتسويق والأتمتة التي نبني عليها ونربطها لعملائنا، مع فريق واحد يعرفها ويختار منها ما يناسب مشروعك.',
+        'متجر ودفع وشحن ومحاسبة على منصات لا تتصل ببعض؟ هذه المنصات التي يبني عليها فريقنا في الرياض ويربطها: سلة وزد والدفع والسحابة وأنظمة ERP والتسويق والأتمتة.',
     },
     hero: {
       h1: { text: 'المنصات والتقنيات التي نبني عليها', acc: 'التقنيات' },
-      lead: 'نعمل على منصات المتاجر والدفع والسحابة والشبكات وأنظمة ERP والتسويق والأتمتة. هذه قائمة بالأدوات التي نبني عليها ونربطها لعملائنا، لا قائمة شهادات أو اعتمادات.',
+      lead: 'كل منصة تعمل وحدها، وفريقك يربط بينها بالنسخ واللصق. هذه الأدوات التي نبني عليها ونربطها ببعض لعملائنا في المتاجر والدفع والسحابة والشبكات وأنظمة ERP والتسويق والأتمتة، وهي قائمة خبرة عملية لا قائمة شهادات أو اعتمادات.',
       secondary: { label: 'تصفّح التقنيات', href: '#groups' },
     },
     why: {
@@ -245,18 +261,18 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
     },
     close: {
       h2: { text: 'اختر التقنية المناسبة لمشروعك', acc: 'التقنية المناسبة' },
-      text: 'في الجلسة المعمارية نراجع الأدوات التي تعمل عليها اليوم، ونقترح ما يبقى وما يتغير ولماذا. نرد خلال ٤ ساعات عمل.',
+      text: 'أخبرنا على واتساب بالأدوات التي تعمل عليها اليوم وأين تتعطل. نرد خلال ٤ ساعات عمل لنحدد جلسة تخطيط نراجع فيها أدواتك، ونقترح ما يبقى وما يتغير ولماذا.',
     },
   },
   en: {
     meta: {
       title: 'Platforms and technologies we build on | LUBB Integrated',
       description:
-        'The commerce, payment, cloud, network, ERP, marketing and automation platforms we build on and integrate, with one team that knows them and picks what fits.',
+        'Store, payments, shipping and accounting on platforms that do not talk to each other? The platforms our Riyadh team builds on and connects, from Salla to ERP.',
     },
     hero: {
       h1: { text: 'The platforms and technologies we build on', acc: 'technologies' },
-      lead: 'We work across commerce, payments, cloud, networks, ERP, marketing and automation. This is a list of the tools we build on and integrate for clients, not a list of certifications.',
+      lead: 'Each platform works on its own, and your team links them by copy and paste. These are the tools we build on and connect for clients across commerce, payments, cloud, networks, ERP, marketing and automation: a list of hands-on experience, not a list of certifications.',
       secondary: { label: 'Browse the technologies', href: '#groups' },
     },
     why: {
@@ -296,7 +312,7 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
     },
     close: {
       h2: { text: 'Choose the right technology for your project', acc: 'right technology' },
-      text: 'In the architecture session we review the tools you run on today and propose what stays, what changes and why. We reply within 4 business hours.',
+      text: 'Tell us on WhatsApp which tools you run on today and where they break down. We reply within 4 business hours to set a planning session where we review your tools and propose what stays, what changes and why.',
     },
   },
 };
