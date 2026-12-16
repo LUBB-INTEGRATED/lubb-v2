@@ -5,6 +5,8 @@ import { ROUTES, SOLUTION_IDS, href, otherLang, servicePath, solutionPath } from
 import { SOLUTION_NAMES } from '@/lib/site/names';
 import { Acc } from './Acc';
 import { LubbLogo } from './LubbLogo';
+import { WaButton } from './WhatsAppIcon';
+import { waHref } from '@/lib/site/contact';
 
 const SOCIALS = [
   { name: 'Instagram', href: 'https://www.instagram.com/lubbintegrated' },
@@ -13,7 +15,7 @@ const SOCIALS = [
 ];
 
 /** The site footer: a closing line with the booking action, the sitemap columns, the legal line, the giant mark. */
-export function Footer({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; path?: string; bookHref?: string }) {
+export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: HomeCopy; path?: string; bookHref?: string; topic?: string }) {
   const lang = c.lang;
   const t = CHROME[lang];
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
@@ -25,10 +27,13 @@ export function Footer({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; 
         <p className="ft__say">
           <Acc text={c.footer.tag} word={c.acc.tag} />
         </p>
-        <a className="btn" href={bookHref}>
-          {c.book}
-          <Arrow aria-hidden="true" />
-        </a>
+        <div className="ft__acts">
+          <WaButton href={waHref(lang, topic)} label={c.whatsapp.label} />
+          <a className="btn btn--quiet" href={bookHref}>
+            {c.book}
+            <Arrow aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div className="ft__top">
         <div className="ft__brand">
@@ -60,10 +65,10 @@ export function Footer({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; 
         </nav>
         <div className="ft__col">
           <h2>{c.footer.contact}</h2>
-          <a className="ul" href={to(ROUTES.contact)}>{t.contact}</a>
           <a className="ul" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-            {c.whatsapp.short}
+            {c.whatsapp.short} <span className="num" dir="ltr">+966 54 440 0598</span>
           </a>
+          <a className="ul" href={to(ROUTES.contact)}>{t.contact}</a>
           <span>{c.city}</span>
           <h2 className="ft__sub">{c.footer.follow}</h2>
           {SOCIALS.map((so) => (

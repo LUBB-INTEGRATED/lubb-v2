@@ -9,6 +9,8 @@ import { Pointer } from '@/components/site/Pointer';
 import { Acc, pad } from '@/components/site/Acc';
 import { CHROME } from '@/lib/site/chrome';
 import { href } from '@/lib/site/routes';
+import { waHref } from '@/lib/site/contact';
+import { WaButton } from '@/components/site/WhatsAppIcon';
 import type { Faq as FaqT, Group, Heading, Hero as HeroT, Item, Lang } from '@/lib/site/types';
 
 /** The forward arrow for the page's reading direction. */
@@ -16,8 +18,9 @@ export function Fwd({ lang }: { lang: Lang }) {
   return lang === 'ar' ? <ArrowLeft aria-hidden="true" /> : <ArrowRight aria-hidden="true" />;
 }
 
-/** Header, main, footer and pointer around a page. bookHref: '#booking' when the page ends in the booking section. */
-export function Shell({ lang, path, bookHref, children }: { lang: Lang; path: string; bookHref?: string; children: React.ReactNode }) {
+/** Header, main, footer and pointer around a page. bookHref: '#booking' when the page ends in the booking section.
+ *  topic: what the page's WhatsApp buttons open the chat about (a service or segment name). */
+export function Shell({ lang, path, bookHref, topic, children }: { lang: Lang; path: string; bookHref?: string; topic?: string; children: React.ReactNode }) {
   const c = HOME_COPY[lang];
   const book = bookHref ?? '#booking';
   return (
@@ -25,9 +28,9 @@ export function Shell({ lang, path, bookHref, children }: { lang: Lang; path: st
       <a className="skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} path={path} bookHref={book} />
+      <Header c={c} path={path} bookHref={book} topic={topic} />
       <main id="main">{children}</main>
-      <Footer c={c} path={path} bookHref={book} />
+      <Footer c={c} path={path} bookHref={book} topic={topic} />
       <Pointer />
     </>
   );
@@ -56,8 +59,9 @@ function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   );
 }
 
-/** The page hero: breadcrumb, the one headline with its lit word, lead, booking button and the reply note. */
-export function PageHero({ lang, hero, crumbs, service, aside }: { lang: Lang; hero: HeroT; crumbs: Crumb[]; service?: string; aside?: React.ReactNode }) {
+/** The page hero: breadcrumb, the one headline with its lit word, lead, the WhatsApp button (topic: what the chat opens
+ *  about), the page's own secondary link, and the reply note with the form as the backup. */
+export function PageHero({ lang, hero, crumbs, topic, aside }: { lang: Lang; hero: HeroT; crumbs: Crumb[]; topic?: string; aside?: React.ReactNode }) {
   const c = HOME_COPY[lang];
   return (
     <section className="ph" aria-labelledby="ph-h">
@@ -69,10 +73,7 @@ export function PageHero({ lang, hero, crumbs, service, aside }: { lang: Lang; h
             {hero.lead}
           </p>
           <div className="ph__acts rise" style={{ ['--d' as string]: 2 }}>
-            <a className="btn" href="#booking" data-service={service}>
-              {hero.primary}
-              <Fwd lang={lang} />
-            </a>
+            <WaButton href={waHref(lang, topic)} label={c.whatsapp.label} />
             {hero.secondary ? (
               <a className="btn btn--quiet" href={hero.secondary.href.startsWith('#') ? hero.secondary.href : href(lang, hero.secondary.href)}>
                 {hero.secondary.label}
@@ -81,6 +82,10 @@ export function PageHero({ lang, hero, crumbs, service, aside }: { lang: Lang; h
             <span className="note">
               <span className="pulse" aria-hidden="true" />
               {c.replyNote}
+              <span className="note__sep" aria-hidden="true">·</span>
+              <a className="ul" href="#booking">
+                {c.form.link}
+              </a>
             </span>
           </div>
         </div>

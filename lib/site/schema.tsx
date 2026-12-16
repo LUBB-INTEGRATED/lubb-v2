@@ -2,6 +2,7 @@
 // Only facts in PRODUCT.md: no ratings, reviews, phone, street address or prices.
 import { HOME_COPY } from '@/components/home/copy';
 import { SITE_CONFIG } from './config';
+import { WHATSAPP_NUMBER, waHref } from './contact';
 import { href, servicePath } from './routes';
 import type { Faq, Lang } from './types';
 
@@ -32,6 +33,14 @@ export function siteGraph(lang: Lang) {
           { '@type': 'Country', name: 'Saudi Arabia' },
           { '@type': 'Country', name: 'Netherlands' },
         ],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          telephone: `+${WHATSAPP_NUMBER}`,
+          url: waHref(lang),
+          availableLanguage: ['ar', 'en'],
+          areaServed: ['SA', 'NL'],
+        },
         knowsLanguage: ['ar', 'en'],
         knowsAbout: ['ERP', 'ZATCA e-invoicing', 'Next.js', 'Salla', 'Zid', 'Odoo', 'Microsoft Dynamics', 'Cloud infrastructure', 'Brand identity', 'Digital marketing', 'Video production', 'Photography'],
         sameAs: SAME_AS,

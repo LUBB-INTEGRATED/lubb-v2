@@ -1,4 +1,5 @@
-// Site-wide settings. The final domain is still open (docs mention lubb.sa); set APP_URL in the deployment.
+// Site-wide settings. The live site answers on www.lubbintegrated.com (Vercel); the bare domain still points
+// elsewhere, so canonicals, the sitemap and structured data use the www host. NEXT_PUBLIC_SITE_URL overrides it.
 export const SITE_CONFIG = {
-  url: process.env.APP_URL || 'https://lubbintegrated.com',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.lubbintegrated.com').replace(/\/$/, ''),
 };

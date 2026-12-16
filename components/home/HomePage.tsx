@@ -6,6 +6,8 @@ import { Booking } from '@/components/site/Booking';
 import { Footer } from '@/components/site/Footer';
 import { LubbLogo } from '@/components/site/LubbLogo';
 import { Pointer } from '@/components/site/Pointer';
+import { WaButton } from '@/components/site/WhatsAppIcon';
+import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
 import { CLIENTS, WORK } from './clients';
 import { HOME_STORY } from './story';
@@ -50,10 +52,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </p>
             <div className="hero__acts rise" style={{ ['--d' as string]: 3 }}>
               <div className="hero__btns">
-                <a className="btn" href="#booking">
-                  {c.book}
-                  <Arrow aria-hidden="true" />
-                </a>
+                <WaButton href={c.whatsapp.href} label={c.whatsapp.label} />
                 <a className="btn btn--quiet" href="#services">
                   {c.hero.secondary}
                 </a>
@@ -61,6 +60,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               <span className="note">
                 <span className="pulse" aria-hidden="true" />
                 {c.replyNote}
+                <span className="note__sep" aria-hidden="true">·</span>
+                <a className="ul" href="#booking">
+                  {c.form.link}
+                </a>
               </span>
             </div>
           </div>
@@ -95,7 +98,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </li>
               ))}
               <li className="clients__next">
-                <a href="#booking">
+                <a href={c.whatsapp.href} target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
                   {c.clients.next}
                   <Arrow aria-hidden="true" />
                 </a>
@@ -208,10 +211,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </h2>
               <p className="lead">{c.assistant.lead}</p>
               <div className="ai__acts">
-                <a className="btn btn--quiet" href="#booking" data-service="automation">
-                  {c.assistant.cta}
-                  <Arrow aria-hidden="true" />
-                </a>
+                <WaButton href={waHref(lang, c.assistant.window)} label={c.assistant.cta} quiet />
                 <a className="more" href={to(servicePath('erp'))}>
                   {st.assistantMore}
                   <Arrow aria-hidden="true" />

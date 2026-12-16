@@ -71,7 +71,9 @@ html[lang="en"] .sec__head--xl > h2 { grid-column: 1 / span 8; letter-spacing: -
 }
 
 /* a status line: a live dot and a short fact */
-.note { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-label); color: var(--muted); }
+.note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--t-label); color: var(--muted); }
+.note a { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 640px) { .note__sep { display: none; } .note a { flex-basis: 100%; } }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--c-act); animation: ping 2.6s ease-out infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-act) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
@@ -137,7 +139,11 @@ html.has-pointer [data-spot]:hover::after { opacity: 1; }
   .hd__links, .hd__end .hd__lang { display: none; }
   .hd__toggle { display: inline-flex; }
 }
-@media (max-width: 640px) { .hd .btn--sm { display: none; } }
+/* the header's WhatsApp button shrinks to its icon on phones, where it stays the one visible action */
+@media (max-width: 640px) {
+  .hd .hd__cta { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .hd .hd__cta .btn__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* ---------- forms ---------- */
 .form { color: var(--ink); border-radius: var(--r-lg); padding: clamp(22px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -190,6 +196,8 @@ html[dir="ltr"] .fld select { background-position: calc(100% - 23px) 50%, calc(1
 .ft__say { font-weight: 700; font-size: clamp(44px, 6vw, 104px); line-height: 1.1; color: var(--ink); max-width: 12em; }
 html[lang="en"] .ft__say { letter-spacing: -0.035em; line-height: 1; }
 .ft__say .acc { display: block; }
+.ft__acts { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 640px) { .ft__acts, .ft__acts .btn { width: 100%; } }
 .ft__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 36px; padding-block: 56px 44px; }
 .ft__brand { grid-column: 1 / span 5; color: var(--ink); }
 .ft__logo { width: 118px; height: auto; color: var(--ink); }
@@ -225,6 +233,9 @@ html[lang="en"] .book__h2 { line-height: 1; letter-spacing: -0.03em; }
 .book__intro .lead { margin-bottom: 18px; }
 .book__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .book__card { box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -50px rgba(0, 0, 0, .9); }
+.book__formhead { padding: clamp(22px, 3.4vw, 44px) clamp(22px, 3.4vw, 44px) 0; font-size: var(--t-small); color: var(--muted); }
+.book__formhead b { color: var(--ink); }
+.book__formhead + .form { padding-top: 16px; }
 @media (min-width: 1000px) {
   .book { padding-block: clamp(40px, 7vh, 96px); }
   .book__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }

@@ -5,7 +5,7 @@ import { HOME_COPY } from '@/components/home/copy';
 import { CLIENTS, WORK } from '@/components/home/clients';
 import { Booking } from '@/components/site/Booking';
 import { BookingForm } from '@/components/site/BookingForm';
-import { WhatsAppIcon } from '@/components/site/WhatsAppIcon';
+import { WaButton } from '@/components/site/WhatsAppIcon';
 import { Acc, pad } from '@/components/site/Acc';
 import { CHROME } from '@/lib/site/chrome';
 import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
@@ -32,8 +32,8 @@ function serviceRows(lang: Lang, ids: ServiceId[], why?: Partial<Record<ServiceI
   });
 }
 
-function Close({ lang, close }: { lang: Lang; close: { h2: Heading; text: string } }) {
-  return <Booking c={HOME_COPY[lang]} h2={close.h2} lead={close.text} />;
+function Close({ lang, close, topic }: { lang: Lang; close: { h2: Heading; text: string }; topic?: string }) {
+  return <Booking c={HOME_COPY[lang]} h2={close.h2} lead={close.text} topic={topic} />;
 }
 
 /* ---------- services ---------- */
@@ -92,13 +92,14 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
   const p = SERVICE_PAGES[id][lang];
   const t = CHROME[lang];
   const path = servicePath(id);
+  const topic = svcTitle(lang, id).title;
   return (
-    <Shell lang={lang} path={path}>
+    <Shell lang={lang} path={path} topic={topic}>
       <JsonLd data={serviceSchema(lang, { name: p.name, description: p.meta.description, path })} />
       <PageHero
         lang={lang}
         hero={p.hero}
-        service={id}
+        topic={topic}
         crumbs={[{ label: t.home, path: '/' }, { label: t.services, path: ROUTES.services }, { label: p.name }]}
       />
       <Statement id="pain" h={p.pain.h2} text={p.pain.text} tone="petrol" />
@@ -110,7 +111,7 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
       {p.stack && !p.groups ? <Stack id="stack" h={p.stack.h2} items={p.stack.items} /> : null}
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
       <LinkRows lang={lang} id="related" h={{ text: t.related }} items={serviceRows(lang, p.related)} />
-      <Close lang={lang} close={p.close} />
+      <Close lang={lang} close={p.close} topic={topic} />
     </Shell>
   );
 }
@@ -137,10 +138,11 @@ export function SolutionView({ lang, id }: { lang: Lang; id: SolutionId }) {
   const t = CHROME[lang];
   const why = Object.fromEntries(p.services.items.map((s) => [s.id, s.why])) as Partial<Record<ServiceId, string>>;
   return (
-    <Shell lang={lang} path={solutionPath(id)}>
+    <Shell lang={lang} path={solutionPath(id)} topic={p.name}>
       <PageHero
         lang={lang}
         hero={p.hero}
+        topic={p.name}
         crumbs={[{ label: t.home, path: '/' }, { label: t.solutions, path: ROUTES.solutions }, { label: p.name }]}
       />
       <Cards lang={lang} id="challenges" h={p.challenges.h2} items={p.challenges.items} cols={p.challenges.items.length === 4 ? 2 : 3} />
@@ -149,7 +151,7 @@ export function SolutionView({ lang, id }: { lang: Lang; id: SolutionId }) {
       <Rows lang={lang} id="path" h={p.path.h2} items={p.path.steps} />
       {p.stack ? <Stack id="stack" h={p.stack.h2} groups={p.stack.groups} /> : null}
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
-      <Close lang={lang} close={p.close} />
+      <Close lang={lang} close={p.close} topic={p.name} />
     </Shell>
   );
 }
@@ -362,10 +364,7 @@ export function ContactView({ lang }: { lang: Lang }) {
             </h1>
             <p className="lead">{p.lead}</p>
             <div className="book__alt">
-              <a className="btn btn--quiet btn--wa" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon />
-                {c.whatsapp.label}
-              </a>
+              <WaButton href={c.whatsapp.href} label={c.whatsapp.label} />
               <span className="note">
                 <span className="pulse" aria-hidden="true" />
                 {c.replyNote}
@@ -373,6 +372,9 @@ export function ContactView({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="panel book__card" data-spot="">
+            <p className="book__formhead">
+              <b>{c.form.head}</b> {c.form.lead}
+            </p>
             <BookingForm c={c} />
           </div>
         </div>

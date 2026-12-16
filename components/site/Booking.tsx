@@ -1,10 +1,12 @@
 import type { HomeCopy } from '@/components/home/copy';
 import { Acc } from './Acc';
 import { BookingForm } from './BookingForm';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { WaButton } from './WhatsAppIcon';
+import { waHref } from '@/lib/site/contact';
 
-/** The booking section: the headline and WhatsApp on one side, the qualifying form in a glass panel on the other. */
-export function Booking({ c, h2, lead, as: H = 'h2' }: { c: HomeCopy; h2?: { text: string; acc?: string }; lead?: string; as?: 'h1' | 'h2' }) {
+/** The contact section: the headline and the WhatsApp button (the main way in) on one side, the form as the backup in a
+ *  glass panel on the other. topic: what the WhatsApp chat opens about. */
+export function Booking({ c, h2, lead, topic, as: H = 'h2' }: { c: HomeCopy; h2?: { text: string; acc?: string }; lead?: string; topic?: string; as?: 'h1' | 'h2' }) {
   const head = h2 ?? { text: c.booking.h2, acc: c.acc.booking };
   return (
     <section className="sec book" id="booking" aria-labelledby="booking-h">
@@ -15,10 +17,7 @@ export function Booking({ c, h2, lead, as: H = 'h2' }: { c: HomeCopy; h2?: { tex
           </H>
           <p className="lead">{lead ?? c.booking.lead}</p>
           <div className="book__alt">
-            <a className="btn btn--quiet btn--wa" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon />
-              {c.whatsapp.label}
-            </a>
+            <WaButton href={waHref(c.lang, topic)} label={c.whatsapp.label} />
             <span className="note">
               <span className="pulse" aria-hidden="true" />
               {c.replyNote}
@@ -26,6 +25,9 @@ export function Booking({ c, h2, lead, as: H = 'h2' }: { c: HomeCopy; h2?: { tex
           </div>
         </div>
         <div className="panel book__card" data-spot="">
+          <p className="book__formhead">
+            <b>{c.form.head}</b> {c.form.lead}
+          </p>
           <BookingForm c={c} />
         </div>
       </div>

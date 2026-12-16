@@ -6,7 +6,8 @@ import type { HomeCopy } from '@/components/home/copy';
 import { CHROME } from '@/lib/site/chrome';
 import { ROUTES, href, otherLang } from '@/lib/site/routes';
 import { LubbLogo } from './LubbLogo';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { WaButton } from './WhatsAppIcon';
+import { waHref } from '@/lib/site/contact';
 
 function useRiyadhTime(lang: HomeCopy['lang']) {
   const [time, setTime] = useState('');
@@ -25,8 +26,9 @@ function useRiyadhTime(lang: HomeCopy['lang']) {
   return time;
 }
 
-/** path: the current route without the language prefix ('/services/it-cloud'). bookHref: where the booking button goes. */
-export function Header({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; path?: string; bookHref?: string }) {
+/** path: the current route without the language prefix ('/services/it-cloud'). bookHref: where the form link goes.
+ *  topic: what the WhatsApp chat opens about (the page's service or segment). */
+export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: HomeCopy; path?: string; bookHref?: string; topic?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -68,6 +70,7 @@ export function Header({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; 
   ];
   const current = (base: string) => (path === base || path.startsWith(`${base}/`) ? 'page' : undefined);
   const switchHref = href(otherLang(c.lang), path);
+  const wa = waHref(c.lang, topic);
 
   return (
     <>
@@ -89,13 +92,7 @@ export function Header({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; 
           <a className="hd__lang ul" href={switchHref} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
             {c.nav.switchLabel}
           </a>
-          <a className="hd__wa" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={c.whatsapp.label}>
-            <WhatsAppIcon />
-          </a>
-          <a className="btn btn--sm" href={bookHref} aria-label={c.book}>
-            {c.bookShort}
-            <Arrow aria-hidden="true" />
-          </a>
+          <WaButton href={wa} label={c.whatsapp.short} size="sm" className="hd__cta" />
           <button
             ref={toggleRef}
             className="hd__toggle"
@@ -121,11 +118,8 @@ export function Header({ c, path = '/', bookHref = '#booking' }: { c: HomeCopy; 
         <a href={switchHref} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
           {c.nav.switchLabel}
         </a>
-        <a className="btn btn--quiet menu__wa" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon />
-          {c.whatsapp.label}
-        </a>
-        <a className="btn" href={bookHref} onClick={() => setOpen(false)}>
+        <WaButton href={wa} label={c.whatsapp.label} className="menu__wa" />
+        <a className="btn btn--quiet" href={bookHref} onClick={() => setOpen(false)}>
           {c.book}
           <Arrow aria-hidden="true" />
         </a>
