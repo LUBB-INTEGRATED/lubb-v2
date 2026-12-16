@@ -9,7 +9,7 @@ import { Pointer } from '@/components/site/Pointer';
 import { WaButton } from '@/components/site/WhatsAppIcon';
 import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
-import { CLIENTS, WORK } from './clients';
+import { CLIENTS, WORK, shotSrcSet } from './clients';
 import { HOME_STORY } from './story';
 import { FaqBlock, H } from '@/components/pages/blocks';
 import { SOLUTION_NAMES } from '@/lib/site/names';
@@ -275,7 +275,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <span className="wk__k">{w.kind[lang]}</span>
                     <span className="wk__shot">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={w.image} alt={`${w.client}: ${w.kind[lang]}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
+                      <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 900px) 100vw, 40vw" alt={`${w.client}: ${w.kind[lang]}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
                     </span>
                   </a>
                 </li>
@@ -287,7 +287,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </a>
             <div className="wk__lens" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={WORK[0].image} alt="" width={WORK[0].w} height={WORK[0].h} />
+              <img src={WORK[0].image} srcSet={shotSrcSet(WORK[0])} sizes="40vw" alt="" width={WORK[0].w} height={WORK[0].h} loading="lazy" decoding="async" />
             </div>
           </div>
         </section>

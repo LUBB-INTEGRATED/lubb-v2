@@ -46,6 +46,15 @@ const nextConfig: NextConfig = {
     ];
     return map.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
+  // Public images and the motion kit have no content hash in their names, so they get a week of caching with
+  // background revalidation rather than a year. Hashed /_next/static files are already immutable.
+  async headers() {
+    const week = 'public, max-age=604800, stale-while-revalidate=86400';
+    return ['/clients/:path*', '/brand/:path*', '/assets/:path*'].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: week }],
+    }));
+  },
   trailingSlash: false,
   output: 'standalone',
   transpilePackages: ['motion'],

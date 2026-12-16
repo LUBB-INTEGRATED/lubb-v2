@@ -2,7 +2,7 @@
 import { JsonLd, serviceSchema } from '@/lib/site/schema';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
-import { CLIENTS, WORK } from '@/components/home/clients';
+import { CLIENTS, WORK, shotSrcSet } from '@/components/home/clients';
 import { Booking } from '@/components/site/Booking';
 import { BookingForm } from '@/components/site/BookingForm';
 import { WaButton } from '@/components/site/WhatsAppIcon';
@@ -183,10 +183,10 @@ export function CaseHubView({ lang }: { lang: Lang }) {
                   <a href={href(lang, casePath(cs.slug))} className="case__a">
                     <span className="case__media">
                       {w ? (
-                        <img src={w.image} alt="" width={w.w} height={w.h} loading="lazy" />
+                        <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 1100px) 100vw, 33vw" alt="" width={w.w} height={w.h} loading="lazy" decoding="async" />
                       ) : l ? (
                         <span className={`case__logo${l.dark ? ' case__logo--dark' : ''}`}>
-                          <img src={l.logo} alt="" width={l.w} height={l.h} loading="lazy" />
+                          <img src={l.logo} alt="" width={l.w} height={l.h} loading="lazy" decoding="async" />
                         </span>
                       ) : null}
                     </span>
@@ -275,7 +275,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
         <section className="sec shot" aria-label={cs.client}>
           <div className="wrap">
             <figure className="shot__frame">
-              <img src={w.image} alt={`${cs.client}: ${w.kind[lang]}`} width={w.w} height={w.h} />
+              <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 1440px) 100vw, 1400px" alt={`${cs.client}: ${w.kind[lang]}`} width={w.w} height={w.h} fetchPriority="high" decoding="async" />
             </figure>
           </div>
         </section>
