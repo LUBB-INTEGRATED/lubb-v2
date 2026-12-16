@@ -69,8 +69,9 @@ export const PRIVACY: Record<Lang, LegalPage> = {
       {
         h2: 'ملفات تعريف الارتباط',
         body: [
-          'لا يستخدم هذا الموقع ملفات تعريف الارتباط لأغراض الإعلان أو التتبع.',
-          'قد يستخدم ملفات أو تخزيناً في المتصفح ضرورياً لعمل الموقع وأمانه فقط. وإن أضفنا لاحقاً أدوات قياس اختيارية فسنحدّث هذه الصفحة ونطلب موافقتك حيث يلزم.',
+          'لا يستخدم هذا الموقع ملفات تعريف الارتباط لأغراض الإعلان، ولا يتتبعك خارجه.',
+          'نستخدم Google Analytics لنعرف أي الصفحات تفيد زوارنا، ولا يعمل إلا بعد موافقتك عبر الإشعار الذي يظهر في أول زيارة. إن وافقت يضع Google ملفات تعريف ارتباط لقياس الزيارات، ويمكنك سحب موافقتك في أي وقت من رابط «إعدادات الخصوصية» أسفل كل صفحة.',
+          'يحفظ الموقع في متصفحك اختيارك بشأن القياس، وقد يستخدم تخزيناً آخر ضرورياً لعمله وأمانه فقط.',
         ],
       },
       {
@@ -147,8 +148,9 @@ export const PRIVACY: Record<Lang, LegalPage> = {
       {
         h2: 'Cookies',
         body: [
-          'This website does not use cookies for advertising or tracking.',
-          'It may use cookies or browser storage that are strictly necessary for the site to work and stay secure. If we add optional measurement tools later, we will update this page and ask for your consent where required.',
+          'This website does not use cookies for advertising and does not track you outside it.',
+          'We use Google Analytics to learn which pages help our visitors, and it runs only after you agree in the notice shown on your first visit. If you agree, Google sets cookies to measure visits; you can withdraw your consent at any time from the "Privacy settings" link at the bottom of every page.',
+          'The site stores your measurement choice in your browser, and may use other storage that is strictly necessary for it to work and stay secure.',
         ],
       },
       {

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SERVICE_IDS, type HomeCopy, type ServiceId } from '@/components/home/copy';
+import { track } from './Analytics';
 
 type Values = { name: string; company: string; email: string; whatsapp: string; stage: string; service: string; description: string };
 type Field = keyof Omit<Values, 'description'>;
@@ -69,9 +70,10 @@ export function BookingForm({ c }: { c: HomeCopy }) {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, lang: c.lang, source: c.lang === 'ar' ? '/' : '/en' }),
+        body: JSON.stringify({ ...values, lang: c.lang, source: location.pathname }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      track('generate_lead', { method: 'form', page_path: location.pathname });
       setState('sent');
     } catch {
       setState('failed');

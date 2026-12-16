@@ -7,6 +7,7 @@ import { Acc } from './Acc';
 import { LubbLogo } from './LubbLogo';
 import { WaButton } from './WhatsAppIcon';
 import { waHref } from '@/lib/site/contact';
+import { ConsentLink } from './Analytics';
 
 const SOCIALS = [
   { name: 'Instagram', href: 'https://www.instagram.com/lubbintegrated' },
@@ -87,6 +88,7 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
           <a className="ul" href={to(ROUTES.terms)}>
             {c.footer.terms}
           </a>
+          <ConsentLink label={lang === 'ar' ? 'إعدادات الخصوصية' : 'Privacy settings'} />
           <a className="ul" href={href(otherLang(lang), path)} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
             {c.nav.switchLabel}
           </a>

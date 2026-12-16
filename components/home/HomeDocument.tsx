@@ -2,6 +2,8 @@ import { JsonLd, siteGraph } from '@/lib/site/schema';
 import type { Metadata, Viewport } from 'next';
 import { thmanyahSans, thmanyahSerif } from '@/app/fonts/fonts';
 import { SITE_CONFIG } from '@/lib/site/config';
+import { Analytics } from '@/components/site/Analytics';
+import { ROUTES, href } from '@/lib/site/routes';
 import { HOME_COPY, type Lang } from './copy';
 
 export function homeMetadata(lang: Lang): Metadata {
@@ -27,6 +29,8 @@ export function homeMetadata(lang: Lang): Metadata {
     twitter: { card: 'summary_large_image', title: c.meta.title, description: c.meta.description, images: ['/brand/share.jpg'] },
     icons: { icon: '/brand/lubb-icon.svg' },
     robots: { index: true, follow: true },
+    // Search Console ownership: the HTML-tag method, filled from the environment so no token lives in the repo.
+    verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
   };
 }
 
@@ -42,6 +46,7 @@ export function HomeDocument({ lang, children }: { lang: Lang; children: React.R
       <body>
         <JsonLd data={siteGraph(lang)} />
         {children}
+        <Analytics lang={lang} privacyHref={href(lang, ROUTES.privacy)} />
       </body>
     </html>
   );
