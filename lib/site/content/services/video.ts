@@ -14,7 +14,6 @@ export const video: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'رسالتك المعقدة في فيديو يفهمه عميلك', acc: 'فيديو' },
       lead: 'ننتج موشن جرافيك ورندر ثلاثي الأبعاد ومونتاج وفيديو بالذكاء الاصطناعي، بالعربية والإنجليزية، لمنصاتك وحملاتك وعروضك. ويصوّر فريق التصوير الداخلي ما تحتاجه من لقطات حقيقية.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفح أنواع الإنتاج', href: '#offer' },
     },
     pain: {
@@ -126,7 +125,6 @@ export const video: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Your complex message, in a video customers understand', acc: 'video' },
       lead: 'We produce motion graphics, 3D renders, edits and AI video, in Arabic and English, for your platforms, campaigns and presentations. Our in-house photography team shoots the real footage you need.',
-      primary: 'Book an architecture session',
       secondary: { label: 'See production types', href: '#offer' },
     },
     pain: {

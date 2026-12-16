@@ -93,6 +93,10 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
   const t = CHROME[lang];
   const path = servicePath(id);
   const topic = svcTitle(lang, id).title;
+  // Proof: the case studies that used this service, each linking to its page.
+  const work: LinkRow[] = CASES[lang]
+    .filter((cs) => cs.services.includes(id))
+    .map((cs) => ({ path: casePath(cs.slug), title: cs.client, meta: cs.sector, text: cs.delivered[0] }));
   return (
     <Shell lang={lang} path={path} topic={topic}>
       <JsonLd data={serviceSchema(lang, { name: p.name, description: p.meta.description, path })} />
@@ -109,6 +113,7 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
         <Groups id="groups" h={p.groups.h2} items={p.groups.items} stack={p.stack ? { title: p.stack.h2.text, items: p.stack.items } : undefined} />
       ) : null}
       {p.stack && !p.groups ? <Stack id="stack" h={p.stack.h2} items={p.stack.items} /> : null}
+      {work.length ? <LinkRows lang={lang} id="work" h={{ text: t.workIn }} items={work} /> : null}
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
       <LinkRows lang={lang} id="related" h={{ text: t.related }} items={serviceRows(lang, p.related)} />
       <Close lang={lang} close={p.close} topic={topic} />

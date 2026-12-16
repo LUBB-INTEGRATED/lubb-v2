@@ -15,7 +15,6 @@ export const automation: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'اربط منصاتك، وخفّف العمل اليدوي عن فريقك', acc: 'اربط منصاتك' },
       lead: 'نربط متجرك ونظام ERP وCRM وواتساب ببعض، ونبني مسارات عمل آلية تنقل البيانات وترسل الإشعارات دون نسخ ولصق. فريقك يراجع ويقرر، والأنظمة تنفّذ.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'ماذا نؤتمت', href: '#offer' },
     },
     pain: {
@@ -102,7 +101,6 @@ export const automation: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Connect your platforms and take manual work off your team', acc: 'Connect your platforms' },
       lead: 'We connect your store, ERP, CRM and WhatsApp, and build automated workflows that move data and send notifications without copy and paste. Your team reviews and decides; the systems do the rest.',
-      primary: 'Book an architecture session',
       secondary: { label: 'What we automate', href: '#offer' },
     },
     pain: {

@@ -15,7 +15,6 @@ export const SERVICES_HUB: Record<Lang, HubPage> = {
     hero: {
       h1: { text: 'ثماني خدمات تعمل كمنظومة واحدة', acc: 'منظومة واحدة' },
       lead: 'من الموقع إلى نظام ERP إلى استوديو التصوير، فريق واحد يبني كل جزء ويربطه بالبقية ويشغّله معك. ابدأ بما تحتاجه الآن، وما بعده يتصل به حين تحتاجه.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفّح الخدمات', href: '#list' },
     },
     method: {
@@ -54,7 +53,6 @@ export const SERVICES_HUB: Record<Lang, HubPage> = {
     hero: {
       h1: { text: 'Eight services that work as one system', acc: 'one system' },
       lead: 'From the website to the ERP to the photo studio, one team builds each part, connects it to the rest and runs it with you. Start with what you need now; the rest connects when you need it.',
-      primary: 'Book an architecture session',
       secondary: { label: 'Browse the services', href: '#list' },
     },
     method: {
@@ -98,7 +96,6 @@ export const SOLUTIONS_HUB: Record<Lang, HubPage> = {
     hero: {
       h1: { text: 'حلول مصممة لنوع نشاطك ومرحلة شركتك', acc: 'مرحلة شركتك' },
       lead: 'الخدمات تشرح ماذا نبني. الحلول تبدأ منك: حجم شركتك، وطريقة بيعها، والأنظمة التي تعمل عليها اليوم. اختر الأقرب إليك.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'اختر شريحتك', href: '#list' },
     },
     method: {
@@ -124,7 +121,6 @@ export const SOLUTIONS_HUB: Record<Lang, HubPage> = {
     hero: {
       h1: { text: 'Solutions shaped by your business and its stage', acc: 'its stage' },
       lead: 'Services describe what we build. Solutions start with you: the size of your company, how it sells, and the systems it runs on today. Pick the one closest to you.',
-      primary: 'Book an architecture session',
       secondary: { label: 'Find your segment', href: '#list' },
     },
     method: {
@@ -155,7 +151,6 @@ export const CASE_HUB: Record<Lang, CaseHub> = {
     hero: {
       h1: { text: 'أعمال بنيناها لعملاء حقيقيين', acc: 'أعمال' },
       lead: 'مواقع وأنظمة وهويات ومحتوى سلّمناها في الرياض وهولندا. نعرض ما بنيناه فعلاً، وننشر تفاصيل كل مشروع بعد موافقة صاحبه.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفّح الأعمال', href: '#list' },
     },
     close: {
@@ -172,7 +167,6 @@ export const CASE_HUB: Record<Lang, CaseHub> = {
     hero: {
       h1: { text: 'Work we built for real clients', acc: 'Work' },
       lead: 'Websites, systems, brands and content delivered in Riyadh and the Netherlands. We show what we actually built, and publish project details once the client approves.',
-      primary: 'Book an architecture session',
       secondary: { label: 'Browse the work', href: '#list' },
     },
     close: {

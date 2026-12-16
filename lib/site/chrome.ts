@@ -4,7 +4,7 @@ import type { Lang } from './types';
 export const CHROME: Record<Lang, {
   home: string; solutions: string; services: string; cases: string; knowledge: string; partners: string; about: string; contact: string;
   company: string; legal: string; allServices: string; allSolutions: string; allCases: string; crumbs: string;
-  related: string; faq: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
+  related: string; workIn: string; faq: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
 }> = {
   ar: {
     home: 'الرئيسية',
@@ -22,6 +22,7 @@ export const CHROME: Record<Lang, {
     allCases: 'كل الأعمال',
     crumbs: 'مسار الصفحة',
     related: 'خدمات مرتبطة',
+    workIn: 'أعمال سلّمناها في هذه الخدمة',
     faq: 'أسئلة شائعة',
     servicesFor: 'الخدمات',
     delivered: 'ما سلّمناه',
@@ -48,6 +49,7 @@ export const CHROME: Record<Lang, {
     allCases: 'All work',
     crumbs: 'Breadcrumb',
     related: 'Related services',
+    workIn: 'Work we delivered in this service',
     faq: 'Common questions',
     servicesFor: 'Services',
     delivered: 'What we delivered',

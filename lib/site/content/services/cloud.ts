@@ -15,7 +15,6 @@ export const cloud: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'بنية تحتية مستقرة تشغّل أنظمتك كل يوم', acc: 'بنية تحتية' },
       lead: 'نصمم شبكة مكتبك، ونجهز غرفة الخوادم، ونعدّ بيئتك السحابية والاستضافة وكاميرات المراقبة. فريق واحد يعرف أنظمتك من الموقع الإلكتروني إلى الخادم.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'ما نبنيه', href: '#offer' },
     },
     pain: {
@@ -86,7 +85,6 @@ export const cloud: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Stable infrastructure that keeps your systems running every day', acc: 'infrastructure' },
       lead: 'We design your office network, fit out your server room, and set up your cloud, hosting and CCTV. One team that knows your systems from the website down to the server.',
-      primary: 'Book an architecture session',
       secondary: { label: 'What we build', href: '#offer' },
     },
     pain: {

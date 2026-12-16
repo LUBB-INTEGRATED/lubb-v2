@@ -20,8 +20,6 @@ export type Meta = { title: string; description: string };
 export type Hero = {
   h1: Heading;
   lead: string;
-  /** label of the primary button: always books the architecture session (scrolls to #booking) */
-  primary: string;
   /** optional secondary link: label + in-page anchor ('#offer') or a site route key */
   secondary?: { label: string; href: string };
 };

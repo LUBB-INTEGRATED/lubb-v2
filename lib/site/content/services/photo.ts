@@ -15,7 +15,6 @@ export const photo: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'استوديو تصوير داخلي، بفريقنا ومعداتنا', acc: 'استوديو تصوير' },
       lead: 'نصوّر منتجاتك وفريقك ومكانك وفعالياتك بفريق تصوير داخلي ومعدات نملكها، فتحصل على صور حقيقية تدخل مباشرة في موقعك وحملاتك وهويتك.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفح خدمات التصوير', href: '#offer' },
     },
     pain: {
@@ -119,7 +118,6 @@ export const photo: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'An in-house photography studio, with our own team', acc: 'photography studio' },
       lead: 'We photograph your products, team, space and events with an in-house photography team and equipment we own, so you get real images that go straight into your website, campaigns and brand.',
-      primary: 'Book an architecture session',
       secondary: { label: 'See photography services', href: '#offer' },
     },
     pain: {

@@ -15,7 +15,6 @@ export const erp: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'أدر منشأتك بنظام بُني لها، لا بجداول إكسيل', acc: 'بنظام بُني لها' },
       lead: 'نظام ERP واحد يربط مبيعاتك بمشاريعك وعقودك وفواتيرك، مبني مع مراعاة متطلبات الفوترة الإلكترونية من زاتكا. تتابعه من أي مكان، وتطلب منه بالعربية عبر تيليجرام.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'ما يشمله النظام', href: '#offer' },
     },
     pain: {
@@ -93,7 +92,6 @@ export const erp: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Run your company on a system built for it', acc: 'built for it' },
       lead: 'One ERP that connects sales, projects, contracts and invoices, built with ZATCA e-invoicing (Phase 2) requirements in mind. Check it from anywhere, and ask it for things in Arabic on Telegram.',
-      primary: 'Book an architecture session',
       secondary: { label: 'What the system covers', href: '#offer' },
     },
     pain: {

@@ -14,7 +14,6 @@ export const brand: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'هوية بصرية واحدة في كل ما يراه عميلك', acc: 'هوية بصرية' },
       lead: 'نصمم شعارك وهويتك ودليل استخدامها، ثم نطبّقها على موقعك ومنصاتك ومطبوعاتك. الفريق الذي يصمم الهوية هو نفسه الذي يبني ما تعيش عليه.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفح خدمات الهوية', href: '#offer' },
     },
     pain: {
@@ -122,7 +121,6 @@ export const brand: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'One visual identity in everything your customer sees', acc: 'visual identity' },
       lead: 'We design your logo, your identity and the guide for using it, then apply it to your website, platforms and print. The team that designs the brand also builds what it lives on.',
-      primary: 'Book an architecture session',
       secondary: { label: 'See brand services', href: '#offer' },
     },
     pain: {

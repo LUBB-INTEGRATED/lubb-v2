@@ -16,7 +16,6 @@ export const ABOUT: Record<Lang, AboutPage> = {
     hero: {
       h1: { text: 'لُبّ: نذهب إلى جوهر عملك', acc: 'جوهر' },
       lead: 'شركة سعودية مقرها الرياض، تبني وتشغّل المنظومة الرقمية للشركات: الموقع والأنظمة والأتمتة والبنية التحتية والهوية والمحتوى، بفريق واحد ومسؤولية واحدة.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'قيمنا', href: '#values' },
     },
     name: {
@@ -65,7 +64,6 @@ export const ABOUT: Record<Lang, AboutPage> = {
     hero: {
       h1: { text: 'LUBB: we go to the core of your business', acc: 'core' },
       lead: 'A Saudi company based in Riyadh that builds and runs a business’s digital operation: website, systems, automation, infrastructure, brand and content, with one team and one point of accountability.',
-      primary: 'Book an architecture session',
       secondary: { label: 'Our values', href: '#values' },
     },
     name: {
@@ -208,7 +206,6 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
     hero: {
       h1: { text: 'المنصات والتقنيات التي نبني عليها', acc: 'التقنيات' },
       lead: 'نعمل على منصات المتاجر والدفع والسحابة والشبكات وأنظمة ERP والتسويق والأتمتة. هذه قائمة بالأدوات التي نبني عليها ونربطها لعملائنا، لا قائمة شهادات أو اعتمادات.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفّح التقنيات', href: '#groups' },
     },
     why: {
@@ -260,7 +257,6 @@ export const PARTNERS: Record<Lang, PartnersPage> = {
     hero: {
       h1: { text: 'The platforms and technologies we build on', acc: 'technologies' },
       lead: 'We work across commerce, payments, cloud, networks, ERP, marketing and automation. This is a list of the tools we build on and integrate for clients, not a list of certifications.',
-      primary: 'Book an architecture session',
       secondary: { label: 'Browse the technologies', href: '#groups' },
     },
     why: {

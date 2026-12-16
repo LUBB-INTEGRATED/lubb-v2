@@ -4,8 +4,6 @@
 
 import type { Lang, SolutionId, SolutionPage } from '@/lib/site/types';
 
-const PRIMARY_AR = 'احجز جلسة معمارية لمشروعك';
-const PRIMARY_EN = 'Book an architecture session';
 
 /* ------------------------------------------------------------------ scale-ups */
 
@@ -22,7 +20,6 @@ const scaleUpsAr: SolutionPage = {
   hero: {
     h1: { text: 'شركتك تنمو. أنظمتها يجب أن تنمو معها', acc: 'أنظمتها' },
     lead: 'حين يتجاوز فريقك عشرة موظفين، لا يعود الإكسيل والواتساب كافيين. نبني لك النظام والموقع والهوية التي تحتاجها المرحلة القادمة، بفريق واحد ومسؤولية واحدة.',
-    primary: PRIMARY_AR,
     secondary: { label: 'التحديات التي نحلها', href: '#challenges' },
   },
   challenges: {
@@ -107,7 +104,6 @@ const scaleUpsEn: SolutionPage = {
   hero: {
     h1: { text: 'Your company is growing. Its systems should grow too.', acc: 'systems' },
     lead: 'Past ten people, Excel and WhatsApp stop being enough. We build the system, website and brand your next stage needs, with one team and one point of accountability.',
-    primary: PRIMARY_EN,
     secondary: { label: 'The problems we solve', href: '#challenges' },
   },
   challenges: {
@@ -194,7 +190,6 @@ const ecommerceAr: SolutionPage = {
   hero: {
     h1: { text: 'متجرك يحتاج منظومة كاملة، لا منصة فقط', acc: 'منظومة كاملة' },
     lead: 'المتجر واجهة، وخلفه مخزون وطلبات وشحن وفواتير وإعلانات. نربطها كلها في منظومة واحدة، فيبيع المتجر أكثر دون أن يكبر العمل اليدوي معه.',
-    primary: PRIMARY_AR,
     secondary: { label: 'التحديات التي نحلها', href: '#challenges' },
   },
   challenges: {
@@ -292,7 +287,6 @@ const ecommerceEn: SolutionPage = {
   hero: {
     h1: { text: 'Your store needs a whole system, not just a platform', acc: 'whole system' },
     lead: 'The store is the front. Behind it sit stock, orders, shipping, invoices and ads. We connect them into one system, so the store sells more without the manual work growing with it.',
-    primary: PRIMARY_EN,
     secondary: { label: 'The problems we solve', href: '#challenges' },
   },
   challenges: {
@@ -392,7 +386,6 @@ const enterpriseAr: SolutionPage = {
   hero: {
     h1: { text: 'تحديث أنظمة منشأتك دون إيقاف أعمالها', acc: 'دون إيقاف' },
     lead: 'أنظمة قديمة لا تتحدث مع بعضها، وبنية تحتية تقادمت، ومتطلبات تنظيمية تزيد. نحدّث ذلك على مراحل، بخطة مكتوبة تفهمها الإدارة التقنية والمالية والمشتريات معاً.',
-    primary: PRIMARY_AR,
     secondary: { label: 'تحديات المنشآت', href: '#challenges' },
   },
   challenges: {
@@ -489,7 +482,6 @@ const enterpriseEn: SolutionPage = {
   hero: {
     h1: { text: 'Modernise your systems without stopping the business', acc: 'without stopping' },
     lead: 'Legacy systems that do not talk to each other, ageing infrastructure, growing regulation. We modernise in phases, with a written plan that IT, finance and procurement can all read.',
-    primary: PRIMARY_EN,
     secondary: { label: 'Enterprise challenges', href: '#challenges' },
   },
   challenges: {

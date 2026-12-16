@@ -14,7 +14,6 @@ export const marketing: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'محتوى عربي يبيع، وإعلانات مربوطة بمبيعاتك', acc: 'يبيع' },
       lead: 'ندير حساباتك وحملاتك المدفوعة بمحتوى عربي مكتوب لجمهورك، ونربط كل حملة بموقعك ونظام مبيعاتك، لتعرف ما الذي جاء بالعميل وما الذي استهلك الميزانية.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'تصفح الباقات', href: '#offer' },
     },
     pain: {
@@ -120,7 +119,6 @@ export const marketing: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Content that sells, and ads tied to your sales', acc: 'sells' },
       lead: 'We run your social accounts and paid campaigns with content written for your audience, and connect every campaign to your website and sales system, so you know what brought the customer and what spent the budget.',
-      primary: 'Book an architecture session',
       secondary: { label: 'See the packages', href: '#offer' },
     },
     pain: {

@@ -15,7 +15,6 @@ export const web: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'مواقع ومتاجر تعمل مع أنظمتك، لا بمعزل عنها', acc: 'أنظمتك' },
       lead: 'نبني مواقع الشركات ومنصات B2B والمتاجر الإلكترونية بالعربية أولاً، ونربطها بالمبيعات والمخزون والفوترة. موقعك يصبح جزءاً من منظومة تشغيلك، لا واجهة معزولة عنها.',
-      primary: 'احجز جلسة معمارية لمشروعك',
       secondary: { label: 'ماذا نبني', href: '#offer' },
     },
     pain: {
@@ -88,7 +87,6 @@ export const web: Record<Lang, ServicePage> = {
     hero: {
       h1: { text: 'Websites and stores that work with your systems', acc: 'your systems' },
       lead: 'We build company websites, B2B platforms and online stores, Arabic-first, and connect them to sales, stock and invoicing. Your website becomes part of how you operate, not a brochure on the side.',
-      primary: 'Book an architecture session',
       secondary: { label: 'What we build', href: '#offer' },
     },
     pain: {
