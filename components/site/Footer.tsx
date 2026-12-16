@@ -49,6 +49,9 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
               {s.short}
             </a>
           ))}
+          <a className="ul" href={to(ROUTES.packages)}>
+            {t.packages}
+          </a>
         </nav>
         <nav className="ft__col" aria-label={t.solutions}>
           <h2>

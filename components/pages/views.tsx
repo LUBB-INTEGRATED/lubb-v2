@@ -6,6 +6,7 @@ import { CLIENTS, WORK, shotSrcSet } from '@/components/home/clients';
 import { Booking } from '@/components/site/Booking';
 import { BookingForm } from '@/components/site/BookingForm';
 import { WaButton } from '@/components/site/WhatsAppIcon';
+import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
 import { CHROME } from '@/lib/site/chrome';
 import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
@@ -14,6 +15,7 @@ import {
   CASES,
   CASE_HUB,
   CONTACT,
+  PACKAGES,
   PARTNERS,
   SERVICES_HUB,
   SERVICE_PAGES,
@@ -108,7 +110,9 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
       />
       <Statement id="pain" h={p.pain.h2} text={p.pain.text} tone="petrol" />
       <Cards lang={lang} id="offer" h={p.offer.h2} lead={p.offer.lead} items={p.offer.items} />
-      {p.tiers ? <Rows lang={lang} id="tiers" h={p.tiers.h2} lead={p.tiers.lead} note={p.tiers.note} items={p.tiers.items} /> : null}
+      {p.tiers ? (
+        <Rows lang={lang} id="tiers" h={p.tiers.h2} lead={p.tiers.lead} note={p.tiers.note} items={p.tiers.items} more={{ label: t.allPackages, path: `${ROUTES.packages}#pk-${id}` }} />
+      ) : null}
       {p.groups ? (
         <Groups id="groups" h={p.groups.h2} items={p.groups.items} stack={p.stack ? { title: p.stack.h2.text, items: p.stack.items } : undefined} />
       ) : null}
@@ -117,6 +121,90 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
       <FaqBlock h={p.faq.h2} items={p.faq.items} />
       <LinkRows lang={lang} id="related" h={{ text: t.related }} items={serviceRows(lang, p.related)} />
       <Close lang={lang} close={p.close} topic={topic} />
+    </Shell>
+  );
+}
+
+/* ---------- packages ---------- */
+
+/** One family of packages (a service's named tiers and its plans), read from the service's own content. */
+function PackageFamily({ lang, id, h2, lead }: { lang: Lang; id: ServiceId; h2: Heading; lead: string }) {
+  const svc = SERVICE_PAGES[id][lang];
+  const l = PACKAGES[lang].labels;
+  const sid = `pk-${id}`;
+  if (!svc.tiers) return null;
+  return (
+    <section className="sec pk" id={sid} aria-labelledby={`${sid}-h`}>
+      <div className="wrap">
+        <div className="sec__head">
+          <H h={h2} id={`${sid}-h`} />
+          <p className="lead">{lead}</p>
+        </div>
+        <h3 className="pk__sub">{svc.tiers.h2.text}</h3>
+        <ol className="rows rows--pk">
+          {svc.tiers.items.map((it, i) => (
+            <li key={i} className="rows__row">
+              <span className="rows__n num" lang={it.code ? 'en' : undefined}>
+                {it.code ?? pad(i + 1, lang)}
+              </span>
+              <div>
+                <h4 className="rows__t">{it.title}</h4>
+                {it.price ? (
+                  <p className="pk__price">
+                    <span className="sr-only">{l.price}: </span>
+                    {it.price}
+                  </p>
+                ) : null}
+              </div>
+              {it.text ? <p className="rows__d">{it.text}</p> : <span />}
+              <a className="pk__ask ul" href={waHref(lang, `${svc.name}: ${it.title}`)} target="_blank" rel="noopener" data-cta="whatsapp">
+                {l.ask}
+              </a>
+            </li>
+          ))}
+        </ol>
+        {svc.groups ? (
+          <div className="pk__plans">
+            <h3 className="pk__sub">{svc.groups.h2.text}</h3>
+            <div className="groups">
+              {svc.groups.items.map((g, i) => (
+                <div key={i} className="groups__g">
+                  <h4>{g.title}</h4>
+                  {g.text ? <p className="groups__d">{g.text}</p> : null}
+                  <ul>
+                    {g.items.map((x, j) => (
+                      <li key={j}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+        <a className="more" href={href(lang, servicePath(id))}>
+          {l.details}: {svc.name}
+          <Fwd lang={lang} />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function PackagesView({ lang }: { lang: Lang }) {
+  const p = PACKAGES[lang];
+  const t = CHROME[lang];
+  return (
+    <Shell lang={lang} path={ROUTES.packages}>
+      <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.packages }]} />
+      <Statement id="pain" h={p.pain.h2} text={p.pain.text} />
+      <Rows lang={lang} id="how" h={p.how.h2} lead={p.how.lead} items={p.how.steps} />
+      {p.families.map((f) => (
+        <PackageFamily key={f.id} lang={lang} id={f.id} h2={f.h2} lead={f.lead} />
+      ))}
+      <LinkRows lang={lang} id="custom" h={p.custom.h2} lead={p.custom.lead} items={serviceRows(lang, p.custom.ids)} />
+      <Cards lang={lang} id="cost" h={p.cost.h2} lead={p.cost.lead} items={p.cost.items} />
+      <FaqBlock h={p.faq.h2} items={p.faq.items} />
+      <Close lang={lang} close={p.close} />
     </Shell>
   );
 }

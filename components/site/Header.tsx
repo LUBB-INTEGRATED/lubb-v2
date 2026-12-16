@@ -62,6 +62,7 @@ export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
   const t = CHROME[c.lang];
   const links = [
     { href: href(c.lang, ROUTES.services), base: ROUTES.services, label: t.services },
+    { href: href(c.lang, ROUTES.packages), base: ROUTES.packages, label: t.packages },
     { href: href(c.lang, ROUTES.solutions), base: ROUTES.solutions, label: t.solutions },
     { href: href(c.lang, ROUTES.cases), base: ROUTES.cases, label: t.cases },
     { href: href(c.lang, ROUTES.partners), base: ROUTES.partners, label: t.partners },

@@ -225,3 +225,14 @@ html[lang="en"] .legal__h1 { letter-spacing: -0.03em; line-height: 1.05; }
 }
 .groups + .stack { margin-top: clamp(32px, 5vh, 56px); }
 #groups:has(> .wrap > .groups + .stack) { min-height: 200svh; }
+
+/* Packages page: each family's named packages as rows with an ask link, then its plans */
+.pk__sub { font-size: var(--t-label); font-weight: 700; color: var(--muted); margin: 0 0 14px; }
+.rows--pk .rows__row { grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.25fr) auto; }
+.rows--pk h4.rows__t { margin: 0; }
+.pk__price { margin-top: 6px; font-family: var(--font-display); font-weight: 900; color: var(--warm-a, var(--ink)); }
+.pk__ask { justify-self: end; align-self: center; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-small); color: var(--ink); white-space: nowrap; }
+.pk__plans { margin-top: clamp(34px, 5vh, 56px); }
+.pk__plans .groups__g h4 { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.4; font-weight: 700; margin-bottom: 8px; }
+@media (max-width: 900px) { .rows--pk .rows__row { grid-template-columns: 1fr; gap: 8px; } .pk__ask { justify-self: start; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ROUTES.home, priority: 1 },
     { path: ROUTES.services, priority: 0.9 },
     ...(Object.keys(SERVICE_SLUG) as ServiceId[]).map((id) => ({ path: servicePath(id), priority: 0.9 })),
+    { path: ROUTES.packages, priority: 0.8 },
     { path: ROUTES.solutions, priority: 0.8 },
     ...SOLUTION_IDS.map((id) => ({ path: solutionPath(id), priority: 0.8 })),
     { path: ROUTES.cases, priority: 0.8 },

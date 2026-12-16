@@ -137,7 +137,7 @@ export function Cards({ lang, h, lead, items, id, cols = 3 }: { lang: Lang; h: H
 }
 
 /** Ruled rows with a code or number, a title and a description: tiers, modules, steps. Not links. */
-export function Rows({ lang, h, lead, note, items, id }: { lang: Lang; h: Heading; lead?: string; note?: string; items: (Item & { code?: string })[]; id: string }) {
+export function Rows({ lang, h, lead, note, items, id, more }: { lang: Lang; h: Heading; lead?: string; note?: string; items: (Item & { code?: string; price?: string })[]; id: string; more?: { label: string; path: string } }) {
   return (
     <section className="sec" id={id} aria-labelledby={`${id}-h`}>
       <div className="wrap">
@@ -151,12 +151,21 @@ export function Rows({ lang, h, lead, note, items, id }: { lang: Lang; h: Headin
               <span className="rows__n num" lang={it.code ? 'en' : undefined}>
                 {it.code ?? pad(i + 1, lang)}
               </span>
-              <h3 className="rows__t">{it.title}</h3>
+              <div>
+                <h3 className="rows__t">{it.title}</h3>
+                {it.price ? <p className="pk__price">{it.price}</p> : null}
+              </div>
               {it.text ? <p className="rows__d">{it.text}</p> : null}
             </li>
           ))}
         </ol>
         {note ? <p className="rows__note">{note}</p> : null}
+        {more ? (
+          <a className="more" href={href(lang, more.path)}>
+            {more.label}
+            <Fwd lang={lang} />
+          </a>
+        ) : null}
       </div>
     </section>
   );

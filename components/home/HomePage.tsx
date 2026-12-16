@@ -171,10 +171,16 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-            <a className="more" href={to(ROUTES.services)}>
-              {st.allServices}
-              <Arrow aria-hidden="true" />
-            </a>
+            <div className="more__row">
+              <a className="more" href={to(ROUTES.services)}>
+                {st.allServices}
+                <Arrow aria-hidden="true" />
+              </a>
+              <a className="more" href={to(ROUTES.packages)}>
+                {lang === 'ar' ? 'الباقات وكيف نحدد السعر' : 'Packages and how we price'}
+                <Arrow aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
 

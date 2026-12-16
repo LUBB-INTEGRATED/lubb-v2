@@ -295,3 +295,4 @@ a.wk__row { color: inherit; }
 
 .hp-faq { display: flex; align-items: center; min-height: 100svh; }
 .hp-faq > .wrap { width: 100%; }
+.more__row { display: flex; flex-wrap: wrap; gap: 0 clamp(24px, 4vw, 56px); }

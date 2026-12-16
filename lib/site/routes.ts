@@ -18,6 +18,7 @@ export const ROUTES = {
   home: '/',
   services: '/services',
   solutions: '/solutions',
+  packages: '/packages',
   cases: '/case-studies',
   knowledge: '/knowledge-hub',
   about: '/company/about',

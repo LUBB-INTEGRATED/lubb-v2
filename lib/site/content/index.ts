@@ -13,6 +13,7 @@ export const SERVICE_PAGES: Record<ServiceId, Record<Lang, ServicePage>> = { web
 
 export { SOLUTIONS } from './solutions';
 export { SERVICES_HUB, SOLUTIONS_HUB, CASE_HUB } from './hubs';
+export { PACKAGES } from './packages';
 export { ABOUT, CONTACT, PARTNERS } from './company';
 export { CASES } from './cases';
 export { PRIVACY, TERMS } from './legal';

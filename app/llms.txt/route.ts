@@ -25,6 +25,8 @@ export function GET() {
     '## Services',
     ...en.services.items.map((s) => `- [${s.title}](${u(servicePath(s.id))}): ${s.text}`),
     '',
+    `- [All packages: what each includes and how pricing works](${u(ROUTES.packages)})`,
+    '',
     '## Solutions by type of business',
     ...SOLUTION_IDS.map((id) => `- [${SOLUTION_NAMES.en[id]}](${u(solutionPath(id))}): ${SOLUTIONS[id].en.hero.lead}`),
     '',

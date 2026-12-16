@@ -2,7 +2,7 @@
 import type { Lang } from './types';
 
 export const CHROME: Record<Lang, {
-  home: string; solutions: string; services: string; cases: string; knowledge: string; partners: string; about: string; contact: string;
+  home: string; solutions: string; services: string; packages: string; allPackages: string; cases: string; knowledge: string; partners: string; about: string; contact: string;
   company: string; legal: string; allServices: string; allSolutions: string; allCases: string; crumbs: string;
   related: string; workIn: string; faq: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
 }> = {
@@ -10,6 +10,8 @@ export const CHROME: Record<Lang, {
     home: 'الرئيسية',
     solutions: 'الحلول',
     services: 'الخدمات',
+    packages: 'الباقات',
+    allPackages: 'كل الباقات',
     cases: 'دراسات الحالة',
     knowledge: 'المقالات',
     partners: 'التقنيات',
@@ -37,6 +39,8 @@ export const CHROME: Record<Lang, {
     home: 'Home',
     solutions: 'Solutions',
     services: 'Services',
+    packages: 'Packages',
+    allPackages: 'All packages',
     cases: 'Case studies',
     knowledge: 'Insights',
     partners: 'Technologies',
