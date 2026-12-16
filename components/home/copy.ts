@@ -38,7 +38,7 @@ export type HomeCopy = {
   work: { h2: string; lead: string };
   bridge: string;
   manifesto: { before: string; strong: string; after: string };
-  services: { h2: string; lead: string; items: Service[]; rowAction: string };
+  services: { h2: string; lead: string; items: Service[] };
   process: { h2: string; steps: Step[]; v1: { title: string; msg: string; time: string; status: string }; v2: { title: string; days: string[]; slots: string[]; picked: string }; v3: { title: string; parts: string[] } };
   assistant: { h2: string; lead: string; cta: string; window: string; windowSub: string; u1: string; a1: string; invoice: string; u2: string; a2: string };
   booking: {
@@ -113,7 +113,6 @@ const ar: HomeCopy = {
   services: {
     h2: 'خدماتنا',
     lead: 'ابدأ من المشكلة التي تعطّلك اليوم. كل خدمة تحل جزءاً منها، وتعمل مع البقية كمنظومة واحدة.',
-    rowAction: 'اقرأ عن هذه الخدمة',
     items: [
       { id: 'web', short: 'المنصات الرقمية', title: 'تطوير المواقع والمنصات الرقمية', text: 'موقعك لا يجلب عملاء ولا يتصل بأي نظام؟ نبني مواقع ومنصات ومتاجر تشرح ما تقدمه، وترسل الطلبات إلى أنظمتك مباشرة.' },
       { id: 'erp', short: 'أنظمة ERP', title: 'أنظمة ERP والتحول الرقمي', text: 'مبيعات في ملف ومخزون في ملف آخر؟ نجمع مبيعاتك ومخزونك ومحاسبتك في نظام واحد، مبني مع متطلبات الفوترة الإلكترونية في الاعتبار.' },
@@ -235,7 +234,6 @@ const en: HomeCopy = {
   services: {
     h2: 'Services',
     lead: 'Start with the problem that slows you down today. Each service fixes one part of it and works with the rest as one system.',
-    rowAction: 'Read about this service',
     items: [
       { id: 'web', short: 'Web platforms', title: 'Websites and digital platforms', text: 'A website that brings no leads and connects to nothing? We build sites, platforms and stores that explain what you offer and send orders straight into your systems.' },
       { id: 'erp', short: 'ERP systems', title: 'ERP and digital transformation', text: 'Sales in one file, stock in another? We bring sales, stock and accounting into one system, built with e-invoicing requirements in mind.' },

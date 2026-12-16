@@ -158,7 +158,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <ol className="ix svc__list">
               {c.services.items.map((s, i) => (
                 <li key={s.id}>
-                  <a className="ix__row svc__row" data-spot="" id={`svc-${s.id}`} href={to(servicePath(s.id))} aria-label={`${s.title}. ${s.text} ${c.services.rowAction}`}>
+                  <a className="ix__row svc__row" data-spot="" id={`svc-${s.id}`} href={to(servicePath(s.id))}>
                     <span className="ix__n svc__n" aria-hidden="true">
                       {pad(i + 1, lang)}
                     </span>
