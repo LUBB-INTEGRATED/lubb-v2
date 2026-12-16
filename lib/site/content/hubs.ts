@@ -162,7 +162,7 @@ export const CASE_HUB: Record<Lang, CaseHub> = {
     meta: {
       title: 'Our work: websites, systems and brands | LUBB Integrated',
       description:
-        'Websites, systems, brands and content we built for clients in Saudi Arabia, the Netherlands and beyond. We show what we delivered and publish details once clients approve.',
+        'Websites, systems, brands and content we built for clients in Saudi Arabia, the Netherlands and beyond, with details published once each client approves.',
     },
     hero: {
       h1: { text: 'Work we built for real clients', acc: 'Work' },

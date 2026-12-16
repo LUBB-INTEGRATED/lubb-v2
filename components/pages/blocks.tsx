@@ -46,7 +46,8 @@ export function H({ h, as: Tag = 'h2', id, className = 'sec__h2' }: { h: Heading
 
 export type Crumb = { label: string; path?: string };
 
-function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
+/** The breadcrumb trail and its BreadcrumbList data. */
+export function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   return (
     <nav className="crumbs" aria-label={CHROME[lang].crumbs}>
       <JsonLd data={breadcrumbSchema(lang, items)} />

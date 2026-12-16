@@ -2,6 +2,7 @@
 import { HOME_COPY } from '@/components/home/copy';
 import { HOME_STORY } from '@/components/home/story';
 import { SITE_CONFIG } from '@/lib/site/config';
+import { waHref } from '@/lib/site/contact';
 import { CASES, SOLUTIONS } from '@/lib/site/content';
 import { SOLUTION_NAMES } from '@/lib/site/names';
 import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
@@ -34,6 +35,11 @@ export function GET() {
     `- [About](${u(ROUTES.about)})`,
     `- [Technologies we work with](${u(ROUTES.partners)})`,
     `- [Contact and booking](${u(ROUTES.contact)})`,
+    '',
+    '## How to reach LUBB',
+    `- WhatsApp (main channel): ${waHref('en')}`,
+    `- Booking form (backup): ${u(ROUTES.contact)}#booking`,
+    '- Reply within 4 business hours; a planning session follows within 48 hours.',
     '',
     '## Frequently asked questions',
     ...story.faq.items.flatMap((f) => [`### ${f.q}`, f.a, '']),

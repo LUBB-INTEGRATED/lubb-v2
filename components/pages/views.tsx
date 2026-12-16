@@ -1,5 +1,5 @@
 // One view per page type. Route files under app/(ar) and app/(en)/en only pick the content and call these.
-import { JsonLd, serviceSchema } from '@/lib/site/schema';
+import { JsonLd, caseSchema, serviceSchema } from '@/lib/site/schema';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
 import { CLIENTS, WORK, shotSrcSet } from '@/components/home/clients';
@@ -21,7 +21,7 @@ import {
   SOLUTIONS_HUB,
 } from '@/lib/site/content';
 import type { Heading, Lang, LegalPage, ServiceId, SolutionId } from '@/lib/site/types';
-import { Cards, FaqBlock, Groups, H, LinkRows, PageHero, Rows, Shell, Stack, Statement, Fwd, type LinkRow } from './blocks';
+import { Cards, Crumbs, FaqBlock, Groups, H, LinkRows, PageHero, Rows, Shell, Stack, Statement, Fwd, type LinkRow } from './blocks';
 
 const svcTitle = (lang: Lang, id: ServiceId) => HOME_COPY[lang].services.items.find((s) => s.id === id)!;
 
@@ -220,21 +220,19 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
   const l = logoFor(slug);
   return (
     <Shell lang={lang} path={casePath(slug)}>
+      <JsonLd
+        data={caseSchema(lang, {
+          client: cs.client,
+          description: cs.meta.description,
+          path: casePath(slug),
+          sector: cs.sector,
+          image: w?.image ?? l?.logo,
+          services: cs.services.map((id) => svcTitle(lang, id).title),
+        })}
+      />
       <section className="ph ph--case" aria-labelledby="ph-h">
         <div className="wrap ph__in">
-          <nav className="crumbs" aria-label={t.crumbs}>
-            <ol>
-              <li>
-                <a href={href(lang, '/')}>{t.home}</a>
-              </li>
-              <li>
-                <a href={href(lang, ROUTES.cases)}>{t.cases}</a>
-              </li>
-              <li>
-                <span aria-current="page">{cs.client}</span>
-              </li>
-            </ol>
-          </nav>
+          <Crumbs lang={lang} items={[{ label: t.home, path: '/' }, { label: t.cases, path: ROUTES.cases }, { label: cs.client }]} />
           <div className="ph__body">
             <h1 id="ph-h" className="ph__h1 rise" lang={/^[\x00-\x7F]+$/.test(cs.client) ? 'en' : undefined}>
               <span className="acc">{cs.client}</span>
@@ -354,16 +352,7 @@ export function ContactView({ lang }: { lang: Lang }) {
       <section className="sec book book--page" id="booking" aria-labelledby="booking-h">
         <div className="wrap book__grid">
           <div className="book__intro">
-            <nav className="crumbs" aria-label={t.crumbs}>
-              <ol>
-                <li>
-                  <a href={href(lang, '/')}>{t.home}</a>
-                </li>
-                <li>
-                  <span aria-current="page">{t.contact}</span>
-                </li>
-              </ol>
-            </nav>
+            <Crumbs lang={lang} items={[{ label: t.home, path: '/' }, { label: t.contact }]} />
             <h1 id="booking-h" className="book__h2">
               <Acc text={p.h1.text} word={p.h1.acc} />
             </h1>
@@ -396,16 +385,7 @@ export function LegalView({ lang, page, path }: { lang: Lang; page: LegalPage; p
     <Shell lang={lang} path={path} bookHref={href(lang, ROUTES.contact)}>
       <article className="sec legal" aria-labelledby="legal-h">
         <div className="wrap legal__in">
-          <nav className="crumbs" aria-label={t.crumbs}>
-            <ol>
-              <li>
-                <a href={href(lang, '/')}>{t.home}</a>
-              </li>
-              <li>
-                <span aria-current="page">{page.h1}</span>
-              </li>
-            </ol>
-          </nav>
+          <Crumbs lang={lang} items={[{ label: t.home, path: '/' }, { label: page.h1 }]} />
           <h1 id="legal-h" className="legal__h1">
             {page.h1}
           </h1>

@@ -66,7 +66,7 @@ const ar: HomeCopy = {
   meta: {
     title: 'لُبّ المتكاملة | مواقع وأنظمة ERP وأتمتة وهوية بفريق واحد في الرياض',
     description:
-      'تدير منشأتك بين Excel وواتساب وخمس جهات مختلفة؟ لُبّ المتكاملة تبني موقعك ونظام ERP والأتمتة والهوية بفريق واحد في الرياض، وتشغّلها معك. تواصل على واتساب والرد خلال ٤ ساعات عمل.',
+      'تدير منشأتك بين Excel وواتساب وعدة جهات؟ لُبّ المتكاملة تبني موقعك ونظام ERP والأتمتة والهوية بفريق واحد في الرياض، وتشغّلها معك بعد الإطلاق.',
   },
   skip: 'تخطَّ إلى المحتوى',
   nav: {
@@ -186,9 +186,9 @@ const en: HomeCopy = {
   lang: 'en',
   dir: 'ltr',
   meta: {
-    title: 'LUBB Integrated | Websites, ERP, automation and brand, one team in Riyadh',
+    title: 'LUBB Integrated | Websites, ERP and automation, one team in Riyadh',
     description:
-      'Running your business across Excel, WhatsApp and five vendors? LUBB Integrated builds your website, ERP, automation and brand with one team in Riyadh, and runs them with you. Message us on WhatsApp for a reply within 4 business hours.',
+      'Running your business across Excel, WhatsApp and several vendors? LUBB Integrated builds your website, ERP, automation and brand with one team in Riyadh.',
   },
   skip: 'Skip to content',
   nav: {

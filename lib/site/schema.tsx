@@ -99,6 +99,23 @@ export function serviceSchema(lang: Lang, s: { name: string; description: string
   };
 }
 
+/** A case study: the work LUBB delivered for a client, linked to the services it used. */
+export function caseSchema(lang: Lang, c: { client: string; description: string; path: string; sector: string; image?: string; services: string[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: c.client,
+    headline: c.description,
+    description: c.description,
+    url: abs(lang, c.path),
+    genre: c.sector,
+    image: c.image ? `${SITE_CONFIG.url}${c.image}` : undefined,
+    creator: { '@id': ORG_ID },
+    about: c.services.map((name) => ({ '@type': 'Service', name })),
+    inLanguage: lang === 'ar' ? 'ar-SA' : 'en-SA',
+  };
+}
+
 /** A JSON-LD block. `<` is escaped so content can never close the script. */
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
