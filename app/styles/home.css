@@ -23,7 +23,9 @@ html[lang="en"] .hero__lead { line-height: 1.6; max-width: 36em; }
   position: absolute; z-index: 0; inset-block: calc(var(--nav-h) + 10px) 110px; inset-inline-end: var(--gut); width: min(46vw, 720px);
   display: grid; place-items: center; pointer-events: none;
 }
-.hero__mark { grid-area: 1 / 1; width: 100%; height: auto; }
+/* the marks fill the whole visual box (the logo stays centred inside), so the lens clip and the glass ring
+   measure --lx/--ly from the same box and stay one circle */
+.hero__mark { grid-area: 1 / 1; width: 100%; height: 100%; }
 .hero__mark--dots {
   color: var(--ink); --logo-gold: var(--ink); opacity: .5;
   -webkit-mask: radial-gradient(circle, #000 1.7px, transparent 2.2px) 0 0 / 7px 7px; mask: radial-gradient(circle, #000 1.7px, transparent 2.2px) 0 0 / 7px 7px;
