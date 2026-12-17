@@ -119,7 +119,7 @@ async function alert(lead: Lead): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_ALERT_TO;
   if (!key || !to) return;
-  const from = process.env.LEAD_ALERT_FROM || 'LUBB website <website@lubbintegrated.com>';
+  const from = process.env.LEAD_ALERT_FROM || 'Lubb Integrated <website@lubbintegrated.com>';
   const service = SERVICE_NAMES[lead.service] ?? lead.service;
   const rows: [string, string][] = [
     ['Name', lead.name], ['Company', lead.company], ['Email', lead.email], ['WhatsApp', lead.whatsapp],
