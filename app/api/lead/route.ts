@@ -6,7 +6,9 @@ import { NextResponse } from 'next/server';
 // security on and no public policy, so only this route can write and nobody outside can read.
 // LEAD_WEBHOOK_URL is optional: any endpoint that takes a JSON POST (email relay, CRM, Make/Zapier, n8n, Slack).
 // With Supabase it is a notification and its failure does not lose the lead; without Supabase it is the store.
-// With neither, production answers 503 so the form never confirms a request nobody receives; development logs
+// RESEND_API_KEY + LEAD_ALERT_TO (optional LEAD_ALERT_FROM) send an email alert per lead through Resend; like the
+// webhook it never decides whether the lead was accepted.
+// With neither store, production answers 503 so the form never confirms a request nobody receives; development logs
 // the lead and accepts it so the flow can be tested.
 
 const SERVICES = new Set(['web', 'erp', 'automation', 'cloud', 'brand', 'marketing', 'video', 'photo', 'unsure']);
@@ -59,10 +61,12 @@ export async function POST(req: Request) {
   if (dbUrl && dbKey) {
     if (!(await store(dbUrl, dbKey, lead))) return NextResponse.json({ ok: false, error: 'upstream' }, { status: 502 });
     if (hook && !(await notify(hook, lead))) console.error('[lead] stored, but the webhook notification failed');
+    await alert(lead);
     return NextResponse.json({ ok: true, stored: true });
   }
 
   if (!(await notify(hook!, lead))) return NextResponse.json({ ok: false, error: 'upstream' }, { status: 502 });
+  await alert(lead);
   return NextResponse.json({ ok: true, stored: false, forwarded: true });
 }
 
@@ -99,5 +103,51 @@ async function notify(hook: string, lead: Lead): Promise<boolean> {
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+const SERVICE_NAMES: Record<string, string> = {
+  web: 'Website', erp: 'ERP / systems', automation: 'Automation', cloud: 'Cloud', brand: 'Brand',
+  marketing: 'Marketing', video: 'Video', photo: 'Photography', unsure: 'Not sure yet',
+};
+const esc = (v: string) =>
+  v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+// One email per lead to the team inbox, through Resend. Reply-To is the lead, so answering the alert answers them.
+// Failure is logged and swallowed: the lead is already stored or forwarded by the time this runs.
+async function alert(lead: Lead): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.LEAD_ALERT_TO;
+  if (!key || !to) return;
+  const from = process.env.LEAD_ALERT_FROM || 'LUBB website <website@lubbintegrated.com>';
+  const service = SERVICE_NAMES[lead.service] ?? lead.service;
+  const rows: [string, string][] = [
+    ['Name', lead.name], ['Company', lead.company], ['Email', lead.email], ['WhatsApp', lead.whatsapp],
+    ['Stage', lead.stage], ['Service', service], ['Language', lead.lang === 'en' ? 'English' : 'Arabic'],
+    ['Source', lead.source || '—'], ['Received', lead.receivedAt],
+  ];
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${lead.description || '(no description)'}`;
+  const html = `<table cellpadding="6" style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="color:#666">${esc(k)}</td><td dir="auto"><b>${esc(v)}</b></td></tr>`)
+    .join('')}</table><p dir="auto" style="font:14px/1.6 sans-serif;white-space:pre-wrap">${esc(
+    lead.description || '(no description)'
+  )}</p>`;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from,
+        to: to.split(',').map((a) => a.trim()).filter(Boolean),
+        reply_to: lead.email,
+        subject: `New lead: ${lead.name} (${lead.company}) – ${service}`,
+        text,
+        html,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error('[lead] alert email failed', res.status, await res.text().catch(() => ''));
+  } catch (err) {
+    console.error('[lead] alert email failed', err);
   }
 }
