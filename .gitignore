@@ -12,3 +12,4 @@ coverage/
 shots/
 tsconfig.tsbuildinfo
 docs/client-assets.json
+.vercel
