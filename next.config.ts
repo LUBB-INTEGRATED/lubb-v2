@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   // straight to its final URL (no chains). Specific rules first: Next.js applies the first match.
   async redirects() {
     const map: [string, string][] = [
+      // '/' is the main market, Saudi Arabic (DEFAULT_MARKET in lib/site/markets.ts). No picker, no redirect by IP
+      // or browser language: every visitor and crawler gets the same answer.
+      ['/', '/ar-sa'],
       // The old English-only pages (retired 2026-12).
       ['/about', '/en-sa/company/about'],
       ['/contact', '/en-sa/company/contact'],

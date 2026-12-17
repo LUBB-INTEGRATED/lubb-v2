@@ -7,7 +7,7 @@ import { ROUTES, SOLUTION_IDS, SERVICE_SLUG, casePath, pathIn, servicePath, solu
 import type { ServiceId } from '@/lib/site/types';
 
 // Every page in every live market that has it, each entry carrying the same hreflang set as the page's own tags
-// (languageAlternates), so the two never disagree. The market picker at '/' is the x-default.
+// (languageAlternates), so the two never disagree. '/' redirects to the main market and is not listed.
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, '');
   const now = new Date();
@@ -26,16 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { page: 'privacy', path: ROUTES.privacy, priority: 0.2 },
     { page: 'terms', path: ROUTES.terms, priority: 0.2 },
   ];
-  const picker: MetadataRoute.Sitemap[number] = {
-    url: base,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 1,
-    alternates: { languages: languageAlternates('home', '/') },
-  };
-  return [
-    picker,
-    ...pages.flatMap(({ page, path, priority }) =>
+  return pages.flatMap(({ page, path, priority }) =>
       marketsWith(page).map((m) => ({
         url: `${base}${pathIn(m.id, path)}`,
         lastModified: now,
@@ -43,6 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority,
         alternates: { languages: languageAlternates(page, path) },
       })),
-    ),
-  ];
+  );
 }

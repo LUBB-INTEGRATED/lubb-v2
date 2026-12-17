@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from './config';
-import { marketsWith, type Market, type PageKey } from './markets';
+import { DEFAULT_MARKET, marketsWith, type Market, type PageKey } from './markets';
 import { pathIn } from './routes';
 import type { Meta } from './types';
 
 const base = SITE_CONFIG.url.replace(/\/$/, '');
 const abs = (p: string) => (p === '/' ? base : `${base}${p}`);
 
-/** hreflang for one page: every live market that has it, plus x-default → the market picker at '/'. Absolute URLs. */
+/** hreflang for one page: every live market that has it, plus x-default → the same page in the main market (where
+ *  '/' goes). Absolute URLs. */
 export function languageAlternates(page: PageKey, path: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const m of marketsWith(page)) out[m.hreflang] = abs(pathIn(m.id, path));
-  out['x-default'] = abs('/');
+  out['x-default'] = abs(pathIn(DEFAULT_MARKET, path));
   return out;
 }
 

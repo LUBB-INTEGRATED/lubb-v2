@@ -3,8 +3,8 @@
 // A market is a country plus a language. Its id is the first segment of every URL (/ar-sa/services, /en-nl/...).
 // The page files exist once, under app/[market]; this list decides which markets are built and what they show.
 //
-// - published: false keeps a market off the site entirely. Its URLs 404, and it is left out of the sitemap, the
-//   hreflang links and the market picker. Publish a market only once its prices, offers and contacts are real.
+// - published: false keeps a market off the site entirely. Its URLs 404, and it is left out of the sitemap and the
+//   hreflang links. Publish a market only once its prices, offers and contacts are real.
 // - pages: the pages the market has. A page only one market lists exists only there; the others 404 on it and
 //   leave it out of their hreflang and sitemap entries.
 // - sections: per page, which sections show and in what order (section ids, as in the views). Omitted: the
@@ -44,7 +44,7 @@ export type Market = {
   dir: 'rtl' | 'ltr';
   ogLocale: string;
   currency: 'SAR' | 'EUR';
-  /** The market as the picker and the switcher name it, in its own language. */
+  /** The market's name in its own language (llms.txt; a market switcher later). */
   label: string;
   published: boolean;
   pages: PageKey[];
@@ -96,6 +96,10 @@ export const MARKETS: Record<MarketId, Market> = {
 };
 
 export const MARKET_IDS = Object.keys(MARKETS) as MarketId[];
+
+/** Where '/' goes and what hreflang x-default names: the main market. '/' redirects here permanently (next.config),
+ *  so search engines index one URL per page and visitors land on the site with no picker in the way. */
+export const DEFAULT_MARKET: MarketId = 'ar-sa';
 
 export const isMarketId = (v: string): v is MarketId => v in MARKETS;
 
