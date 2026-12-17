@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { HomeCopy } from '@/components/home/copy';
 import { CHROME } from '@/lib/site/chrome';
-import { ROUTES, SOLUTION_IDS, href, otherLang, servicePath, solutionPath } from '@/lib/site/routes';
+import { currentMarket } from '@/lib/site/market-context';
+import { ROUTES, SOLUTION_IDS, href, pageOf, servicePath, solutionPath, switchHref } from '@/lib/site/routes';
 import { SOLUTION_NAMES } from '@/lib/site/names';
 import { Acc } from './Acc';
 import { LubbLogo } from './LubbLogo';
@@ -22,6 +23,10 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
   const year = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-arab' : 'en-GB', { useGrouping: false }).format(new Date().getFullYear());
   const to = (p: string) => href(lang, p);
+  const market = currentMarket();
+  const sw = switchHref(market.id, path);
+  // A link only to the pages this market has (lib/site/markets.ts `pages`).
+  const has = (p: string) => market.pages.includes(pageOf(p));
   return (
     <footer className="ft">
       <div className="ft__close">
@@ -49,9 +54,11 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
               {s.short}
             </a>
           ))}
-          <a className="ul" href={to(ROUTES.packages)}>
-            {t.packages}
-          </a>
+          {has(ROUTES.packages) ? (
+            <a className="ul" href={to(ROUTES.packages)}>
+              {t.packages}
+            </a>
+          ) : null}
         </nav>
         <nav className="ft__col" aria-label={t.solutions}>
           <h2>
@@ -63,16 +70,16 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
             </a>
           ))}
           <h2 className="ft__sub">{t.company}</h2>
-          <a className="ul" href={to(ROUTES.cases)}>{t.cases}</a>
-          <a className="ul" href={to(ROUTES.about)}>{t.about}</a>
-          <a className="ul" href={to(ROUTES.partners)}>{t.partners}</a>
+          {has(ROUTES.cases) ? <a className="ul" href={to(ROUTES.cases)}>{t.cases}</a> : null}
+          {has(ROUTES.about) ? <a className="ul" href={to(ROUTES.about)}>{t.about}</a> : null}
+          {has(ROUTES.partners) ? <a className="ul" href={to(ROUTES.partners)}>{t.partners}</a> : null}
         </nav>
         <div className="ft__col">
           <h2>{c.footer.contact}</h2>
           <a className="ul" href={c.whatsapp.href} target="_blank" rel="noopener noreferrer">
             {c.whatsapp.short} <span className="num" dir="ltr">+966 54 440 0598</span>
           </a>
-          <a className="ul" href={to(ROUTES.contact)}>{t.contact}</a>
+          {has(ROUTES.contact) ? <a className="ul" href={to(ROUTES.contact)}>{t.contact}</a> : null}
           <span>{c.city}</span>
           <h2 className="ft__sub">{c.footer.follow}</h2>
           {SOCIALS.map((so) => (
@@ -92,9 +99,11 @@ export function Footer({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
             {c.footer.terms}
           </a>
           <ConsentLink label={lang === 'ar' ? 'إعدادات الخصوصية' : 'Privacy settings'} />
-          <a className="ul" href={href(otherLang(lang), path)} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
-            {c.nav.switchLabel}
-          </a>
+          {sw ? (
+            <a className="ul" href={sw.href} hrefLang={sw.lang} lang={sw.lang}>
+              {sw.label}
+            </a>
+          ) : null}
         </nav>
         <span className="num">
           © {year} {c.footer.rights}

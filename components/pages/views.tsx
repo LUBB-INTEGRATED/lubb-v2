@@ -1,4 +1,4 @@
-// One view per page type. Route files under app/(ar) and app/(en)/en only pick the content and call these.
+// One view per page type. Route files under app/[market] only pick the content for the market's language and call these.
 import { JsonLd, caseSchema, serviceSchema } from '@/lib/site/schema';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
@@ -9,7 +9,9 @@ import { WaButton } from '@/components/site/WhatsAppIcon';
 import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
 import { CHROME } from '@/lib/site/chrome';
-import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
+import { currentMarket } from '@/lib/site/market-context';
+import { priceIn } from '@/lib/site/markets';
+import { ROUTES, SOLUTION_IDS, casePath, href, pageOf, servicePath, solutionPath } from '@/lib/site/routes';
 import {
   ABOUT,
   CASES,
@@ -34,9 +36,17 @@ function serviceRows(lang: Lang, ids: ServiceId[], why?: Partial<Record<ServiceI
   });
 }
 
+/** A service's package tiers with this market's price lines (lib/site/markets.ts). Prices belong to a market, in its
+ *  currency, so a price written in the shared content is never shown. */
+function withPrices<T extends { price?: string }>(id: ServiceId, items: T[]): T[] {
+  const m = currentMarket();
+  return items.map((it, i) => ({ ...it, price: priceIn(m, id, i) }));
+}
+
 function Close({ lang, close, topic }: { lang: Lang; close: { h2: Heading; text: string }; topic?: string }) {
   return <Booking c={HOME_COPY[lang]} h2={close.h2} lead={close.text} topic={topic} />;
 }
+Close.sectionId = 'close';
 
 /* ---------- services ---------- */
 
@@ -44,7 +54,7 @@ export function ServicesHubView({ lang }: { lang: Lang }) {
   const p = SERVICES_HUB[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.services}>
+    <Shell lang={lang} page="services" path={ROUTES.services}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.services }]} />
       <LinkRows lang={lang} id="list" items={serviceRows(lang, HOME_COPY[lang].services.items.map((s) => s.id))} />
       <Rows lang={lang} id="method" h={p.method.h2} items={p.method.steps} />
@@ -102,8 +112,8 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
     .filter((cs) => cs.services.includes(id))
     .map((cs) => ({ path: casePath(cs.slug), title: cs.client, meta: cs.sector, text: cs.delivered[0] }));
   return (
-    <Shell lang={lang} path={path} topic={topic}>
-      <JsonLd data={serviceSchema(lang, { name: p.name, description: p.meta.description, path })} />
+    <Shell lang={lang} page="service" path={path} topic={topic}>
+      <JsonLd data={serviceSchema({ name: p.name, description: p.meta.description, path })} />
       <PageHero
         lang={lang}
         hero={p.hero}
@@ -113,7 +123,7 @@ export function ServiceView({ lang, id }: { lang: Lang; id: ServiceId }) {
       <Statement id="pain" h={p.pain.h2} text={p.pain.text} tone="petrol" />
       <Cards lang={lang} id="offer" h={p.offer.h2} lead={p.offer.lead} items={p.offer.items} />
       {p.tiers ? (
-        <Rows lang={lang} id="tiers" h={p.tiers.h2} lead={p.tiers.lead} note={p.tiers.note} items={p.tiers.items} more={{ label: t.allPackages, path: `${ROUTES.packages}#pk-${id}` }} />
+        <Rows lang={lang} id="tiers" h={p.tiers.h2} lead={p.tiers.lead} note={p.tiers.note} items={withPrices(id, p.tiers.items)} more={{ label: t.allPackages, path: `${ROUTES.packages}#pk-${id}` }} />
       ) : null}
       {p.groups ? (
         <Groups id="groups" h={p.groups.h2} items={p.groups.items} stack={p.stack ? { title: p.stack.h2.text, items: p.stack.items } : undefined} />
@@ -145,7 +155,7 @@ function PackageFamily({ lang, id, h2, lead }: { lang: Lang; id: ServiceId; h2: 
         </div>
         <h3 className="pk__sub">{svc.tiers.h2.text}</h3>
         <ol className="rows rows--pk">
-          {svc.tiers.items.map((it, i) => (
+          {withPrices(id, svc.tiers.items).map((it, i) => (
             <li key={i} className="rows__row">
               <span className="rows__n num" lang={it.code ? 'en' : undefined}>
                 {it.code ?? pad(i + 1, lang)}
@@ -197,7 +207,7 @@ export function PackagesView({ lang }: { lang: Lang }) {
   const p = PACKAGES[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.packages}>
+    <Shell lang={lang} page="packages" path={ROUTES.packages}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.packages }]} />
       <Statement id="pain" h={p.pain.h2} text={p.pain.text} />
       <Rows lang={lang} id="how" h={p.how.h2} lead={p.how.lead} items={p.how.steps} />
@@ -219,7 +229,7 @@ export function SolutionsHubView({ lang }: { lang: Lang }) {
   const t = CHROME[lang];
   const rows: LinkRow[] = SOLUTION_IDS.map((id) => ({ path: solutionPath(id), title: SOLUTIONS[id][lang].name, text: SOLUTIONS[id][lang].who }));
   return (
-    <Shell lang={lang} path={ROUTES.solutions}>
+    <Shell lang={lang} page="solutions" path={ROUTES.solutions}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.solutions }]} />
       <LinkRows lang={lang} id="list" items={rows} />
       <Rows lang={lang} id="method" h={p.method.h2} items={p.method.steps} />
@@ -236,7 +246,7 @@ export function SolutionView({ lang, id }: { lang: Lang; id: SolutionId }) {
   const t = CHROME[lang];
   const why = Object.fromEntries(p.services.items.map((s) => [s.id, s.why])) as Partial<Record<ServiceId, string>>;
   return (
-    <Shell lang={lang} path={solutionPath(id)} topic={p.name}>
+    <Shell lang={lang} page="solution" path={solutionPath(id)} topic={p.name}>
       <PageHero
         lang={lang}
         hero={p.hero}
@@ -264,7 +274,7 @@ export function CaseHubView({ lang }: { lang: Lang }) {
   const p = CASE_HUB[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.cases}>
+    <Shell lang={lang} page="cases" path={ROUTES.cases}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.cases }]} />
       <section className="sec" id="list" aria-label={t.cases}>
         <div className="wrap">
@@ -315,9 +325,9 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
   const w = workFor(slug);
   const l = logoFor(slug);
   return (
-    <Shell lang={lang} path={casePath(slug)}>
+    <Shell lang={lang} page="case" path={casePath(slug)}>
       <JsonLd
-        data={caseSchema(lang, {
+        data={caseSchema({
           client: cs.client,
           description: cs.meta.description,
           path: casePath(slug),
@@ -366,7 +376,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </section>
       {w ? (
-        <section className="sec shot" aria-label={cs.client}>
+        <section className="sec shot" id="shot" aria-label={cs.client}>
           <div className="wrap">
             <figure className="shot__frame">
               <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 1440px) 100vw, 1400px" alt={`${cs.client}: ${w.kind[lang]}`} width={w.w} height={w.h} fetchPriority="high" decoding="async" />
@@ -374,7 +384,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
           </div>
         </section>
       ) : l ? (
-        <section className="sec shot" aria-label={cs.client}>
+        <section className="sec shot" id="shot" aria-label={cs.client}>
           <div className="wrap">
             <div className={`shot__logo${l.dark ? ' case__logo--dark' : ''}`}>
               <img src={l.logo} alt={cs.client} width={l.w} height={l.h} />
@@ -382,7 +392,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
           </div>
         </section>
       ) : null}
-      <section className="sec story" aria-labelledby="story-h">
+      <section className="sec story" id="story" aria-labelledby="story-h">
         <div className="wrap story__grid">
           <div className="story__text">
             <h2 id="story-h" className="sec__h2">
@@ -414,7 +424,7 @@ export function AboutView({ lang }: { lang: Lang }) {
   const p = ABOUT[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.about}>
+    <Shell lang={lang} page="about" path={ROUTES.about}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.about }]} />
       <Statement id="name" h={p.name.h2} text={p.name.text} />
       <Cards lang={lang} id="values" h={p.values.h2} items={p.values.items} cols={p.values.items.length === 4 ? 2 : 3} />
@@ -431,7 +441,7 @@ export function PartnersView({ lang }: { lang: Lang }) {
   const p = PARTNERS[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.partners}>
+    <Shell lang={lang} page="partners" path={ROUTES.partners}>
       <PageHero lang={lang} hero={p.hero} crumbs={[{ label: t.home, path: '/' }, { label: t.partners }]} />
       <Statement id="why" h={p.why.h2} text={p.why.text} tone="petrol" />
       <Stack id="groups" h={p.groups.h2} groups={p.groups.items} />
@@ -447,7 +457,7 @@ export function ContactView({ lang }: { lang: Lang }) {
   const c = HOME_COPY[lang];
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={ROUTES.contact}>
+    <Shell lang={lang} page="contact" path={ROUTES.contact}>
       <section className="sec book book--page" id="booking" aria-labelledby="booking-h">
         <div className="wrap book__grid">
           <div className="book__intro">
@@ -481,7 +491,7 @@ export function ContactView({ lang }: { lang: Lang }) {
 export function LegalView({ lang, page, path }: { lang: Lang; page: LegalPage; path: string }) {
   const t = CHROME[lang];
   return (
-    <Shell lang={lang} path={path} bookHref={href(lang, ROUTES.contact)}>
+    <Shell lang={lang} page={pageOf(path)} path={path} bookHref={href(lang, ROUTES.contact)}>
       <article className="sec legal" aria-labelledby="legal-h">
         <div className="wrap legal__in">
           <Crumbs lang={lang} items={[{ label: t.home, path: '/' }, { label: page.h1 }]} />

@@ -1,5 +1,6 @@
 // Building blocks for every inner page. Each block is one section on one screen (or two) and composes the
 // shared components.css parts: .sec, .sec__head, .ix rows, .panel, .btn. Page-type styles live in app/styles/pages.css.
+import { Children, isValidElement } from 'react';
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/lib/site/schema';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { HOME_COPY } from '@/components/home/copy';
@@ -8,6 +9,8 @@ import { Footer } from '@/components/site/Footer';
 import { Pointer } from '@/components/site/Pointer';
 import { Acc, pad } from '@/components/site/Acc';
 import { CHROME } from '@/lib/site/chrome';
+import { currentMarket } from '@/lib/site/market-context';
+import type { PageKey } from '@/lib/site/markets';
 import { href } from '@/lib/site/routes';
 import { waHref } from '@/lib/site/contact';
 import { WaButton } from '@/components/site/WhatsAppIcon';
@@ -18,18 +21,50 @@ export function Fwd({ lang }: { lang: Lang }) {
   return lang === 'ar' ? <ArrowLeft aria-hidden="true" /> : <ArrowRight aria-hidden="true" />;
 }
 
+/** A section's id for market ordering: its `id` prop, or the id a block renders by default (`sectionId`). */
+function sectionIdOf(el: React.ReactElement): string | undefined {
+  const props = el.props as { id?: unknown };
+  if (typeof props.id === 'string') return props.id;
+  return (el.type as { sectionId?: string }).sectionId;
+}
+
+/** Shows a page's sections in a market's order (lib/site/markets.ts `sections`). With no order, the page as written.
+ *  Sections are the children with an id; the ones before the first section (hero, structured data) and after the last
+ *  stay where they are. An id missing from the order is hidden in that market. */
+export function Arrange({ order, children }: { order?: string[]; children: React.ReactNode }) {
+  if (!order) return <>{children}</>;
+  const head: React.ReactNode[] = [];
+  const tail: React.ReactNode[] = [];
+  const byId = new Map<string, React.ReactNode>();
+  for (const el of Children.toArray(children)) {
+    const id = isValidElement(el) ? sectionIdOf(el) : undefined;
+    if (id) byId.set(id, el);
+    else (byId.size ? tail : head).push(el);
+  }
+  return (
+    <>
+      {head}
+      {order.map((id) => byId.get(id))}
+      {tail}
+    </>
+  );
+}
+
 /** Header, main, footer and pointer around a page. bookHref: '#booking' when the page ends in the booking section.
  *  topic: what the page's WhatsApp buttons open the chat about (a service or segment name). */
-export function Shell({ lang, path, bookHref, topic, children }: { lang: Lang; path: string; bookHref?: string; topic?: string; children: React.ReactNode }) {
+export function Shell({ lang, page, path, bookHref, topic, children }: { lang: Lang; page: PageKey; path: string; bookHref?: string; topic?: string; children: React.ReactNode }) {
   const c = HOME_COPY[lang];
   const book = bookHref ?? '#booking';
+  const market = currentMarket();
   return (
     <>
       <a className="skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} path={path} bookHref={book} topic={topic} />
-      <main id="main">{children}</main>
+      <Header c={c} market={market.id} path={path} bookHref={book} topic={topic} />
+      <main id="main">
+        <Arrange order={market.sections?.[page]}>{children}</Arrange>
+      </main>
       <Footer c={c} path={path} bookHref={book} topic={topic} />
       <Pointer />
     </>
@@ -50,7 +85,7 @@ export type Crumb = { label: string; path?: string };
 export function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   return (
     <nav className="crumbs" aria-label={CHROME[lang].crumbs}>
-      <JsonLd data={breadcrumbSchema(lang, items)} />
+      <JsonLd data={breadcrumbSchema(items)} />
       <ol>
         {items.map((it, i) => (
           <li key={i}>{it.path ? <a href={href(lang, it.path)}>{it.label}</a> : <span aria-current="page">{it.label}</span>}</li>
@@ -320,3 +355,6 @@ export function LinkRows({ lang, h, lead, items, id, xl }: { lang: Lang; h?: Hea
     </section>
   );
 }
+
+GuideBlock.sectionId = 'guide';
+FaqBlock.sectionId = 'faq';

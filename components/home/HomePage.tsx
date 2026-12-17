@@ -11,9 +11,10 @@ import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
 import { CLIENTS, WORK, shotSrcSet } from './clients';
 import { HOME_STORY } from './story';
-import { FaqBlock, H } from '@/components/pages/blocks';
+import { Arrange, FaqBlock, H } from '@/components/pages/blocks';
 import { SOLUTION_NAMES } from '@/lib/site/names';
 import { SOLUTIONS } from '@/lib/site/content';
+import { currentMarket } from '@/lib/site/market-context';
 import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
 
 
@@ -23,15 +24,17 @@ export function HomePage({ lang }: { lang: Lang }) {
   const [v1, v2, v3] = [c.process.v1, c.process.v2, c.process.v3];
   const st = HOME_STORY[lang];
   const to = (path: string) => href(lang, path);
+  const market = currentMarket();
 
   return (
     <>
       <a className="skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} />
+      <Header c={c} market={market.id} />
 
       <main id="main">
+        <Arrange order={market.sections?.home}>
         {/* Hero: the system grid */}
         <section className="hero" aria-labelledby="hero-h">
           <GridPulse />
@@ -108,7 +111,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* The bridge: problem, then the answer, inking word by word (kit moment: word-highlight) */}
-        <section className="sec manifesto" data-moment="word-highlight" aria-labelledby="manifesto-h">
+        <section className="sec manifesto" id="manifesto" data-moment="word-highlight" aria-labelledby="manifesto-h">
           <div className="wrap">
             <h2 id="manifesto-h" className="manifesto__q">
               {c.bridge}
@@ -383,6 +386,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <FaqBlock h={st.faq.h2} items={st.faq.items} id="faq" className="hp-faq" />
 
         <Booking c={c} />
+        </Arrange>
       </main>
 
       <Footer c={c} />

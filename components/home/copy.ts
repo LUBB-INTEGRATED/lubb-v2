@@ -25,7 +25,7 @@ export type HomeCopy = {
   dir: 'rtl' | 'ltr';
   meta: { title: string; description: string };
   skip: string;
-  nav: { services: string; work: string; process: string; assistant: string; switchLabel: string; switchHref: string; switchLang: Lang; menu: string; close: string; home: string };
+  nav: { services: string; work: string; process: string; assistant: string; switchLabel: string; switchLang: Lang; menu: string; close: string; home: string };
   city: string;
   book: string;
   bookShort: string;
@@ -75,7 +75,6 @@ const ar: HomeCopy = {
     process: 'كيف نعمل',
     assistant: 'المساعد الذكي',
     switchLabel: 'English',
-    switchHref: '/en',
     switchLang: 'en',
     menu: 'القائمة',
     close: 'إغلاق القائمة',
@@ -196,7 +195,6 @@ const en: HomeCopy = {
     process: 'How we work',
     assistant: 'AI assistant',
     switchLabel: 'العربية',
-    switchHref: '/',
     switchLang: 'ar',
     menu: 'Menu',
     close: 'Close menu',

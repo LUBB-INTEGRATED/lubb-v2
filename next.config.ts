@@ -19,30 +19,40 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // The old English-only pages (retired 2026-12) move to their places in the new sitemap.
+  // Every page lives under its market (/ar-sa, /en-sa: lib/site/markets.ts). Old URLs move there permanently, each
+  // straight to its final URL (no chains). Specific rules first: Next.js applies the first match.
   async redirects() {
     const map: [string, string][] = [
-      ['/about', '/en/company/about'],
-      ['/contact', '/en/company/contact'],
-      ['/request-a-quote', '/en/company/contact'],
-      ['/work', '/en/case-studies'],
-      ['/work/:slug', '/en/case-studies'],
-      ['/insights', '/en'],
-      ['/insights/:slug', '/en'],
-      ['/process', '/en/services'],
-      ['/industries', '/en/solutions'],
-      ['/privacy-policy', '/legal/privacy-policy'],
-      ['/terms-and-conditions', '/legal/terms'],
-      ['/cookie-policy', '/legal/privacy-policy'],
-      ['/services/design-and-branding', '/services/brand-creative'],
-      ['/services/website-design-and-development', '/services/web-platforms'],
-      ['/services/custom-software-and-web-applications', '/services/web-platforms'],
-      ['/services/ai-and-automation', '/services/operations-automation'],
-      ['/services/digital-marketing-and-seo', '/services/marketing-content'],
-      ['/services/creative-and-content', '/services/visual-production'],
-      ['/services/digital-infrastructure', '/services/it-cloud'],
-      ['/ar', '/'],
-      ['/ar/:path*', '/:path*'],
+      // The old English-only pages (retired 2026-12).
+      ['/about', '/en-sa/company/about'],
+      ['/contact', '/en-sa/company/contact'],
+      ['/request-a-quote', '/en-sa/company/contact'],
+      ['/work', '/en-sa/case-studies'],
+      ['/work/:slug', '/en-sa/case-studies'],
+      ['/insights', '/en-sa'],
+      ['/insights/:slug', '/en-sa'],
+      ['/process', '/en-sa/services'],
+      ['/industries', '/en-sa/solutions'],
+      ['/privacy-policy', '/ar-sa/legal/privacy-policy'],
+      ['/terms-and-conditions', '/ar-sa/legal/terms'],
+      ['/cookie-policy', '/ar-sa/legal/privacy-policy'],
+      ['/services/design-and-branding', '/ar-sa/services/brand-creative'],
+      ['/services/website-design-and-development', '/ar-sa/services/web-platforms'],
+      ['/services/custom-software-and-web-applications', '/ar-sa/services/web-platforms'],
+      ['/services/ai-and-automation', '/ar-sa/services/operations-automation'],
+      ['/services/digital-marketing-and-seo', '/ar-sa/services/marketing-content'],
+      ['/services/creative-and-content', '/ar-sa/services/visual-production'],
+      ['/services/digital-infrastructure', '/ar-sa/services/it-cloud'],
+      // English lived under /en until the markets (2026-12).
+      ['/en', '/en-sa'],
+      ['/en/:path*', '/en-sa/:path*'],
+      ['/ar', '/ar-sa'],
+      ['/ar/:path*', '/ar-sa/:path*'],
+      // Arabic lived at the root.
+      ...['services', 'solutions', 'packages', 'case-studies', 'company', 'legal'].flatMap((s): [string, string][] => [
+        [`/${s}`, `/ar-sa/${s}`],
+        [`/${s}/:path*`, `/ar-sa/${s}/:path*`],
+      ]),
     ];
     return map.map(([source, destination]) => ({ source, destination, permanent: true }));
   },

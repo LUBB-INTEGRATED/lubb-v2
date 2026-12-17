@@ -2,9 +2,9 @@
 // each service file (services/web.ts, erp.ts, marketing.ts, brand.ts), so a package is edited in one place only.
 // This file holds the page's own words: why the page exists, how pricing works, what sets the cost, and its FAQ.
 //
-// PRICES: none are published (owner decision pending). To show a starting price on a package, add
-// `price: 'يبدأ من … ريال'` / `price: 'From SAR …'` to that package in its service file; the card shows it, and
-// nothing renders while it is absent.
+// PRICES: none are published (owner decision pending). Prices belong to a market, not a language: set them in
+// lib/site/markets.ts under the market's `prices` ('<serviceId>.<tier index>': 'From SAR …'). The card shows the
+// line, and nothing renders while it is absent.
 import type { Faq, Heading, Hero, Item, Lang, Meta, ServiceId } from '../types';
 
 export type PackagesPage = {

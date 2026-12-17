@@ -3,7 +3,9 @@
 import { HOME_COPY } from '@/components/home/copy';
 import { SITE_CONFIG } from './config';
 import { WHATSAPP_NUMBER, waHref } from './contact';
-import { href, servicePath } from './routes';
+import { currentMarket } from './market-context';
+import { MARKETS, type MarketId } from './markets';
+import { pathIn, servicePath } from './routes';
 import type { Faq, Lang } from './types';
 
 export const ORG_ID = `${SITE_CONFIG.url}/#org`;
@@ -11,10 +13,11 @@ const SITE_ID = `${SITE_CONFIG.url}/#website`;
 
 export const SAME_AS = ['https://www.instagram.com/lubbintegrated', 'https://www.tiktok.com/@lubbintegrated', 'https://www.facebook.com/lubbintegrated'];
 
-const abs = (lang: Lang, path: string) => `${SITE_CONFIG.url}${href(lang, path)}`;
+const abs = (market: MarketId, path: string) => `${SITE_CONFIG.url}${pathIn(market, path)}`;
+const COUNTRY: Record<string, string> = { SA: 'Saudi Arabia', NL: 'Netherlands' };
 
-/** The company and the site, on every page. */
-export function siteGraph(lang: Lang) {
+/** The company and the site, on every page. `market`: the market whose URLs the service links point to. */
+export function siteGraph(lang: Lang, market: MarketId) {
   const c = HOME_COPY[lang];
   return {
     '@context': 'https://schema.org',
@@ -49,7 +52,7 @@ export function siteGraph(lang: Lang) {
           name: lang === 'ar' ? 'خدمات لُبّ' : 'LUBB services',
           itemListElement: c.services.items.map((s) => ({
             '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: abs(lang, servicePath(s.id)) },
+            itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: abs(market, servicePath(s.id)) },
           })),
         },
       },
@@ -58,7 +61,7 @@ export function siteGraph(lang: Lang) {
         '@id': SITE_ID,
         url: SITE_CONFIG.url,
         name: lang === 'ar' ? 'لُبّ المتكاملة' : 'LUBB Integrated',
-        inLanguage: lang === 'ar' ? 'ar-SA' : 'en-SA',
+        inLanguage: MARKETS[market].hreflang,
         publisher: { '@id': ORG_ID },
       },
     ],
@@ -73,7 +76,7 @@ export function faqSchema(items: Faq[]) {
   };
 }
 
-export function breadcrumbSchema(lang: Lang, items: { label: string; path?: string }[]) {
+export function breadcrumbSchema(items: { label: string; path?: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -81,38 +84,40 @@ export function breadcrumbSchema(lang: Lang, items: { label: string; path?: stri
       '@type': 'ListItem',
       position: i + 1,
       name: it.label,
-      ...(it.path ? { item: abs(lang, it.path) } : {}),
+      ...(it.path ? { item: abs(currentMarket().id, it.path) } : {}),
     })),
   };
 }
 
-export function serviceSchema(lang: Lang, s: { name: string; description: string; path: string }) {
+export function serviceSchema(s: { name: string; description: string; path: string }) {
+  const m = currentMarket();
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: s.name,
     description: s.description,
-    url: abs(lang, s.path),
+    url: abs(m.id, s.path),
     provider: { '@id': ORG_ID },
-    areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
-    inLanguage: lang === 'ar' ? 'ar-SA' : 'en-SA',
+    areaServed: { '@type': 'Country', name: COUNTRY[m.country] },
+    inLanguage: m.hreflang,
   };
 }
 
 /** A case study: the work LUBB delivered for a client, linked to the services it used. */
-export function caseSchema(lang: Lang, c: { client: string; description: string; path: string; sector: string; image?: string; services: string[] }) {
+export function caseSchema(c: { client: string; description: string; path: string; sector: string; image?: string; services: string[] }) {
+  const m = currentMarket();
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: c.client,
     headline: c.description,
     description: c.description,
-    url: abs(lang, c.path),
+    url: abs(m.id, c.path),
     genre: c.sector,
     image: c.image ? `${SITE_CONFIG.url}${c.image}` : undefined,
     creator: { '@id': ORG_ID },
     about: c.services.map((name) => ({ '@type': 'Service', name })),
-    inLanguage: lang === 'ar' ? 'ar-SA' : 'en-SA',
+    inLanguage: m.hreflang,
   };
 }
 

@@ -5,12 +5,14 @@ import { SITE_CONFIG } from '@/lib/site/config';
 import { waHref } from '@/lib/site/contact';
 import { CASES, SOLUTIONS } from '@/lib/site/content';
 import { SOLUTION_NAMES } from '@/lib/site/names';
-import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
+import { MARKETS, publishedMarkets, type MarketId } from '@/lib/site/markets';
+import { ROUTES, SOLUTION_IDS, casePath, pathIn, servicePath, solutionPath } from '@/lib/site/routes';
 
 export const dynamic = 'force-static';
 
 export function GET() {
-  const u = (path: string, lang: 'ar' | 'en' = 'en') => `${SITE_CONFIG.url}${href(lang, path)}`;
+  const u = (path: string, market: MarketId = 'en-sa') => `${SITE_CONFIG.url}${pathIn(market, path)}`;
+  const live = publishedMarkets().map((m) => `${MARKETS[m.id].label} at ${u('/', m.id)}`).join('; ');
   const en = HOME_COPY.en;
   const story = HOME_STORY.en;
   const lines = [
@@ -20,7 +22,7 @@ export function GET() {
     '',
     story.about.answer[1],
     '',
-    `The site is in Arabic at ${u('/', 'ar')} and in English at ${u('/')}. Every page exists in both languages.`,
+    `The site is organised by market (country and language): ${live}. The links below are the Saudi English pages.`,
     '',
     '## Services',
     ...en.services.items.map((s) => `- [${s.title}](${u(servicePath(s.id))}): ${s.text}`),

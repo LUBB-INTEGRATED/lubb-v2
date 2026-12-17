@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Menu, X } from 'lucide-react';
 import type { HomeCopy } from '@/components/home/copy';
 import { CHROME } from '@/lib/site/chrome';
-import { ROUTES, href, otherLang } from '@/lib/site/routes';
+import { MARKETS, type MarketId } from '@/lib/site/markets';
+import { ROUTES, pageOf, pathIn, switchHref } from '@/lib/site/routes';
 import { LubbLogo } from './LubbLogo';
 import { WaButton } from './WhatsAppIcon';
 import { waHref } from '@/lib/site/contact';
@@ -26,9 +27,10 @@ function useRiyadhTime(lang: HomeCopy['lang']) {
   return time;
 }
 
-/** path: the current route without the language prefix ('/services/it-cloud'). bookHref: where the form link goes.
+/** market: the market being shown (a client component cannot read the server's current market, so it is passed).
+ *  path: the current route without the market prefix ('/services/it-cloud'). bookHref: where the form link goes.
  *  topic: what the WhatsApp chat opens about (the page's service or segment). */
-export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: HomeCopy; path?: string; bookHref?: string; topic?: string }) {
+export function Header({ c, market, path = '/', bookHref = '#booking', topic }: { c: HomeCopy; market: MarketId; path?: string; bookHref?: string; topic?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -60,23 +62,26 @@ export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
   }, [open]);
 
   const t = CHROME[c.lang];
+  const pages = MARKETS[market].pages;
   const links = [
-    { href: href(c.lang, ROUTES.services), base: ROUTES.services, label: t.services },
-    { href: href(c.lang, ROUTES.packages), base: ROUTES.packages, label: t.packages },
-    { href: href(c.lang, ROUTES.solutions), base: ROUTES.solutions, label: t.solutions },
-    { href: href(c.lang, ROUTES.cases), base: ROUTES.cases, label: t.cases },
-    { href: href(c.lang, ROUTES.partners), base: ROUTES.partners, label: t.partners },
-    { href: href(c.lang, ROUTES.about), base: ROUTES.about, label: t.about },
-    { href: href(c.lang, ROUTES.contact), base: ROUTES.contact, label: t.contact },
-  ];
+    { base: ROUTES.services, label: t.services },
+    { base: ROUTES.packages, label: t.packages },
+    { base: ROUTES.solutions, label: t.solutions },
+    { base: ROUTES.cases, label: t.cases },
+    { base: ROUTES.partners, label: t.partners },
+    { base: ROUTES.about, label: t.about },
+    { base: ROUTES.contact, label: t.contact },
+  ]
+    .filter((l) => pages.includes(pageOf(l.base)))
+    .map((l) => ({ ...l, href: pathIn(market, l.base) }));
   const current = (base: string) => (path === base || path.startsWith(`${base}/`) ? 'page' : undefined);
-  const switchHref = href(otherLang(c.lang), path);
+  const sw = switchHref(market, path);
   const wa = waHref(c.lang, topic);
 
   return (
     <>
       <header className={`hd${scrolled ? ' is-scrolled' : ''}`}>
-        <a className="hd__logo" href={c.lang === 'ar' ? '/' : '/en'} aria-label={c.nav.home}>
+        <a className="hd__logo" href={pathIn(market, '/')} aria-label={c.nav.home}>
           <LubbLogo className="hd__mark" />
         </a>
         <nav className="hd__links" aria-label={c.nav.menu}>
@@ -90,9 +95,11 @@ export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
           <span className="hd__clock num" aria-live="off">
             {time ? `${c.city} ${time}` : ' '}
           </span>
-          <a className="hd__lang ul" href={switchHref} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
-            {c.nav.switchLabel}
-          </a>
+          {sw ? (
+            <a className="hd__lang ul" href={sw.href} hrefLang={sw.lang} lang={sw.lang}>
+              {sw.label}
+            </a>
+          ) : null}
           <WaButton href={wa} label={c.whatsapp.short} size="sm" className="hd__cta" />
           <button
             ref={toggleRef}
@@ -116,9 +123,11 @@ export function Header({ c, path = '/', bookHref = '#booking', topic }: { c: Hom
             {l.label}
           </a>
         ))}
-        <a href={switchHref} hrefLang={c.nav.switchLang} lang={c.nav.switchLang}>
-          {c.nav.switchLabel}
-        </a>
+        {sw ? (
+          <a href={sw.href} hrefLang={sw.lang} lang={sw.lang}>
+            {sw.label}
+          </a>
+        ) : null}
         <WaButton href={wa} label={c.whatsapp.label} className="menu__wa" />
         <a className="btn btn--quiet" href={bookHref} onClick={() => setOpen(false)}>
           {c.book}

@@ -34,3 +34,5 @@ export function Booking({ c, h2, lead, topic, as: H = 'h2' }: { c: HomeCopy; h2?
     </section>
   );
 }
+
+Booking.sectionId = 'booking';

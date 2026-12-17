@@ -3,19 +3,23 @@ import type { Metadata, Viewport } from 'next';
 import { thmanyahSans, thmanyahSerif } from '@/app/fonts/fonts';
 import { SITE_CONFIG } from '@/lib/site/config';
 import { Analytics } from '@/components/site/Analytics';
-import { ROUTES, href } from '@/lib/site/routes';
-import { HOME_COPY, type Lang } from './copy';
+import type { Market } from '@/lib/site/markets';
+import { languageAlternates } from '@/lib/site/meta';
+import { ROUTES, href, pathIn } from '@/lib/site/routes';
+import { HOME_COPY } from './copy';
 
-export function homeMetadata(lang: Lang): Metadata {
+/** The market home's metadata; also the defaults every page in the market inherits from its layout. */
+export function homeMetadata(market: Market): Metadata {
+  const lang = market.lang;
   const c = HOME_COPY[lang];
-  const path = lang === 'ar' ? '/' : '/en';
+  const path = pathIn(market.id, '/');
   return {
     metadataBase: new URL(SITE_CONFIG.url),
     title: c.meta.title,
     description: c.meta.description,
     alternates: {
       canonical: path,
-      languages: { 'ar-SA': '/', 'en-SA': '/en', 'x-default': '/' },
+      languages: languageAlternates('home', '/'),
     },
     openGraph: {
       type: 'website',
@@ -23,7 +27,7 @@ export function homeMetadata(lang: Lang): Metadata {
       title: c.meta.title,
       description: c.meta.description,
       url: path,
-      locale: lang === 'ar' ? 'ar_SA' : 'en_SA',
+      locale: market.ogLocale,
       images: [{ url: '/brand/share.jpg', width: 1440, height: 900, alt: c.meta.title }],
     },
     twitter: { card: 'summary_large_image', title: c.meta.title, description: c.meta.description, images: ['/brand/share.jpg'] },
@@ -39,12 +43,12 @@ export const homeViewport: Viewport = {
   colorScheme: 'dark',
 };
 
-export function HomeDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
-  const c = HOME_COPY[lang];
+export function HomeDocument({ market, children }: { market: Market; children: React.ReactNode }) {
+  const lang = market.lang;
   return (
-    <html lang={lang} dir={c.dir} className={`${thmanyahSans.variable} ${thmanyahSerif.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={market.dir} className={`${thmanyahSans.variable} ${thmanyahSerif.variable}`} suppressHydrationWarning>
       <body>
-        <JsonLd data={siteGraph(lang)} />
+        <JsonLd data={siteGraph(lang, market.id)} />
         {children}
         <Analytics lang={lang} privacyHref={href(lang, ROUTES.privacy)} />
       </body>
