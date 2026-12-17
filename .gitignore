@@ -5,3 +5,10 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# local design tooling and notes (not part of the site)
+.taste-skill/
+.impeccable/
+shots/
+tsconfig.tsbuildinfo
+docs/client-assets.json

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '@/lib/site-data';
+import { SITE_CONFIG } from '@/lib/site/config';
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
@@ -8,6 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/lp/', '/api/'],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };
