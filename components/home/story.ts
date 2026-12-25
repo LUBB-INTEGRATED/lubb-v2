@@ -7,9 +7,10 @@ import type { Faq, Heading, Lang } from '@/lib/site/types';
 export type HomeStory = {
   about: { h2: Heading; answer: string[]; facts: { k: string; v: string }[] };
   solutions: { h2: Heading; lead: string };
+  aboutLink: string;
   allServices: string;
+  packagesLink: string;
   allWork: string;
-  workLead: string;
   assistantMore: string;
   faq: { h2: Heading; items: Faq[] };
 };
@@ -34,9 +35,10 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
       h2: { text: 'حلول حسب نوع منشأتك', acc: 'منشأتك' },
       lead: 'شركة ناهضة، أو متجر إلكتروني، أو منشأة كبيرة: لكل منها ما يعطّلها. اختر الأقرب لمنشأتك، ونريك الخدمات التي تبدأ بها.',
     },
+    aboutLink: 'تعرّف على لُبّ',
     allServices: 'كل الخدمات',
+    packagesLink: 'الباقات وكيف نحدد السعر',
     allWork: 'كل الأعمال',
-    workLead: 'شاشات حقيقية من مشاريع سلّمناها. افتح أي مشروع لترى ما بنيناه.',
     assistantMore: 'كيف يعمل داخل نظام ERP',
     faq: {
       h2: { text: 'أسئلة يطرحها عملاؤنا', acc: 'أسئلة' },
@@ -119,9 +121,10 @@ export const HOME_STORY: Record<Lang, HomeStory> = {
       h2: { text: 'Solutions by type of business', acc: 'business' },
       lead: 'A scale-up, an online store or an established company: each gets stuck in a different place. Pick the one that looks like yours, and see which services to start with.',
     },
+    aboutLink: 'About LUBB',
     allServices: 'All services',
+    packagesLink: 'Packages and how we price',
     allWork: 'All work',
-    workLead: 'Real screens from projects we delivered. Open any project to see what we built.',
     assistantMore: 'How it works inside the ERP',
     faq: {
       h2: { text: 'Questions our clients ask', acc: 'Questions' },

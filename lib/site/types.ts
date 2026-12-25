@@ -28,6 +28,9 @@ export type Hero = {
   secondary?: { label: string; href: string };
 };
 
+/** A named package. `id` never changes: a market's price for the package is stored under it (lib/site/markets.ts). */
+export type Tier = Item & { id: string; code?: string };
+
 /** A full service page (/services/[slug]). Sections render in this order; optional ones are skipped. */
 export type ServicePage = {
   id: ServiceId;
@@ -40,7 +43,7 @@ export type ServicePage = {
   /** what we build: 3–6 offerings */
   offer: { h2: Heading; lead?: string; items: Item[] };
   /** optional named packages / tiers / modules (no prices) */
-  tiers?: { h2: Heading; lead?: string; note?: string; items: (Item & { code?: string; /** optional starting price, shown only when set (see content/packages.ts) */ price?: string })[] };
+  tiers?: { h2: Heading; lead?: string; note?: string; items: Tier[] };
   /** optional grouped capability lists (e.g. networks / data centres / hosting …) */
   groups?: { h2: Heading; items: Group[] };
   /** optional tools / stack names, plain text */

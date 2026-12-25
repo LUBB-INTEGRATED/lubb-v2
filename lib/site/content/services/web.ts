@@ -37,10 +37,10 @@ export const web: Record<Lang, ServicePage> = {
       lead: 'كل باقة مشروع يُبنى مرة واحدة ويُسلَّم لك. نحدد الباقة المناسبة معك في الجلسة.',
       note: 'لا نعرض الأسعار على الموقع. تصلك التكلفة في عرض مكتوب بعد جلسة التخطيط.',
       items: [
-        { code: 'WAJIHA', title: 'واجهة', text: 'صفحة هبوط احترافية لإطلاق حملة أو اختبار منتج. التسليم خلال ٥–٧ أيام.' },
-        { code: 'HAWIYYA', title: 'هويّة', text: 'موقع تعريفي حتى ٥ صفحات. التسليم خلال ١٠–١٤ يوماً.' },
-        { code: 'MANASSA', title: 'منصّة', text: 'موقع أعمال كامل حتى ١٥ صفحة، بالخدمات ومسارات التواصل وتأهيل العملاء. التسليم خلال ٢١–٣٠ يوماً.' },
-        { code: 'SOUQ', title: 'سوق', text: 'متجر إلكتروني بعدد منتجات مفتوح، مربوط ببوابات الدفع والشحن. التسليم خلال ٣٥–٥٠ يوماً.' },
+        { id: 'wajiha', code: 'WAJIHA', title: 'واجهة', text: 'صفحة هبوط احترافية لإطلاق حملة أو اختبار منتج. التسليم خلال ٥–٧ أيام.' },
+        { id: 'hawiyya', code: 'HAWIYYA', title: 'هويّة', text: 'موقع تعريفي حتى ٥ صفحات. التسليم خلال ١٠–١٤ يوماً.' },
+        { id: 'manassa', code: 'MANASSA', title: 'منصّة', text: 'موقع أعمال كامل حتى ١٥ صفحة، بالخدمات ومسارات التواصل وتأهيل العملاء. التسليم خلال ٢١–٣٠ يوماً.' },
+        { id: 'souq', code: 'SOUQ', title: 'سوق', text: 'متجر إلكتروني بعدد منتجات مفتوح، مربوط ببوابات الدفع والشحن. التسليم خلال ٣٥–٥٠ يوماً.' },
       ],
     },
     groups: {
@@ -162,10 +162,10 @@ export const web: Record<Lang, ServicePage> = {
       lead: 'Each package is a one-time project, built and handed over. We pick the right one with you in the session.',
       note: 'We do not publish prices. You receive the cost in a written proposal after the planning session.',
       items: [
-        { code: 'WAJIHA', title: 'Wajiha (front)', text: 'A professional landing page to launch a campaign or test a product. Delivered in 5–7 days.' },
-        { code: 'HAWIYYA', title: 'Hawiyya (identity)', text: 'A company website of up to 5 pages. Delivered in 10–14 days.' },
-        { code: 'MANASSA', title: 'Manassa (platform)', text: 'A full business website of up to 15 pages, with services, contact paths and lead qualification. Delivered in 21–30 days.' },
-        { code: 'SOUQ', title: 'Souq (market)', text: 'An online store with no product limit, connected to payment gateways and shipping. Delivered in 35–50 days.' },
+        { id: 'wajiha', code: 'WAJIHA', title: 'Wajiha (front)', text: 'A professional landing page to launch a campaign or test a product. Delivered in 5–7 days.' },
+        { id: 'hawiyya', code: 'HAWIYYA', title: 'Hawiyya (identity)', text: 'A company website of up to 5 pages. Delivered in 10–14 days.' },
+        { id: 'manassa', code: 'MANASSA', title: 'Manassa (platform)', text: 'A full business website of up to 15 pages, with services, contact paths and lead qualification. Delivered in 21–30 days.' },
+        { id: 'souq', code: 'SOUQ', title: 'Souq (market)', text: 'An online store with no product limit, connected to payment gateways and shipping. Delivered in 35–50 days.' },
       ],
     },
     groups: {

@@ -5,14 +5,14 @@ import { marketParams } from '@/lib/site/markets';
 
 type Props = { params: Promise<{ market: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => marketParams('home');
+export const generateStaticParams = marketParams;
 
 export async function generateMetadata({ params }: Props) {
-  return homeMetadata(await enterMarket(params));
+  await enterMarket(params, 'home');
+  return homeMetadata();
 }
 
 export default async function Page({ params }: Props) {
-  const m = await enterMarket(params);
-  return <HomePage lang={m.lang} />;
+  const s = await enterMarket(params, 'home');
+  return <HomePage lang={s.market.lang} />;
 }

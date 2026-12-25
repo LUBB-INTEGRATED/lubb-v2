@@ -245,3 +245,12 @@ html[lang="en"] .guide__a h3 { line-height: 1.25; }
 .guide__a p { font-size: var(--t-small); line-height: 1.85; color: var(--muted); max-width: 40em; text-wrap: pretty; }
 .guide__a p + p { margin-top: 10px; }
 @media (max-width: 800px) { .guide { grid-template-columns: 1fr; } }
+
+/* Page not found: both languages, since the page has no market of its own to read */
+.nf { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 32px; padding: var(--gut); text-align: center; }
+.nf h1 { display: grid; gap: 12px; font-size: var(--t-h2); line-height: 1.25; font-weight: 700; }
+.nf__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* The strip an editor sees while previewing unpublished changes (components/site/PreviewBar.tsx) */
+.pv { position: fixed; inset-inline: 16px; bottom: 16px; z-index: 90; width: fit-content; max-width: calc(100vw - 32px); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 6px 20px; border-radius: var(--r-lg); background: var(--c-900); border: 1px solid var(--c-act); color: var(--ink); font-size: var(--t-label); }
+.pv a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-soft); text-decoration: underline; text-underline-offset: 4px; }

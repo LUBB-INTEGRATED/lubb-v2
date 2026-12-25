@@ -2,15 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Menu, X } from 'lucide-react';
-import type { HomeCopy } from '@/components/home/copy';
-import { CHROME } from '@/lib/site/chrome';
-import { MARKETS, type MarketId } from '@/lib/site/markets';
-import { ROUTES, pageOf, pathIn, switchHref } from '@/lib/site/routes';
+import type { HeaderProps } from '@/lib/site/links';
 import { LubbLogo } from './LubbLogo';
 import { WaButton } from './WhatsAppIcon';
-import { waHref } from '@/lib/site/contact';
 
-function useRiyadhTime(lang: HomeCopy['lang']) {
+function useRiyadhTime(lang: HeaderProps['lang']) {
   const [time, setTime] = useState('');
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-nu-arab-ca-gregory' : 'en-GB', {
@@ -27,10 +23,9 @@ function useRiyadhTime(lang: HomeCopy['lang']) {
   return time;
 }
 
-/** market: the market being shown (a client component cannot read the server's current market, so it is passed).
- *  path: the current route without the market prefix ('/services/it-cloud'). bookHref: where the form link goes.
- *  topic: what the WhatsApp chat opens about (the page's service or segment). */
-export function Header({ c, market, path = '/', bookHref = '#booking', topic }: { c: HomeCopy; market: MarketId; path?: string; bookHref?: string; topic?: string }) {
+/** h: what the market shows (a client component cannot read the server's current site, so it is passed).
+ *  bookHref: where the form link goes. */
+export function Header({ h: c, bookHref = '#booking' }: { h: HeaderProps; bookHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -61,27 +56,13 @@ export function Header({ c, market, path = '/', bookHref = '#booking', topic }: 
     };
   }, [open]);
 
-  const t = CHROME[c.lang];
-  const pages = MARKETS[market].pages;
-  const links = [
-    { base: ROUTES.services, label: t.services },
-    { base: ROUTES.packages, label: t.packages },
-    { base: ROUTES.solutions, label: t.solutions },
-    { base: ROUTES.cases, label: t.cases },
-    { base: ROUTES.partners, label: t.partners },
-    { base: ROUTES.about, label: t.about },
-    { base: ROUTES.contact, label: t.contact },
-  ]
-    .filter((l) => pages.includes(pageOf(l.base)))
-    .map((l) => ({ ...l, href: pathIn(market, l.base) }));
+  const { path, links, other: sw } = c;
   const current = (base: string) => (path === base || path.startsWith(`${base}/`) ? 'page' : undefined);
-  const sw = switchHref(market, path);
-  const wa = waHref(c.lang, topic);
 
   return (
     <>
       <header className={`hd${scrolled ? ' is-scrolled' : ''}`}>
-        <a className="hd__logo" href={pathIn(market, '/')} aria-label={c.nav.home}>
+        <a className="hd__logo" href={c.home} aria-label={c.nav.home}>
           <LubbLogo className="hd__mark" />
         </a>
         <nav className="hd__links" aria-label={c.nav.menu}>
@@ -100,7 +81,7 @@ export function Header({ c, market, path = '/', bookHref = '#booking', topic }: 
               {sw.label}
             </a>
           ) : null}
-          <WaButton href={wa} label={c.whatsapp.short} size="sm" className="hd__cta" />
+          <WaButton href={c.whatsapp.href} label={c.whatsapp.short} size="sm" className="hd__cta" />
           <button
             ref={toggleRef}
             className="hd__toggle"
@@ -128,7 +109,7 @@ export function Header({ c, market, path = '/', bookHref = '#booking', topic }: 
             {sw.label}
           </a>
         ) : null}
-        <WaButton href={wa} label={c.whatsapp.label} className="menu__wa" />
+        <WaButton href={c.whatsapp.href} label={c.whatsapp.label} className="menu__wa" />
         <a className="btn btn--quiet" href={bookHref} onClick={() => setOpen(false)}>
           {c.book}
           <Arrow aria-hidden="true" />

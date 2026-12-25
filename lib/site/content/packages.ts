@@ -2,9 +2,8 @@
 // each service file (services/web.ts, erp.ts, marketing.ts, brand.ts), so a package is edited in one place only.
 // This file holds the page's own words: why the page exists, how pricing works, what sets the cost, and its FAQ.
 //
-// PRICES: none are published (owner decision pending). Prices belong to a market, not a language: set them in
-// lib/site/markets.ts under the market's `prices` ('<serviceId>.<tier index>': 'From SAR …'). The card shows the
-// line, and nothing renders while it is absent.
+// PRICES: none are published here. A price belongs to a market, not a language: it is set per market in the admin
+// (Markets and prices), and nothing renders while it is absent.
 import type { Faq, Heading, Hero, Item, Lang, Meta, ServiceId } from '../types';
 
 export type PackagesPage = {
@@ -17,7 +16,7 @@ export type PackagesPage = {
   /** services priced per project, with no named packages */
   custom: { h2: Heading; lead: string; ids: ServiceId[] };
   cost: { h2: Heading; lead: string; items: Item[] };
-  labels: { ask: string; details: string; plans: string; price: string };
+  labels: { ask: string; details: string; price: string };
   faq: { h2: Heading; items: Faq[] };
   close: { h2: Heading; text: string };
 };
@@ -72,7 +71,7 @@ export const PACKAGES: Record<Lang, PackagesPage> = {
         { title: 'ما بعد الإطلاق', text: 'هل تدير بنفسك، أم تحتاج خطة شهرية للتعديلات والدعم، وبأي مستوى استجابة.' },
       ],
     },
-    labels: { ask: 'اسأل عن هذه الباقة', details: 'تفاصيل الخدمة كاملة', plans: 'خطط وخدمات إضافية', price: 'السعر' },
+    labels: { ask: 'اسأل عن هذه الباقة', details: 'تفاصيل الخدمة كاملة', price: 'السعر' },
     faq: {
       h2: { text: 'أسئلة عن الباقات والأسعار', acc: 'الباقات والأسعار' },
       items: [
@@ -164,7 +163,7 @@ export const PACKAGES: Record<Lang, PackagesPage> = {
         { title: 'After launch', text: 'Whether you run it yourself or need a monthly plan for changes and support, and at what response level.' },
       ],
     },
-    labels: { ask: 'Ask about this package', details: 'Full service details', plans: 'Plans and add-ons', price: 'Price' },
+    labels: { ask: 'Ask about this package', details: 'Full service details', price: 'Price' },
     faq: {
       h2: { text: 'Questions about packages and prices', acc: 'packages and prices' },
       items: [

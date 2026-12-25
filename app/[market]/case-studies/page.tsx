@@ -1,5 +1,4 @@
 import { CaseHubView } from '@/components/pages/views';
-import { CASE_HUB } from '@/lib/site/content';
 import { enterMarket } from '@/lib/site/market-context';
 import { marketParams } from '@/lib/site/markets';
 import { pageMeta } from '@/lib/site/meta';
@@ -7,15 +6,14 @@ import { ROUTES } from '@/lib/site/routes';
 
 type Props = { params: Promise<{ market: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => marketParams('cases');
+export const generateStaticParams = marketParams;
 
 export async function generateMetadata({ params }: Props) {
-  const m = await enterMarket(params);
-  return pageMeta(m, 'cases', ROUTES.cases, CASE_HUB[m.lang].meta);
+  const s = await enterMarket(params, 'cases');
+  return pageMeta(ROUTES.cases, s.caseHub.meta);
 }
 
 export default async function Page({ params }: Props) {
-  const m = await enterMarket(params);
-  return <CaseHubView lang={m.lang} />;
+  const s = await enterMarket(params, 'cases');
+  return <CaseHubView lang={s.market.lang} />;
 }

@@ -1,11 +1,13 @@
 // Labels for the site chrome (header, menu, footer, breadcrumbs) that the homepage copy does not carry.
 import type { Lang } from './types';
 
-export const CHROME: Record<Lang, {
-  home: string; solutions: string; services: string; packages: string; allPackages: string; cases: string; knowledge: string; partners: string; about: string; contact: string;
-  company: string; legal: string; allServices: string; allSolutions: string; allCases: string; crumbs: string;
-  related: string; workIn: string; faq: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
-}> = {
+export type Labels = {
+  home: string; solutions: string; services: string; packages: string; allPackages: string; cases: string; partners: string; about: string; contact: string;
+  company: string; legal: string; crumbs: string;
+  related: string; workIn: string; servicesFor: string; delivered: string; visit: string; nextCase: string; updated: string; compareUs: string; sector: string; market: string;
+};
+
+export const CHROME: Record<Lang, Labels> = {
   ar: {
     home: 'الرئيسية',
     solutions: 'الحلول',
@@ -13,19 +15,14 @@ export const CHROME: Record<Lang, {
     packages: 'الباقات',
     allPackages: 'كل الباقات',
     cases: 'دراسات الحالة',
-    knowledge: 'المقالات',
     partners: 'التقنيات',
     about: 'عن لُبّ',
     contact: 'تواصل معنا',
     company: 'الشركة',
     legal: 'القانوني',
-    allServices: 'كل الخدمات',
-    allSolutions: 'كل الحلول',
-    allCases: 'كل الأعمال',
     crumbs: 'مسار الصفحة',
     related: 'خدمات مرتبطة',
     workIn: 'أعمال سلّمناها في هذه الخدمة',
-    faq: 'أسئلة شائعة',
     servicesFor: 'الخدمات',
     delivered: 'ما سلّمناه',
     visit: 'زيارة الموقع',
@@ -42,19 +39,14 @@ export const CHROME: Record<Lang, {
     packages: 'Packages',
     allPackages: 'All packages',
     cases: 'Case studies',
-    knowledge: 'Insights',
     partners: 'Technologies',
     about: 'About',
     contact: 'Contact',
     company: 'Company',
     legal: 'Legal',
-    allServices: 'All services',
-    allSolutions: 'All solutions',
-    allCases: 'All work',
     crumbs: 'Breadcrumb',
     related: 'Related services',
     workIn: 'Work we delivered in this service',
-    faq: 'Common questions',
     servicesFor: 'Services',
     delivered: 'What we delivered',
     visit: 'Visit the site',

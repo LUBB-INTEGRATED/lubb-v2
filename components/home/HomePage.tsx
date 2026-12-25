@@ -1,5 +1,4 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { HOME_COPY, type Lang } from './copy';
 import { GridPulse, KitMoments } from './KitMount';
 import { Header } from '@/components/site/Header';
 import { Booking } from '@/components/site/Booking';
@@ -7,31 +6,26 @@ import { Footer } from '@/components/site/Footer';
 import { LubbLogo } from '@/components/site/LubbLogo';
 import { Pointer } from '@/components/site/Pointer';
 import { WaButton } from '@/components/site/WhatsAppIcon';
-import { waHref } from '@/lib/site/contact';
 import { Acc, pad } from '@/components/site/Acc';
-import { CLIENTS, WORK, shotSrcSet } from './clients';
-import { HOME_STORY } from './story';
+import { shotSrcSet } from './clients';
 import { Arrange, FaqBlock, H } from '@/components/pages/blocks';
-import { SOLUTION_NAMES } from '@/lib/site/names';
-import { SOLUTIONS } from '@/lib/site/content';
-import { currentMarket } from '@/lib/site/market-context';
-import { ROUTES, SOLUTION_IDS, casePath, href, servicePath, solutionPath } from '@/lib/site/routes';
-
+import { hasPath, headerProps, href, waHref } from '@/lib/site/links';
+import { site } from '@/lib/site/market-context';
+import { ROUTES, SOLUTION_IDS, casePath, servicePath, solutionPath } from '@/lib/site/routes';
+import type { Lang } from '@/lib/site/types';
 
 export function HomePage({ lang }: { lang: Lang }) {
-  const c = HOME_COPY[lang];
+  const { market, copy: c, story: st, clients, work, solutionNames, solution } = site();
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
   const [v1, v2, v3] = [c.process.v1, c.process.v2, c.process.v3];
-  const st = HOME_STORY[lang];
   const to = (path: string) => href(lang, path);
-  const market = currentMarket();
 
   return (
     <>
       <a className="skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} market={market.id} />
+      <Header h={headerProps(ROUTES.home)} />
 
       <main id="main">
         <Arrange order={market.sections?.home}>
@@ -55,7 +49,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </p>
             <div className="hero__acts rise" style={{ ['--d' as string]: 3 }}>
               <div className="hero__btns">
-                <WaButton href={c.whatsapp.href} label={c.whatsapp.label} />
+                <WaButton href={waHref()} label={c.whatsapp.label} />
                 <a className="btn btn--quiet" href="#services">
                   {c.hero.secondary}
                 </a>
@@ -85,30 +79,32 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* Clients: the trust bar, as a wall of real client logos on Soft Cream */}
-        <section className="sec clients" id="clients" aria-labelledby="clients-h">
-          <div className="wrap">
-            <div className="sec__head clients__head">
-              <h2 id="clients-h" className="sec__h2">
-                <Acc text={c.clients.h2} word={c.acc.clients} />
-              </h2>
-              <p className="lead">{c.clients.lead}</p>
-            </div>
-            <ul className="clients__wall">
-              {CLIENTS.map((cl) => (
-                <li key={cl.slug} className={cl.dark ? 'is-dark' : undefined} data-spot="">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={cl.logo} alt={cl.name} width={cl.w} height={cl.h} loading="lazy" decoding="async" />
+        {clients.length ? (
+          <section className="sec clients" id="clients" aria-labelledby="clients-h">
+            <div className="wrap">
+              <div className="sec__head clients__head">
+                <h2 id="clients-h" className="sec__h2">
+                  <Acc text={c.clients.h2.text} word={c.clients.h2.acc} />
+                </h2>
+                <p className="lead">{c.clients.lead}</p>
+              </div>
+              <ul className="clients__wall">
+                {clients.map((cl) => (
+                  <li key={cl.slug} className={cl.dark ? 'is-dark' : undefined} data-spot="">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={cl.logo} alt={cl.name} width={cl.w} height={cl.h} loading="lazy" decoding="async" />
+                  </li>
+                ))}
+                <li className="clients__next">
+                  <a href={waHref()} target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+                    {c.clients.next}
+                    <Arrow aria-hidden="true" />
+                  </a>
                 </li>
-              ))}
-              <li className="clients__next">
-                <a href={c.whatsapp.href} target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
-                  {c.clients.next}
-                  <Arrow aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
+              </ul>
+            </div>
+          </section>
+        ) : null}
 
         {/* The bridge: problem, then the answer, inking word by word (kit moment: word-highlight) */}
         <section className="sec manifesto" id="manifesto" data-moment="word-highlight" aria-labelledby="manifesto-h">
@@ -133,10 +129,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                   {para}
                 </p>
               ))}
-              <a className="btn btn--quiet" href={to(ROUTES.about)}>
-                {c.lang === 'ar' ? 'تعرّف على لُبّ' : 'About LUBB'}
-                <Arrow aria-hidden="true" />
-              </a>
+              {hasPath(ROUTES.about) ? (
+                <a className="btn btn--quiet" href={to(ROUTES.about)}>
+                  {st.aboutLink}
+                  <Arrow aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
             <dl className="panel what__facts" data-spot="">
               {st.about.facts.map((f) => (
@@ -154,7 +152,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="sec__head sec__head--xl svc__head">
               <h2 id="services-h">
-                <Acc text={c.services.h2} word={c.acc.services} />
+                <Acc text={c.services.h2.text} word={c.services.h2.acc} />
               </h2>
               <p className="lead">{c.services.lead}</p>
             </div>
@@ -179,10 +177,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                 {st.allServices}
                 <Arrow aria-hidden="true" />
               </a>
-              <a className="more" href={to(ROUTES.packages)}>
-                {lang === 'ar' ? 'الباقات وكيف نحدد السعر' : 'Packages and how we price'}
-                <Arrow aria-hidden="true" />
-              </a>
+              {hasPath(ROUTES.packages) ? (
+                <a className="more" href={to(ROUTES.packages)}>
+                  {st.packagesLink}
+                  <Arrow aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
         </section>
@@ -199,8 +199,8 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <li key={id}>
                   <a className="panel sol__card" data-spot="" href={to(solutionPath(id))}>
                     <span className="sol__n num">{pad(i + 1, lang)}</span>
-                    <h3>{SOLUTION_NAMES[lang][id]}</h3>
-                    <p>{SOLUTIONS[id][lang].hero.lead}</p>
+                    <h3>{solutionNames[id]}</h3>
+                    <p>{solution(id).hero.lead}</p>
                     <span className="sol__go" aria-hidden="true">
                       <Arrow />
                     </span>
@@ -216,11 +216,11 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="wrap ai__grid">
             <div>
               <h2 id="assistant-h" className="sec__h2">
-                <Acc text={c.assistant.h2} word={c.acc.assistant} />
+                <Acc text={c.assistant.h2.text} word={c.assistant.h2.acc} />
               </h2>
               <p className="lead">{c.assistant.lead}</p>
               <div className="ai__acts">
-                <WaButton href={waHref(lang, c.assistant.window)} label={c.assistant.cta} quiet />
+                <WaButton href={waHref(c.assistant.window)} label={c.assistant.cta} quiet />
                 <a className="more" href={to(servicePath('erp'))}>
                   {st.assistantMore}
                   <Arrow aria-hidden="true" />
@@ -267,46 +267,48 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* Selected work: real screens, the client's name and what we built */}
-        <section className="sec work" id="work" aria-labelledby="work-h">
-          <div className="wrap">
-            <div className="sec__head work__head">
-              <h2 id="work-h" className="sec__h2">
-                <Acc text={c.work.h2} word={c.acc.work} />
-              </h2>
-              <p className="lead">{st.workLead}</p>
+        {work.length ? (
+          <section className="sec work" id="work" aria-labelledby="work-h">
+            <div className="wrap">
+              <div className="sec__head work__head">
+                <h2 id="work-h" className="sec__h2">
+                  <Acc text={c.work.h2.text} word={c.work.h2.acc} />
+                </h2>
+                <p className="lead">{c.work.lead}</p>
+              </div>
+              <ol className="ix wk">
+                {work.map((w, i) => (
+                  <li key={w.slug}>
+                    <a className="ix__row wk__row" data-spot="" data-img={w.image} href={to(casePath(w.slug))}>
+                      <span className="ix__n wk__n num">{pad(i + 1, lang)}</span>
+                      <h3 className="ix__t wk__t">{w.client}</h3>
+                      <span className="wk__k">{w.kind}</span>
+                      <span className="wk__shot">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 900px) 100vw, 40vw" alt={`${w.client}: ${w.kind}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a className="more" href={to(ROUTES.cases)}>
+                {st.allWork}
+                <Arrow aria-hidden="true" />
+              </a>
+              <div className="wk__lens" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={work[0].image} srcSet={shotSrcSet(work[0])} sizes="40vw" alt="" width={work[0].w} height={work[0].h} loading="lazy" decoding="async" />
+              </div>
             </div>
-            <ol className="ix wk">
-              {WORK.map((w, i) => (
-                <li key={w.slug}>
-                  <a className="ix__row wk__row" data-spot="" data-img={w.image} href={to(casePath(w.slug))}>
-                    <span className="ix__n wk__n num">{pad(i + 1, lang)}</span>
-                    <h3 className="ix__t wk__t">{w.client}</h3>
-                    <span className="wk__k">{w.kind[lang]}</span>
-                    <span className="wk__shot">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={w.image} srcSet={shotSrcSet(w)} sizes="(max-width: 900px) 100vw, 40vw" alt={`${w.client}: ${w.kind[lang]}`} width={w.w} height={w.h} loading="lazy" decoding="async" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <a className="more" href={to(ROUTES.cases)}>
-              {st.allWork}
-              <Arrow aria-hidden="true" />
-            </a>
-            <div className="wk__lens" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={WORK[0].image} srcSet={shotSrcSet(WORK[0])} sizes="40vw" alt="" width={WORK[0].w} height={WORK[0].h} loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         {/* How it works (kit moment: pinned-chapters) */}
         <section className="sec proc" id="process" data-moment="pinned-chapters" aria-labelledby="process-h">
           <div className="wrap mo-pc__grid">
             <div className="mo-pc__text">
               <h2 id="process-h" className="sec__h2">
-                <Acc text={c.process.h2} word={c.acc.process} />
+                <Acc text={c.process.h2.text} word={c.process.h2.acc} />
               </h2>
               <ol className="mo-pc__steps">
                 <li className="mo-pc__step">
@@ -385,11 +387,11 @@ export function HomePage({ lang }: { lang: Lang }) {
 
         <FaqBlock h={st.faq.h2} items={st.faq.items} id="faq" className="hp-faq" />
 
-        <Booking c={c} />
+        <Booking />
         </Arrange>
       </main>
 
-      <Footer c={c} />
+      <Footer />
 
       <KitMoments />
       <Pointer />

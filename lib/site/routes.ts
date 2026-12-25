@@ -1,8 +1,7 @@
 // Every public route, written once without the market prefix. Every page lives under its market: /ar-sa/services,
-// /en-sa/services (lib/site/markets.ts).
-import { currentMarket } from './market-context';
-import { MARKETS, publishedMarkets, type MarketId, type PageKey } from './markets';
-import type { Lang, ServiceId, SolutionId } from './types';
+// /en-sa/services (lib/site/markets.ts). Paths only; links from the page being rendered are in links.ts.
+import type { MarketId, PageKey } from './markets';
+import type { ServiceId, SolutionId } from './types';
 
 export const SERVICE_SLUG: Record<ServiceId, string> = {
   web: 'web-platforms',
@@ -23,7 +22,6 @@ export const ROUTES = {
   solutions: '/solutions',
   packages: '/packages',
   cases: '/case-studies',
-  knowledge: '/knowledge-hub',
   about: '/company/about',
   partners: '/company/partners',
   contact: '/company/contact',
@@ -40,15 +38,6 @@ export function pathIn(market: MarketId, path: string): string {
   return path === '/' ? `/${market}` : `/${market}${path}`;
 }
 
-/** A route in a language, in the country being rendered: href('en', '/services') on an /ar-sa page → '/en-sa/services'.
- *  Server components only (it reads the current market). */
-export function href(lang: Lang, path: string): string {
-  const m = currentMarket();
-  if (lang === m.lang) return pathIn(m.id, path);
-  const other = publishedMarkets().find((o) => o.country === m.country && o.lang === lang);
-  return pathIn(other?.id ?? m.id, path);
-}
-
 /** The page key a path belongs to, for hasPage checks on links and the language switch. */
 export function pageOf(path: string): PageKey {
   const [, a, b] = path.split(/[/#]/);
@@ -60,12 +49,4 @@ export function pageOf(path: string): PageKey {
   if (a === 'company') return (b as 'about' | 'partners' | 'contact') ?? 'about';
   if (a === 'legal') return b === 'terms' ? 'terms' : 'privacy';
   return 'home';
-}
-
-/** The same page in the same country's other language, or undefined when that market is not live or lacks the page. */
-export function switchHref(market: MarketId, path: string): { href: string; lang: Lang; label: string } | undefined {
-  const m = MARKETS[market];
-  const page = pageOf(path);
-  const o = publishedMarkets().find((x) => x.country === m.country && x.lang !== m.lang && x.pages.includes(page));
-  return o ? { href: pathIn(o.id, path), lang: o.lang, label: o.lang === 'ar' ? 'العربية' : 'English' } : undefined;
 }

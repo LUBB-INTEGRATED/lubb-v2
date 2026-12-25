@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { SERVICE_IDS, type HomeCopy, type ServiceId } from '@/components/home/copy';
+import type { FormProps } from '@/lib/site/links';
 import { track } from './Analytics';
 
 type Values = { name: string; company: string; email: string; whatsapp: string; stage: string; service: string; description: string };
@@ -11,7 +11,7 @@ type Errors = Partial<Record<Field, string>>;
 
 const EMPTY: Values = { name: '', company: '', email: '', whatsapp: '', stage: '', service: '', description: '' };
 
-function validate(v: Values, c: HomeCopy): Errors {
+function validate(v: Values, c: FormProps): Errors {
   const e: Errors = {};
   if (v.name.trim().length < 3) e.name = c.booking.errors.name;
   if (v.company.trim().length < 2) e.company = c.booking.errors.company;
@@ -23,7 +23,7 @@ function validate(v: Values, c: HomeCopy): Errors {
   return e;
 }
 
-export function BookingForm({ c }: { c: HomeCopy }) {
+export function BookingForm({ f: c }: { f: FormProps }) {
   const uid = useId();
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -32,19 +32,20 @@ export function BookingForm({ c }: { c: HomeCopy }) {
   const doneRef = useRef<HTMLDivElement>(null);
   const Arrow = c.dir === 'rtl' ? ArrowLeft : ArrowRight;
 
+  const { services } = c;
   // A service row or the assistant's button links here with data-service: preselect it.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-service]');
-      const id = a?.dataset.service as ServiceId | undefined;
-      if (id && SERVICE_IDS.includes(id)) {
+      const id = a?.dataset.service;
+      if (id && services.some((s) => s.id === id)) {
         setValues((v) => ({ ...v, service: id }));
         setErrors((er) => ({ ...er, service: undefined }));
       }
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
-  }, []);
+  }, [services]);
 
   useEffect(() => {
     if (state === 'sent') doneRef.current?.focus();
@@ -106,7 +107,7 @@ export function BookingForm({ c }: { c: HomeCopy }) {
   }
 
   return (
-    <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-label={c.booking.h2}>
+    <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-label={c.booking.h2.text}>
       {fld('name', c.booking.fields.name, <input {...aria('name')} type="text" autoComplete="name" value={values.name} onChange={set('name')} />)}
       {fld('company', c.booking.fields.company, <input {...aria('company')} type="text" autoComplete="organization" value={values.company} onChange={set('company')} />)}
       {fld('email', c.booking.fields.email, <input {...aria('email')} type="email" dir="ltr" autoComplete="email" inputMode="email" value={values.email} onChange={set('email')} />)}
@@ -132,7 +133,7 @@ export function BookingForm({ c }: { c: HomeCopy }) {
           <option value="" disabled>
             {c.booking.choose}
           </option>
-          {c.services.items.map((s) => (
+          {services.map((s) => (
             <option key={s.id} value={s.id}>
               {s.title}
             </option>

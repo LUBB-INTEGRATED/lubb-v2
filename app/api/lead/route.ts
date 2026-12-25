@@ -6,8 +6,9 @@ import { NextResponse } from 'next/server';
 // security on and no public policy, so only this route can write and nobody outside can read.
 // LEAD_WEBHOOK_URL is optional: any endpoint that takes a JSON POST (email relay, CRM, Make/Zapier, n8n, Slack).
 // With Supabase it is a notification and its failure does not lose the lead; without Supabase it is the store.
-// RESEND_API_KEY + LEAD_ALERT_TO (optional LEAD_ALERT_FROM) send an email alert per lead through Resend; like the
-// webhook it never decides whether the lead was accepted.
+// RESEND_API_KEY + LEAD_ALERT_TO (optional LEAD_ALERT_FROM) send an email alert per lead through Resend. When the
+// database does not answer, that email carries the lead instead and says it was not saved; only if it fails too does the
+// visitor see an error.
 // With neither store, production answers 503 so the form never confirms a request nobody receives; development logs
 // the lead and accepts it so the flow can be tested.
 
@@ -59,7 +60,10 @@ export async function POST(req: Request) {
   }
 
   if (dbUrl && dbKey) {
-    if (!(await store(dbUrl, dbKey, lead))) return NextResponse.json({ ok: false, error: 'upstream' }, { status: 502 });
+    if (!(await store(dbUrl, dbKey, lead))) {
+      if (await alert(lead, false)) return NextResponse.json({ ok: true, stored: false, forwarded: true });
+      return NextResponse.json({ ok: false, error: 'upstream' }, { status: 502 });
+    }
     if (hook && !(await notify(hook, lead))) console.error('[lead] stored, but the webhook notification failed');
     await alert(lead);
     return NextResponse.json({ ok: true, stored: true });
@@ -114,11 +118,11 @@ const esc = (v: string) =>
   v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 // One email per lead to the team inbox, through Resend. Reply-To is the lead, so answering the alert answers them.
-// Failure is logged and swallowed: the lead is already stored or forwarded by the time this runs.
-async function alert(lead: Lead): Promise<void> {
+// Answers whether the email was accepted. stored false: the database did not take the lead, so this email is its only copy.
+async function alert(lead: Lead, stored = true): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_ALERT_TO;
-  if (!key || !to) return;
+  if (!key || !to) return false;
   const from = process.env.LEAD_ALERT_FROM || 'Lubb Integrated <website@lubbintegrated.com>';
   const service = SERVICE_NAMES[lead.service] ?? lead.service;
   const rows: [string, string][] = [
@@ -126,8 +130,9 @@ async function alert(lead: Lead): Promise<void> {
     ['Stage', lead.stage], ['Service', service], ['Language', lead.lang === 'en' ? 'English' : 'Arabic'],
     ['Source', lead.source || '—'], ['Received', lead.receivedAt],
   ];
-  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${lead.description || '(no description)'}`;
-  const html = `<table cellpadding="6" style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
+  const warning = stored ? '' : 'NOT SAVED: the database did not answer, so this email is the only copy of this request.';
+  const text = `${warning && `${warning}\n\n`}${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${lead.description || '(no description)'}`;
+  const html = `${warning && `<p style="font:14px/1.5 sans-serif"><b>${warning}</b></p>`}<table cellpadding="6" style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#666">${esc(k)}</td><td dir="auto"><b>${esc(v)}</b></td></tr>`)
     .join('')}</table><p dir="auto" style="font:14px/1.6 sans-serif;white-space:pre-wrap">${esc(
     lead.description || '(no description)'
@@ -140,14 +145,16 @@ async function alert(lead: Lead): Promise<void> {
         from,
         to: to.split(',').map((a) => a.trim()).filter(Boolean),
         reply_to: lead.email,
-        subject: `New lead: ${lead.name} (${lead.company}) – ${service}`,
+        subject: `${stored ? '' : 'NOT SAVED – '}New lead: ${lead.name} (${lead.company}) – ${service}`,
         text,
         html,
       }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) console.error('[lead] alert email failed', res.status, await res.text().catch(() => ''));
+    return res.ok;
   } catch (err) {
     console.error('[lead] alert email failed', err);
+    return false;
   }
 }

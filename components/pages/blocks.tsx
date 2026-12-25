@@ -3,16 +3,13 @@
 import { Children, isValidElement } from 'react';
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/lib/site/schema';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
-import { HOME_COPY } from '@/components/home/copy';
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { Pointer } from '@/components/site/Pointer';
 import { Acc, pad } from '@/components/site/Acc';
-import { CHROME } from '@/lib/site/chrome';
-import { currentMarket } from '@/lib/site/market-context';
+import { hasPath, headerProps, href, waHref } from '@/lib/site/links';
+import { site } from '@/lib/site/market-context';
 import type { PageKey } from '@/lib/site/markets';
-import { href } from '@/lib/site/routes';
-import { waHref } from '@/lib/site/contact';
 import { WaButton } from '@/components/site/WhatsAppIcon';
 import type { Faq as FaqT, Group, Guide as GuideT, Heading, Hero as HeroT, Item, Lang } from '@/lib/site/types';
 
@@ -52,20 +49,19 @@ export function Arrange({ order, children }: { order?: string[]; children: React
 
 /** Header, main, footer and pointer around a page. bookHref: '#booking' when the page ends in the booking section.
  *  topic: what the page's WhatsApp buttons open the chat about (a service or segment name). */
-export function Shell({ lang, page, path, bookHref, topic, children }: { lang: Lang; page: PageKey; path: string; bookHref?: string; topic?: string; children: React.ReactNode }) {
-  const c = HOME_COPY[lang];
+export function Shell({ page, path, bookHref, topic, children }: { page: PageKey; path: string; bookHref?: string; topic?: string; children: React.ReactNode }) {
+  const { copy: c, market } = site();
   const book = bookHref ?? '#booking';
-  const market = currentMarket();
   return (
     <>
       <a className="skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} market={market.id} path={path} bookHref={book} topic={topic} />
+      <Header h={headerProps(path, topic)} bookHref={book} />
       <main id="main">
         <Arrange order={market.sections?.[page]}>{children}</Arrange>
       </main>
-      <Footer c={c} path={path} bookHref={book} topic={topic} />
+      <Footer path={path} bookHref={book} topic={topic} />
       <Pointer />
     </>
   );
@@ -84,7 +80,7 @@ export type Crumb = { label: string; path?: string };
 /** The breadcrumb trail and its BreadcrumbList data. */
 export function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   return (
-    <nav className="crumbs" aria-label={CHROME[lang].crumbs}>
+    <nav className="crumbs" aria-label={site().labels.crumbs}>
       <JsonLd data={breadcrumbSchema(items)} />
       <ol>
         {items.map((it, i) => (
@@ -98,7 +94,8 @@ export function Crumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
 /** The page hero: breadcrumb, the one headline with its lit word, lead, the WhatsApp button (topic: what the chat opens
  *  about), the page's own secondary link, and the reply note with the form as the backup. */
 export function PageHero({ lang, hero, crumbs, topic, aside }: { lang: Lang; hero: HeroT; crumbs: Crumb[]; topic?: string; aside?: React.ReactNode }) {
-  const c = HOME_COPY[lang];
+  const { copy: c } = site();
+  const second = hero.secondary && (hero.secondary.href.startsWith('#') || hasPath(hero.secondary.href)) ? hero.secondary : undefined;
   return (
     <section className="ph" aria-labelledby="ph-h">
       <div className="wrap ph__in">
@@ -109,10 +106,10 @@ export function PageHero({ lang, hero, crumbs, topic, aside }: { lang: Lang; her
             {hero.lead}
           </p>
           <div className="ph__acts rise" style={{ ['--d' as string]: 2 }}>
-            <WaButton href={waHref(lang, topic)} label={c.whatsapp.label} />
-            {hero.secondary ? (
-              <a className="btn btn--quiet" href={hero.secondary.href.startsWith('#') ? hero.secondary.href : href(lang, hero.secondary.href)}>
-                {hero.secondary.label}
+            <WaButton href={waHref(topic)} label={c.whatsapp.label} />
+            {second ? (
+              <a className="btn btn--quiet" href={second.href.startsWith('#') ? second.href : href(lang, second.href)}>
+                {second.label}
               </a>
             ) : null}
             <span className="note">

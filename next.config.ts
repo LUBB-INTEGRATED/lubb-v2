@@ -68,6 +68,8 @@ const nextConfig: NextConfig = {
       headers: [{ key: 'Cache-Control', value: week }],
     }));
   },
+  // Written into the server code: marks the cached CMS content as this build's own (lib/cms/load.ts).
+  env: { SITE_BUILD: String(Date.now()) },
   trailingSlash: false,
   output: 'standalone',
   transpilePackages: ['motion'],

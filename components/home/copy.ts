@@ -1,19 +1,9 @@
-import { waHref } from '@/lib/site/contact';
+import type { Heading, Lang, ServiceId } from '@/lib/site/types';
 
 // Homepage copy, Arabic first (written natively, from LUBB-Website-Content-V4.md) and English.
 // Proof or silence: no figures, clients or people that are not real and approved (PRODUCT.md).
 
-export type Lang = 'ar' | 'en';
-
-export type ServiceId =
-  | 'web'
-  | 'erp'
-  | 'automation'
-  | 'cloud'
-  | 'brand'
-  | 'marketing'
-  | 'video'
-  | 'photo';
+export type { Lang, ServiceId };
 
 export const SERVICE_IDS: ServiceId[] = ['web', 'erp', 'automation', 'cloud', 'brand', 'marketing', 'video', 'photo'];
 
@@ -25,24 +15,23 @@ export type HomeCopy = {
   dir: 'rtl' | 'ltr';
   meta: { title: string; description: string };
   skip: string;
-  nav: { services: string; work: string; process: string; assistant: string; switchLabel: string; switchLang: Lang; menu: string; close: string; home: string };
+  nav: { menu: string; close: string; home: string };
   city: string;
   book: string;
-  bookShort: string;
   replyNote: string;
   hero: { h1a: string; h1b: string; lead: string; rowLabel: string; secondary: string };
-  whatsapp: { href: string; label: string; short: string };
+  whatsapp: { label: string; short: string };
   /** the form, offered as the backup to WhatsApp */
   form: { link: string; head: string; lead: string };
-  clients: { h2: string; lead: string; next: string };
-  work: { h2: string; lead: string };
+  clients: { h2: Heading; lead: string; next: string };
+  work: { h2: Heading; lead: string };
   bridge: string;
   manifesto: { before: string; strong: string; after: string };
-  services: { h2: string; lead: string; items: Service[] };
-  process: { h2: string; steps: Step[]; v1: { title: string; msg: string; time: string; status: string }; v2: { title: string; days: string[]; slots: string[]; picked: string }; v3: { title: string; parts: string[] } };
-  assistant: { h2: string; lead: string; cta: string; window: string; windowSub: string; u1: string; a1: string; invoice: string; u2: string; a2: string };
+  services: { h2: Heading; lead: string; items: Service[] };
+  process: { h2: Heading; steps: Step[]; v1: { title: string; msg: string; time: string; status: string }; v2: { title: string; days: string[]; slots: string[]; picked: string }; v3: { title: string; parts: string[] } };
+  assistant: { h2: Heading; lead: string; cta: string; window: string; windowSub: string; u1: string; a1: string; invoice: string; u2: string; a2: string };
   booking: {
-    h2: string;
+    h2: Heading;
     lead: string;
     fields: { name: string; company: string; email: string; whatsapp: string; stage: string; service: string; description: string; optional: string };
     stages: string[];
@@ -55,9 +44,7 @@ export type HomeCopy = {
     failed: string;
     errors: { name: string; company: string; email: string; whatsapp: string; stage: string; service: string };
   };
-  /** the word in each heading set in the accent face and gradient (must occur in that heading) */
-  acc: { clients: string; services: string; assistant: string; work: string; process: string; booking: string; tag: string };
-  footer: { line: string; privacy: string; terms: string; rights: string; tag: string; company: string; contact: string; follow: string };
+  footer: { line: string; privacy: string; terms: string; rights: string; tag: Heading; contact: string; follow: string };
 };
 
 const ar: HomeCopy = {
@@ -70,19 +57,12 @@ const ar: HomeCopy = {
   },
   skip: 'تخطَّ إلى المحتوى',
   nav: {
-    services: 'الخدمات',
-    work: 'أعمالنا',
-    process: 'كيف نعمل',
-    assistant: 'المساعد الذكي',
-    switchLabel: 'English',
-    switchLang: 'en',
     menu: 'القائمة',
     close: 'إغلاق القائمة',
     home: 'لُبّ المتكاملة، الصفحة الرئيسية',
   },
   city: 'الرياض',
   book: 'احجز جلسة عبر النموذج',
-  bookShort: 'النموذج',
   replyNote: 'الرد خلال ٤ ساعات عمل',
   hero: {
     h1a: 'شغّل منشأتك',
@@ -91,16 +71,16 @@ const ar: HomeCopy = {
     rowLabel: 'الخدمات الثماني',
     secondary: 'تصفّح الخدمات',
   },
-  whatsapp: { href: waHref('ar'), label: 'تحدّث معنا على واتساب', short: 'واتساب' },
+  whatsapp: { label: 'تحدّث معنا على واتساب', short: 'واتساب' },
   form: { link: 'أو احجز جلسة عبر النموذج', head: 'تفضّل النموذج؟', lead: 'اترك بياناتك ونتواصل معك على واتساب أو البريد خلال ٤ ساعات عمل.' },
   clients: {
-    h2: 'منشآت تعمل مع لُبّ',
+    h2: { text: 'منشآت تعمل مع لُبّ', acc: 'لُبّ' },
     lead: 'من الرياض إلى هولندا: مواقع وأنظمة وهويات وحملات بنيناها لعملائنا.',
     next: 'ابدأ مشروعك معنا',
   },
   work: {
-    h2: 'أعمال مختارة',
-    lead: 'شاشات حقيقية من مشاريع سلّمناها.',
+    h2: { text: 'أعمال مختارة', acc: 'مختارة' },
+    lead: 'شاشات حقيقية من مشاريع سلّمناها. افتح أي مشروع لترى ما بنيناه.',
   },
   bridge: 'خمس جهات مختلفة تدير أعمالك؟',
   manifesto: {
@@ -110,7 +90,7 @@ const ar: HomeCopy = {
     after: '.',
   },
   services: {
-    h2: 'خدماتنا',
+    h2: { text: 'خدماتنا', acc: 'خدماتنا' },
     lead: 'ابدأ من المشكلة التي تعطّلك اليوم. كل خدمة تحل جزءاً منها، وتعمل مع البقية كمنظومة واحدة.',
     items: [
       { id: 'web', short: 'المنصات الرقمية', title: 'تطوير المواقع والمنصات الرقمية', text: 'موقعك لا يجلب عملاء ولا يتصل بأي نظام؟ نبني مواقع ومنصات ومتاجر تشرح ما تقدمه، وترسل الطلبات إلى أنظمتك مباشرة.' },
@@ -124,7 +104,7 @@ const ar: HomeCopy = {
     ],
   },
   process: {
-    h2: 'من أول رسالة إلى عرض مكتوب',
+    h2: { text: 'من أول رسالة إلى عرض مكتوب', acc: 'عرض مكتوب' },
     steps: [
       { title: 'رد خلال ٤ ساعات عمل', text: 'تكتب لنا على واتساب أو من النموذج ما الذي يعطّل عملك، ونرد خلال ٤ ساعات عمل لنحدد موعد الجلسة.' },
       { title: 'جلسة تخطيط خلال ٤٨ ساعة', text: 'نجلس معك لنفهم أنظمتك الحالية وما يربط بينها، ونرسم معك المنظومة التي تحتاجها.' },
@@ -135,7 +115,7 @@ const ar: HomeCopy = {
     v3: { title: 'خطة المنظومة', parts: ['الموقع والمنصات', 'نظام ERP', 'الأتمتة والربط', 'المراحل والجدول الزمني', 'التكلفة'] },
   },
   assistant: {
-    h2: 'لا تفتح النظام. دع مساعدك الذكي ينجز العمل.',
+    h2: { text: 'لا تفتح النظام. دع مساعدك الذكي ينجز العمل.', acc: 'مساعدك الذكي' },
     lead: 'نبني في الأنظمة التي نسلّمها مساعداً ذكياً على تيليجرام يفهم العربية: اطلب منه إصدار فاتورة أو تلخيص مبيعات اليوم، فينفّذ داخل نظامك.',
     cta: 'اطلب عرضاً حياً للمساعد',
     window: 'مساعد لُبّ',
@@ -147,7 +127,7 @@ const ar: HomeCopy = {
     a2: 'هذا ملخص مبيعات اليوم حسب الساعة.',
   },
   booking: {
-    h2: 'ابدأ بمحادثة على واتساب',
+    h2: { text: 'ابدأ بمحادثة على واتساب', acc: 'واتساب' },
     lead: 'أخبرنا ما الذي يعطّل عملك اليوم. نرد خلال ٤ ساعات عمل لنحدد جلسة نفهم فيها أنظمتك ونرسم معك الحل، ولا نسأل عن الميزانية قبل الجلسة.',
     fields: {
       name: 'الاسم الكامل',
@@ -176,8 +156,7 @@ const ar: HomeCopy = {
       service: 'اختر الخدمة الأقرب لما تحتاجه',
     },
   },
-  acc: { clients: 'لُبّ', services: 'خدماتنا', assistant: 'مساعدك الذكي', work: 'مختارة', process: 'عرض مكتوب', booking: 'واتساب', tag: 'نظامٌ واحد.' },
-  footer: { line: 'لُبّ المتكاملة · الرياض، المملكة العربية السعودية', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', rights: 'جميع الحقوق محفوظة', tag: 'شريكٌ واحد. نظامٌ واحد.', company: 'لُبّ', contact: 'تواصل', follow: 'تابعنا' },
+  footer: { line: 'لُبّ المتكاملة · الرياض، المملكة العربية السعودية', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', rights: 'جميع الحقوق محفوظة', tag: { text: 'شريكٌ واحد. نظامٌ واحد.', acc: 'نظامٌ واحد.' }, contact: 'تواصل', follow: 'تابعنا' },
 };
 
 const en: HomeCopy = {
@@ -190,19 +169,12 @@ const en: HomeCopy = {
   },
   skip: 'Skip to content',
   nav: {
-    services: 'Services',
-    work: 'Work',
-    process: 'How we work',
-    assistant: 'AI assistant',
-    switchLabel: 'العربية',
-    switchLang: 'ar',
     menu: 'Menu',
     close: 'Close menu',
     home: 'LUBB Integrated, home',
   },
   city: 'Riyadh',
   book: 'Book a session by form',
-  bookShort: 'Form',
   replyNote: 'Reply within 4 business hours',
   hero: {
     h1a: 'Run your business',
@@ -211,16 +183,16 @@ const en: HomeCopy = {
     rowLabel: 'The eight services',
     secondary: 'Browse the services',
   },
-  whatsapp: { href: waHref('en'), label: 'Chat with us on WhatsApp', short: 'WhatsApp' },
+  whatsapp: { label: 'Chat with us on WhatsApp', short: 'WhatsApp' },
   form: { link: 'Or book a session by form', head: 'Prefer a form?', lead: 'Leave your details and we contact you on WhatsApp or email within 4 business hours.' },
   clients: {
-    h2: 'Businesses that work with LUBB',
+    h2: { text: 'Businesses that work with LUBB', acc: 'LUBB' },
     lead: 'From Riyadh to the Netherlands: websites, systems, brands and campaigns we built for our clients.',
     next: 'Start your project with us',
   },
   work: {
-    h2: 'Selected work',
-    lead: 'Real screens from projects we delivered.',
+    h2: { text: 'Selected work', acc: 'work' },
+    lead: 'Real screens from projects we delivered. Open any project to see what we built.',
   },
   bridge: 'Five different vendors running your business?',
   manifesto: {
@@ -230,7 +202,7 @@ const en: HomeCopy = {
     after: '.',
   },
   services: {
-    h2: 'Services',
+    h2: { text: 'Services', acc: 'Services' },
     lead: 'Start with the problem that slows you down today. Each service fixes one part of it and works with the rest as one system.',
     items: [
       { id: 'web', short: 'Web platforms', title: 'Websites and digital platforms', text: 'A website that brings no leads and connects to nothing? We build sites, platforms and stores that explain what you offer and send orders straight into your systems.' },
@@ -244,7 +216,7 @@ const en: HomeCopy = {
     ],
   },
   process: {
-    h2: 'From first message to a written proposal',
+    h2: { text: 'From first message to a written proposal', acc: 'written proposal' },
     steps: [
       { title: 'A reply within 4 business hours', text: 'Tell us on WhatsApp or through the form what is slowing your business down, and we reply within 4 business hours to set the session.' },
       { title: 'A planning session within 48 hours', text: 'We sit with you to understand your current systems and what connects them, and map the system you need.' },
@@ -255,7 +227,7 @@ const en: HomeCopy = {
     v3: { title: 'System plan', parts: ['Website and platforms', 'ERP system', 'Automation and integration', 'Phases and timeline', 'Cost'] },
   },
   assistant: {
-    h2: 'Skip the screens. Let your AI assistant do the work.',
+    h2: { text: 'Skip the screens. Let your AI assistant do the work.', acc: 'AI assistant' },
     lead: 'We build an Arabic-speaking AI assistant on Telegram into the systems we deliver: ask it to issue an invoice or summarise today’s sales, and it does it inside your system.',
     cta: 'Request a live assistant demo',
     window: 'LUBB assistant',
@@ -267,7 +239,7 @@ const en: HomeCopy = {
     a2: 'Here is today’s sales summary by hour.',
   },
   booking: {
-    h2: 'Start with a WhatsApp chat',
+    h2: { text: 'Start with a WhatsApp chat', acc: 'WhatsApp' },
     lead: 'Tell us what is slowing your business down. We reply within 4 business hours to set a session where we map your systems and the fix with you, and we do not ask about budget before it.',
     fields: {
       name: 'Full name',
@@ -296,8 +268,7 @@ const en: HomeCopy = {
       service: 'Choose the service closest to what you need',
     },
   },
-  acc: { clients: 'LUBB', services: 'Services', assistant: 'AI assistant', work: 'work', process: 'written proposal', booking: 'WhatsApp', tag: 'One system.' },
-  footer: { line: 'LUBB Integrated · Riyadh, Saudi Arabia', privacy: 'Privacy policy', terms: 'Terms and conditions', rights: 'All rights reserved', tag: 'One partner. One system.', company: 'LUBB', contact: 'Contact', follow: 'Follow us' },
+  footer: { line: 'LUBB Integrated · Riyadh, Saudi Arabia', privacy: 'Privacy policy', terms: 'Terms and conditions', rights: 'All rights reserved', tag: { text: 'One partner. One system.', acc: 'One system.' }, contact: 'Contact', follow: 'Follow us' },
 };
 
 export const HOME_COPY: Record<Lang, HomeCopy> = { ar, en };

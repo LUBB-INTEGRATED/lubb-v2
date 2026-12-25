@@ -1,11 +1,12 @@
 // Real clients the owner approved for the homepage (2026-12-16). Files live in public/clients/; docs/client-assets.json lists where each came from.
-import type { Lang } from './copy';
+// The starting set: more are added in the admin, and the site reads the merged list (lib/cms/build.ts).
+import type { Lang } from '@/lib/site/types';
 
 export type ClientLogo = { slug: string; name: string; logo: string; w: number; h: number; dark?: boolean };
-export type WorkItem = { slug: string; client: string; kind: Record<Lang, string>; image: string; w: number; h: number };
+/** A project's screen. `small`: the 800px copy. */
+export type WorkItem = { slug: string; client: string; kind: string; image: string; small?: string; w: number; h: number };
 
-/** srcset for a work screen: the 800px and full-size WebP files made by scripts/optimize-images.mjs. */
-export const shotSrcSet = (w: WorkItem) => `${w.image.replace(/\.webp$/, '-800.webp')} 800w, ${w.image} ${Math.min(w.w, 1600)}w`;
+export const shotSrcSet = (w: WorkItem) => (w.small ? `${w.small} 800w, ${w.image} ${Math.min(w.w, 1600)}w` : undefined);
 
 export const CLIENTS: ClientLogo[] = [
   { slug: 'abak', name: 'Abak', logo: '/clients/abak.webp', w: 600, h: 273 },
@@ -18,7 +19,8 @@ export const CLIENTS: ClientLogo[] = [
 ];
 // Abak's ERP screens are held back until a clean demo record exists (the best one shows a QA test quote).
 // Around Global's live site still shows its older G-mark, so its screen waits for the new site.
-export const WORK: WorkItem[] = [
+// scripts/optimize-images.mjs makes the 800px copy of each screen, named <file>-800.webp.
+export const WORK: (Omit<WorkItem, 'kind' | 'small'> & { kind: Record<Lang, string> })[] = [
   { slug: 'natiqh', client: 'Natiqh', kind: { ar: 'موقع ثنائي اللغة', en: 'Bilingual website' }, image: '/clients/work-natiqh.webp', w: 1424, h: 890 },
   { slug: 'turbo', client: 'Turbo Car Rental', kind: { ar: 'موقع وحجز سيارات', en: 'Website and car booking' }, image: '/clients/work-turbo.webp', w: 1600, h: 1000 },
   { slug: 'velo', client: 'Velo Luxury', kind: { ar: 'موقع إلكتروني', en: 'Website' }, image: '/clients/work-velo.webp', w: 1600, h: 1000 },

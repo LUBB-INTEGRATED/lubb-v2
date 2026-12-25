@@ -69,9 +69,9 @@ export const brand: Record<Lang, ServicePage> = {
       lead: 'لمن يريد البدء بحزمة واضحة. نعدّل كل باقة على نطاقك بعد جلسة التخطيط.',
       note: 'لا نعرض الأسعار هنا. تستلم عرضاً مكتوباً بالأجزاء والتكلفة بعد جلسة التخطيط.',
       items: [
-        { code: 'BRAND LAUNCH', title: 'باقة إطلاق الهوية', text: 'شعار ودليل هوية وحزمة السوشيال ميديا، لتبدأ بهوية مكتملة من اليوم الأول.' },
-        { code: 'CONTENT STARTER', title: 'باقة محتوى البداية', text: 'مجموعة أولى من تصاميم المنشورات والكاروسيلات على هويتك، لتبدأ النشر بنظام بصري ثابت.' },
-        { code: 'BRAND + DIGITAL', title: 'باقة الهوية والحضور الرقمي', text: 'هوية كاملة وموقع إلكتروني وحزمة السوشيال ميديا، يبنيها فريق واحد بعقد واحد.' },
+        { id: 'brand-launch', code: 'BRAND LAUNCH', title: 'باقة إطلاق الهوية', text: 'شعار ودليل هوية وحزمة السوشيال ميديا، لتبدأ بهوية مكتملة من اليوم الأول.' },
+        { id: 'content-starter', code: 'CONTENT STARTER', title: 'باقة محتوى البداية', text: 'مجموعة أولى من تصاميم المنشورات والكاروسيلات على هويتك، لتبدأ النشر بنظام بصري ثابت.' },
+        { id: 'brand-digital', code: 'BRAND + DIGITAL', title: 'باقة الهوية والحضور الرقمي', text: 'هوية كاملة وموقع إلكتروني وحزمة السوشيال ميديا، يبنيها فريق واحد بعقد واحد.' },
       ],
     },
     guide: {
@@ -244,9 +244,9 @@ export const brand: Record<Lang, ServicePage> = {
       lead: 'For companies that want to start with a clear package. We adjust each bundle to your scope after the planning session.',
       note: 'Prices are not listed here. You receive a written proposal with the parts and cost after the planning session.',
       items: [
-        { code: 'BRAND LAUNCH', title: 'Brand launch bundle', text: 'Logo, brand guide and social media kit, so you start with a complete identity from day one.' },
-        { code: 'CONTENT STARTER', title: 'Content starter bundle', text: 'A first set of post and carousel designs on your identity, so you start publishing on a steady visual system.' },
-        { code: 'BRAND + DIGITAL', title: 'Brand and digital bundle', text: 'A full identity, a website and a social media kit, built by one team under one contract.' },
+        { id: 'brand-launch', code: 'BRAND LAUNCH', title: 'Brand launch bundle', text: 'Logo, brand guide and social media kit, so you start with a complete identity from day one.' },
+        { id: 'content-starter', code: 'CONTENT STARTER', title: 'Content starter bundle', text: 'A first set of post and carousel designs on your identity, so you start publishing on a steady visual system.' },
+        { id: 'brand-digital', code: 'BRAND + DIGITAL', title: 'Brand and digital bundle', text: 'A full identity, a website and a social media kit, built by one team under one contract.' },
       ],
     },
     guide: {
